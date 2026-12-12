@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TradeGraph Compliance Workbench</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='28' height='28' rx='7' fill='url(%23g)'/%3E%3Cpath d='M14 4L23 9V19L14 24L5 19V9L14 4Z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M8 16.5L14 11.5L20 16.5' fill='none' stroke='%23a7f3d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='11.5' r='2.2' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/png" href="/brand/tradegraph-mark.png" />
+<link rel="apple-touch-icon" href="/brand/tradegraph-mark.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -80,7 +81,7 @@
   :root[data-theme="dark"] {
     --bg-canvas: #0b1120;
     --bg-gradient: none;
-    --header-bg: #0f172a;
+    --header-bg: #162636;
     --header-border: #1e293b;
     --header-text: #f8fafc;
     --header-sub: #94a3b8;
@@ -207,7 +208,7 @@
   .topbar-inner {
     max-width: 1360px;
     margin: 0 auto;
-    padding: 12px 32px;
+    padding: 6px 32px;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -221,31 +222,23 @@
     flex-shrink: 0;
     cursor: pointer;
     border-radius: 10px;
-    padding: 2px 4px 2px 0;
-  }
-  .brand-logo {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: #0284c7;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+    padding-right: 4px;
   }
   .brand-name {
     margin: 0;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    color: var(--header-text);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
+    width: 160px;
+    height: 56px;
+    /* Frame the centered wordmark inside the original 1376 × 768 artwork. */
+    background: url("/brand/tradegraph-light.png") center / 112% auto no-repeat;
   }
-  .brand-tag, .brand small {
-    display: none;
+  [data-theme="dark"] .brand-name {
+    background-image: url("/brand/tradegraph-dark.png");
   }
+  .brand-name span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .brand small { display: none; }
 
   /* Primary Multi-Page Navigation (Single-Row + Grouped Task Switcher Palette) */
   .page-nav {
@@ -515,8 +508,17 @@
     color: #ffffff;
   }
 
-  @media (max-width: 1024px) {
-    .brand small { display: none; }
+  @media (max-width: 420px) {
+    .brand .brand-name {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--header-bg) url("/brand/tradegraph-mark.png") center / 125% auto no-repeat;
+    }
+    [data-theme="dark"] .brand .brand-name {
+      background-image: url("/brand/tradegraph-mark-dark.png");
+      background-size: 110% auto;
+    }
   }
   @media (max-width: 780px) {
     .topbar-inner { flex-wrap: wrap; padding: 8px 14px; gap: 8px 10px; }
@@ -1781,21 +1783,8 @@
 <header class="sovereign-header">
   <div class="topbar-inner">
     <div class="brand" role="button" tabindex="0" onclick="setMode('hub')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setMode('hub');}" title="Kembali ke TradeGraph Task Hub">
-      <div class="brand-logo">
-        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M14 3L24 8.5V19.5L14 25L4 19.5V8.5L14 3Z" stroke="#ffffff" stroke-width="2.2" />
-          <path d="M7 16.5L14 11L21 16.5" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="14" cy="11" r="2.5" fill="#ffffff"/>
-        </svg>
-      </div>
-      <div>
-        <h1 class="brand-name">
-          <span id="appTitle">TradeGraph</span>
-          <span class="brand-tag" id="brandBadge">Maritime Trade AI</span>
-        </h1>
-        <small id="appSubtitle">Kalkulator Tarif FTA, Pajak Impor-Ekspor, Lartas &amp; Bea Keluar</small>
-        <span class="hidden">TradeGraph Compliance Workbench</span>
-      </div>
+      <h1 class="brand-name"><span id="appTitle">TradeGraph</span></h1>
+      <small id="appSubtitle">Kalkulator Tarif FTA, Pajak Impor-Ekspor, Lartas &amp; Bea Keluar</small>
     </div>
 
     <!-- Primary Single-Row Navigation + Searchable Task Switcher -->
@@ -2784,7 +2773,7 @@
       </div>
     </div>
     <div class="auth-modal-body">
-      <div class="demo-quick-box">
+      <div class="demo-quick-box hidden" id="demoControls">
         <div style="font-size:11.5px;font-weight:800;color:var(--accent-text);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;" id="lblQuickDemo">⚡ Masuk Cepat Akun Demo (1-Klik)</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="btn btn-secondary btn-sm" onclick="runDemoLogin('user')">👤 Demo Pelanggan</button>
@@ -2802,11 +2791,11 @@
       <form id="loginForm" onsubmit="submitLogin(event)">
         <div class="field">
           <label for="loginEmail">Alamat Email</label>
-          <input type="email" id="loginEmail" required placeholder="nama@perusahaan.co.id" value="importir@nusantara.co.id" />
+          <input type="email" id="loginEmail" required placeholder="nama@perusahaan.co.id" />
         </div>
         <div class="field">
           <label for="loginPassword">Kata Sandi</label>
-          <input type="password" id="loginPassword" required placeholder="••••••••" value="UserDemo2026!" />
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Masuk ke TradeGraph</button>
       </form>
@@ -3642,6 +3631,10 @@ function statusTone(status) {
 function setTheme(theme) {
   THEME = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", THEME);
+  const mark = THEME === "dark" ? "/brand/tradegraph-mark-dark.png" : "/brand/tradegraph-mark.png";
+  for (const link of document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')) {
+    link.href = mark;
+  }
   localStorage.setItem("tradegraph_theme", THEME);
   $("themeToggleBtn").innerHTML = THEME === "dark"
     ? `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
@@ -7503,6 +7496,7 @@ async function init() {
 
   const resp = await fetch("/api/v1/catalog");
   CATALOG = await resp.json();
+  $("demoControls").classList.toggle("hidden", !CATALOG.demo_enabled);
   $("kbVersionPill").textContent = `KB v${CATALOG.kb_version}`;
   $("kbShaPill").textContent = `sha256: ${CATALOG.kb_sha256.slice(0, 12)}`;
 

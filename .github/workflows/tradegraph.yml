@@ -1,0 +1,84 @@
+name: TradeGraph CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build Python and Java production image
+        run: docker build --platform linux/amd64 --provenance=false -t "tradegraph:$GITHUB_SHA" .
+      - name: Check cross-domain decisions, revision isolation, branding and public access
+        run: |
+          docker run --rm \
+            -v "$PWD/tests:/app/tests:ro" -v "$PWD/eval:/app/eval:ro" \
+            "tradegraph:$GITHUB_SHA" sh -ec '
+              python -m pip install --quiet --no-warn-script-location "tradegraph[dev]"
+              python -m pytest -q \
+                tests/acceptance/test_cross_domain.py \
+                tests/acceptance/test_revision_isolation.py \
+                tests/api/test_api.py::test_workbench_serves_tradegraph_logos \
+                tests/api/test_api.py::test_public_deployment_disables_demo_and_protects_saved_cases
+            '
+      - name: Export tested image
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: docker save -o "$RUNNER_TEMP/tradegraph.tar" "tradegraph:$GITHUB_SHA"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: tradegraph-${{ github.sha }}
+          path: ${{ runner.temp }}/tradegraph.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: verify
+    if: github.repository == 'savitar393/tradegraph' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: tradegraph-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tradegraph-${{ github.sha }}
+          path: ${{ runner.temp }}/release
+      - name: Load tested image
+        run: docker load -i "$RUNNER_TEMP/release/tradegraph.tar"
+      - name: Sign in to Azure using GitHub OIDC
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy current main and verify public HTTPS
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $head = gh api "repos/$env:GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha
+          if ($LASTEXITCODE -ne 0) { throw 'Could not verify main' }
+          if ($head -ne $env:GITHUB_SHA) {
+            Write-Output 'A newer commit has reached main. Skipping this release.'
+            return
+          }
+          ./deploy/azure/deploy.ps1 -Commit $env:GITHUB_SHA

@@ -78,7 +78,8 @@ def _verify_password(password: str, stored_hash: str) -> bool:
 class AuthService:
     """Manages users, roles (user vs admin), and session tokens in SQLite."""
 
-    def __init__(self, database_path: Path | None = None):
+    def __init__(self, database_path: Path | None = None, *, allow_demo: bool = True):
+        self.allow_demo = allow_demo
         self.database_path = database_path
         self._memory_conn: sqlite3.Connection | None = None
         if self.database_path is not None:
@@ -87,7 +88,8 @@ class AuthService:
             self._memory_conn = sqlite3.connect(":memory:", check_same_thread=False)
             self._memory_conn.row_factory = sqlite3.Row
         self._init_schema()
-        self._seed_demo_accounts()
+        if allow_demo:
+            self._seed_demo_accounts()
 
     def _connect(self) -> sqlite3.Connection:
         if self._memory_conn is not None:
@@ -254,7 +256,8 @@ class AuthService:
                     "SELECT * FROM tg_users WHERE email = ?",
                     (clean_email,),
                 ).fetchone()
-                if row is None or not _verify_password(password, str(row["password_hash"])):
+                if (row is None or (not self.allow_demo and row["user_id"].startswith("usr-demo-"))
+                        or not _verify_password(password, str(row["password_hash"]))):
                     raise AuthError("Email atau kata sandi tidak sesuai.")
                 profile = self._row_to_profile(row)
                 token = self._issue_session(conn, profile.user_id)
@@ -288,7 +291,9 @@ class AuthService:
                 """,
                 (token.strip(), now_iso),
             ).fetchone()
-            return self._row_to_profile(row) if row is not None else None
+            if row is None or (not self.allow_demo and row["user_id"].startswith("usr-demo-")):
+                return None
+            return self._row_to_profile(row)
         finally:
             self._close_if_file(conn)
 

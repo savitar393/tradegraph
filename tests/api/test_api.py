@@ -24,6 +24,39 @@ def client():
         yield tc
 
 
+def test_workbench_serves_tradegraph_logos(client):
+    html = client.get("/").text
+    for variant in ("light", "dark", "mark", "mark-dark"):
+        path = f"/brand/tradegraph-{variant}.png"
+        assert path in html
+        logo = client.get(path)
+        assert logo.status_code == 200
+        assert logo.headers["content-type"] == "image/png"
+        assert logo.content.startswith(b"\x89PNG\r\n\x1a\n")
+    assert client.get("/favicon.ico").content == client.get("/brand/tradegraph-mark.png").content
+
+
+def test_public_deployment_disables_demo_and_protects_saved_cases(client, tmp_path, monkeypatch):
+    from tradegraph.auth.service import AuthService, DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD
+
+    database = tmp_path / "cases.db"
+    credentials = {"email": DEMO_ADMIN_EMAIL, "password": DEMO_ADMIN_PASSWORD}
+    previous = AuthService(database).login(**credentials)
+    monkeypatch.setenv("TRADEGRAPH_PUBLIC", "true")
+    app = create_app(client.app.state.optimizer, case_db_path=database, fuseki_url="")
+    with TestClient(app) as public:
+        assert public.get("/api/v1/catalog").json()["demo_enabled"] is False
+        assert public.post("/api/v1/auth/demo", json={"role": "admin"}).status_code == 403
+        assert public.post("/api/v1/auth/login", json=credentials).status_code == 401
+        headers = {"Authorization": f"Bearer {previous['token']}"}
+        assert public.get("/api/v1/admin/overview", headers=headers).status_code == 401
+        assert public.get("/api/v1/cases").status_code == 401
+        assert public.get("/api/v1/cases/example").status_code == 401
+        assert public.post("/api/v1/cases/persist", json={}).status_code == 401
+        assert public.post("/api/v1/fuseki/sync-kb").status_code == 401
+        assert public.post("/api/v1/monitor/scan", json={}).status_code == 401
+
+
 def test_workbench_html_health_catalog_and_regulations(client):
     home = client.get("/")
     assert home.status_code == 200

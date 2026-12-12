@@ -116,13 +116,15 @@ class CaseRepository:
             revision = connection.execute(
                 "SELECT max(revision) + 1 FROM revisions WHERE case_id = ?", (case_id,)
             ).fetchone()[0]
-            if branch:
-                source, target = revision_ref(case_id, base_revision), revision_ref(case_id, revision)
-                rebased = Graph()
-                for triple in graph:
-                    rebased.add(rebase_triple(triple, source, target))
-                facts = serialize_assertions(rebased)
-            snapshot = _snapshot(case_id, revision, base_revision, facts, context, claims, closed, patch.reason)
+            # Both mainline and what-if assessments look up shipment and role links
+            # on the new revision. Moving those links alone does not reopen evidence.
+            source, target = revision_ref(case_id, base_revision), revision_ref(case_id, revision)
+            rebased = Graph()
+            for triple in graph:
+                rebased.add(rebase_triple(triple, source, target))
+            snapshot = _snapshot(
+                case_id, revision, base_revision, serialize_assertions(rebased), context, claims, closed, patch.reason,
+            )
             _insert_revision(connection, snapshot)
             if not branch:
                 connection.execute("UPDATE cases SET head_revision = ? WHERE case_id = ?", (revision, case_id))

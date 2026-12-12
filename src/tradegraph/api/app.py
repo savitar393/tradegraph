@@ -11,9 +11,10 @@ from pathlib import Path
 import re
 from typing import Literal
 
-from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 from rdflib import Literal as RDFLiteral, RDF, RDFS, URIRef
 
 from tradegraph.api.schemas import (
@@ -1126,7 +1127,8 @@ def create_app(
         if os.environ.get("TRADEGRAPH_CASE_DB_PATH", "").strip()
         else None
     )
-    auth_service = AuthService(auth_db)
+    public_deployment = os.getenv("TRADEGRAPH_PUBLIC", "").lower() in {"1", "true", "yes"}
+    auth_service = AuthService(auth_db, allow_demo=not public_deployment)
     should_sync_kb = (
         sync_kb_on_startup
         if sync_kb_on_startup is not None
@@ -1145,22 +1147,13 @@ def create_app(
         ReasoningClient.shutdown_workers()
 
     catalog_snapshot = _build_catalog(optimizer)
+    catalog_snapshot["demo_enabled"] = auth_service.allow_demo
     kb_sha_tag = optimizer.kb.snapshot.sha256[:16]
-    catalog_etag = f'W/"catalog-{kb_sha_tag}"'
+    catalog_etag = f'W/"catalog-{kb_sha_tag}-{int(public_deployment)}"'
     hs_facets_etag = f'W/"hs-facets-{kb_sha_tag}"'
     doc_templates_etag = f'W/"doc-templates-{kb_sha_tag}"'
     workbench_cache: dict[str, object] = {"sig": None, "html": "", "etag": ""}
-    _FAVICON_SVG = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">'
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#10b981"/>'
-        '</linearGradient></defs>'
-        '<rect width="28" height="28" rx="7" fill="url(#g)"/>'
-        '<path d="M14 4L23 9V19L14 24L5 19V9L14 4Z" fill="none" stroke="#fff" stroke-width="2"/>'
-        '<path d="M8 16.5L14 11.5L20 16.5" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<circle cx="14" cy="11.5" r="2.2" fill="#fff"/>'
-        '</svg>'
-    )
+    brand_dir = WORKBENCH_HTML_PATH.parent / "brand"
 
     def _load_workbench_cached() -> tuple[str, str]:
         st = WORKBENCH_HTML_PATH.stat()
@@ -1182,6 +1175,7 @@ def create_app(
         ),
     )
     app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
+    app.mount("/brand", StaticFiles(directory=brand_dir), name="brand")
     app.state.optimizer = optimizer
     export_advisor = ExportComplianceAdvisor(optimizer)
     app.state.export_advisor = export_advisor
@@ -1218,13 +1212,18 @@ def create_app(
             raise HTTPException(status_code=401, detail="Sesi login tidak ditemukan atau telah berakhir. Silakan login kembali.")
         return user
 
-    def _require_admin(authorization: str | None) -> UserProfile:
+    def _require_admin(authorization: str | None = Header(default=None)) -> UserProfile:
         user = _require_user(authorization)
         if user.role != "admin":
             raise HTTPException(status_code=403, detail="Akses ditolak: Halaman dan fitur ini khusus untuk Administrator.")
         return user
 
+    case_access = [Depends(_require_admin)] if public_deployment else []
+
     def _reject_if_non_admin_token(authorization: str | None) -> None:
+        if public_deployment:
+            _require_admin(authorization)
+            return
         token = _extract_token(authorization)
         if not token:
             return
@@ -1247,10 +1246,10 @@ def create_app(
         return any(part.strip() in {etag, "*"} for part in if_none_match.split(","))
 
     @app.get("/favicon.ico", include_in_schema=False)
-    def favicon() -> Response:
-        return Response(
-            content=_FAVICON_SVG,
-            media_type="image/svg+xml",
+    def favicon() -> FileResponse:
+        return FileResponse(
+            brand_dir / "tradegraph-mark.png",
+            media_type="image/png",
             headers={"Cache-Control": "public, max-age=86400"},
         )
 
@@ -1600,7 +1599,7 @@ def create_app(
         except Exception as err:
             raise HTTPException(status_code=503, detail=f"Fuseki KB sync failed: {err}") from err
 
-    @app.post("/api/v1/cases/persist")
+    @app.post("/api/v1/cases/persist", dependencies=case_access)
     def persist_case(request: PersistCaseRequest) -> dict[str, object]:
         if not persistence.enabled:
             raise HTTPException(
@@ -1628,14 +1627,14 @@ def create_app(
         except Exception as err:
             raise HTTPException(status_code=503, detail=f"Failed to persist compliance case: {err}") from err
 
-    @app.get("/api/v1/cases")
+    @app.get("/api/v1/cases", dependencies=case_access)
     def list_persisted_cases(limit: int = Query(default=50, ge=1, le=200)) -> dict[str, object]:
         try:
             return persistence.list_cases(limit=limit)
         except Exception as err:
             raise HTTPException(status_code=503, detail=f"Failed to list persisted cases: {err}") from err
 
-    @app.get("/api/v1/cases/{case_id}")
+    @app.get("/api/v1/cases/{case_id}", dependencies=case_access)
     def get_persisted_case(
         case_id: str,
         revision: int | None = Query(default=None, ge=1),
@@ -2020,6 +2019,8 @@ def create_app(
 
     @app.post("/api/v1/auth/demo")
     def auth_demo_login(request: DemoLoginRequest) -> dict[str, object]:
+        if not auth_service.allow_demo:
+            raise HTTPException(status_code=403, detail="Demo access disabled.")
         if request.role == "admin":
             return auth_service.login(email=DEMO_ADMIN_EMAIL, password=DEMO_ADMIN_PASSWORD)
         return auth_service.login(email=DEMO_CUSTOMER_EMAIL, password=DEMO_CUSTOMER_PASSWORD)
