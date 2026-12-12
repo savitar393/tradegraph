@@ -34,6 +34,10 @@ def test_workbench_serves_tradegraph_logos(client):
         assert logo.headers["content-type"] == "image/png"
         assert logo.content.startswith(b"\x89PNG\r\n\x1a\n")
     assert client.get("/favicon.ico").content == client.get("/brand/tradegraph-mark.png").content
+    assert "/brand/freight.webp" in html
+    photo = client.get("/brand/freight.webp")
+    assert photo.headers["content-type"] == "image/webp"
+    assert photo.content[8:12] == b"WEBP"
 
 
 def test_public_deployment_disables_demo_and_protects_saved_cases(client, tmp_path, monkeypatch):

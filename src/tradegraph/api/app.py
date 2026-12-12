@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from decimal import Decimal, InvalidOperation
 import json
 import logging
+import mimetypes
 import os
 from pathlib import Path
 import re
@@ -1175,6 +1176,8 @@ def create_app(
         ),
     )
     app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
+    # Windows may omit WebP from its system MIME registry.
+    mimetypes.add_type("image/webp", ".webp")
     app.mount("/brand", StaticFiles(directory=brand_dir), name="brand")
     app.state.optimizer = optimizer
     export_advisor = ExportComplianceAdvisor(optimizer)

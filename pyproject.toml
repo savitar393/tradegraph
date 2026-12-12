@@ -17,7 +17,7 @@ dev = ["pytest>=8.3", "httpx>=0.28"]
 tradegraph = "tradegraph.cli:main"
 
 [tool.setuptools.package-data]
-"tradegraph.api" = ["*.html", "brand/*.png"]
+"tradegraph.api" = ["*.html", "brand/*.png", "brand/*.webp"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
