@@ -7,160 +7,164 @@
 <title>TradeGraph Compliance Workbench</title>
 <link rel="icon" type="image/png" href="/brand/tradegraph-mark.png" />
 <link rel="apple-touch-icon" href="/brand/tradegraph-mark.png" />
+<link rel="preload" as="image" href="/brand/tradegraph-light.png" />
+<link rel="preload" as="image" href="/brand/tradegraph-dark.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   /* ==========================================================================
-     LIGHT MODE — Maritime Harbor Ledger (Rich Coastal Mist + Crisp Surfaces)
+     LIGHT MODE — Coastal Ivory & Maritime Cartography (Warm Editorial Palette)
      ========================================================================== */
   :root[data-theme="light"] {
     color-scheme: light;
-    --bg-canvas: #edf3f8;
-    --bg-gradient: radial-gradient(ellipse 92% 420px at 50% -110px, rgba(11, 122, 117, 0.10), rgba(29, 95, 167, 0.045) 55%, transparent 82%);
-    --header-bg: rgba(255, 255, 255, 0.94);
-    --header-border: #d4e1ec;
+    --bg-canvas: #f2eee6;
+    --bg-image: url("/brand/bg-maritime-light.jpg");
+    --bg-gradient: linear-gradient(180deg, rgba(247, 244, 238, 0.38) 0%, rgba(235, 241, 243, 0.45) 100%);
+    --header-bg: #faf8f4;
+    --header-border: #dfd8cb;
     --header-text: #0c2438;
-    --header-sub: #4c6478;
-    --nav-group-bg: #e7f0f6;
-    --nav-group-border: #cddce9;
-    --nav-tab-text: #3c5468;
-    --nav-tab-hover-bg: #ffffff;
-    --user-pill-bg: #edf4f9;
-    --user-pill-border: #d4e1ec;
-    --hdr-btn-bg: #ffffff;
-    --hdr-btn-border: #cbd9e6;
-    --hdr-btn-text: #1e3a52;
-    --route-bg: linear-gradient(135deg, #f0f8fc 0%, #eefaf6 100%);
-    --route-border: #bfd9e8;
+    --header-sub: #4d6272;
+    --nav-group-bg: #efeae0;
+    --nav-group-border: #dcd4c5;
+    --nav-tab-text: #395062;
+    --nav-tab-hover-bg: #fdfcf9;
+    --user-pill-bg: #f3efe6;
+    --user-pill-border: #dcd4c5;
+    --hdr-btn-bg: #fdfcf9;
+    --hdr-btn-border: #d6cebe;
+    --hdr-btn-text: #1c3549;
+    --route-bg: linear-gradient(135deg, #f3f7f6 0%, #f8f3e8 100%);
+    --route-border: #cad8d6;
     --route-text: #0c2438;
-    --route-sub: #456075;
-    --route-node-bg: #ffffff;
-    --route-node-border: #bdd4e6;
+    --route-sub: #4a6070;
+    --route-node-bg: #fdfcf9;
+    --route-node-border: #c9d4d2;
     --route-ship-bg: #0c2d48;
     --route-ship-text: #ffffff;
-    --fta-badge-bg: #ffffff;
-    --fta-badge-border: #bdd4e6;
-    --fta-badge-text: #0c2d48;
-    --panel: #ffffff;
-    --panel-2: #f3f8fc;
-    --panel-3: #e6eff6;
-    --panel-tint: #eaf5fa;
+    --fta-badge-bg: #fdfcf9;
+    --fta-badge-border: #cbd5d3;
+    --fta-badge-text: #0c2438;
+    --panel: rgba(253, 252, 249, 0.96);
+    --panel-2: #f4f0e8;
+    --panel-3: #ebe5da;
+    --panel-tint: #eef5f4;
     --input-bg: #ffffff;
-    --input-border: #bfd1e0;
-    --border: #d5e2ed;
-    --border-strong: #b8ccdd;
-    --text: #0c2438;
-    --text-secondary: #3c5468;
-    --muted: #526a7e;
-    --accent: #0b7a75;
-    --accent-bright: #0d8b83;
-    --accent-hover: #08635e;
-    --accent-grad: linear-gradient(135deg, #0b7a75 0%, #0e6b8c 100%);
-    --accent-soft: #e4f7f4;
-    --accent-border: #96dfd4;
-    --accent-text: #085d58;
-    --cobalt: #1d5fa7;
-    --cobalt-soft: #e8f1fd;
-    --cobalt-border: #a8caf7;
-    --cobalt-text: #15467f;
-    --indigo: #4f46e5;
-    --indigo-soft: #eef2ff;
-    --indigo-border: #c7d2fe;
-    --indigo-text: #3730a3;
-    --emerald: #059669;
-    --emerald-soft: #e6f9f0;
-    --emerald-border: #86efac;
-    --emerald-text: #065f46;
-    --amber: #d97706;
-    --amber-soft: #fef6e0;
-    --amber-border: #fcd34d;
-    --amber-text: #92400e;
-    --red: #dc2626;
-    --red-soft: #fef0f0;
-    --red-border: #fca5a5;
-    --red-text: #991b1b;
-    --shadow-sm: 0 1px 3px rgba(12, 36, 56, 0.05), 0 1px 2px rgba(12, 36, 56, 0.03);
-    --shadow-md: 0 8px 22px -6px rgba(12, 36, 56, 0.10), 0 2px 6px rgba(12, 36, 56, 0.04);
-    --shadow-lg: 0 20px 44px -12px rgba(12, 36, 56, 0.18);
-    --code-bg: #eef4f9;
-    --code-text: #0c2438;
+    --input-border: #cdc4b5;
+    --border: #dfd8cb;
+    --border-strong: #c8bfb0;
+    --text: #0d2336;
+    --text-secondary: #3a5062;
+    --muted: #586c7c;
+    --accent: #0b7a72;
+    --accent-bright: #0c857c;
+    --accent-hover: #08635c;
+    --accent-grad: linear-gradient(135deg, #0b7a72 0%, #0e5f73 100%);
+    --accent-soft: #e3f4f1;
+    --accent-border: #9bd6cd;
+    --accent-text: #085d56;
+    --cobalt: #1b5a8a;
+    --cobalt-soft: #e6f0f7;
+    --cobalt-border: #acc9df;
+    --cobalt-text: #144469;
+    --indigo: #0b7a72;
+    --indigo-soft: #e3f4f1;
+    --indigo-border: #9bd6cd;
+    --indigo-text: #085d56;
+    --emerald: #0a825c;
+    --emerald-soft: #e4f6ee;
+    --emerald-border: #94d9bc;
+    --emerald-text: #075b40;
+    --amber: #d48917;
+    --amber-soft: #fdf2dc;
+    --amber-border: #f0cf88;
+    --amber-text: #8a5409;
+    --red: #c93232;
+    --red-soft: #fdeeee;
+    --red-border: #f1b3b3;
+    --red-text: #8f1d1d;
+    --shadow-sm: 0 2px 6px rgba(12, 35, 54, 0.05), 0 1px 2px rgba(12, 35, 54, 0.03);
+    --shadow-md: 0 10px 26px -8px rgba(12, 35, 54, 0.11), 0 2px 6px rgba(12, 35, 54, 0.04);
+    --shadow-lg: 0 22px 46px -14px rgba(12, 35, 54, 0.18);
+    --code-bg: #efeae0;
+    --code-text: #0d2336;
   }
 
   /* ==========================================================================
-     DARK MODE — Deep Maritime Navy (Luminous Slate Surfaces + Crisp Contrast)
+     DARK MODE — Deep Ocean Chart (Midnight Harbor Navy + Sea-Teal Contours)
      ========================================================================== */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg-canvas: #071320;
-    --bg-gradient: radial-gradient(ellipse 92% 440px at 50% -110px, rgba(20, 184, 166, 0.13), rgba(59, 130, 246, 0.07) 55%, transparent 82%);
-    --header-bg: rgba(11, 27, 45, 0.95);
-    --header-border: rgba(125, 185, 232, 0.18);
-    --header-text: #f1f7fc;
-    --header-sub: #94aec6;
-    --nav-group-bg: #132842;
-    --nav-group-border: rgba(125, 185, 232, 0.22);
-    --nav-tab-text: #c2d6e8;
+    --bg-canvas: #0c1b2a;
+    --bg-image: url("/brand/bg-maritime-dark.jpg");
+    --bg-gradient: linear-gradient(180deg, rgba(12, 27, 42, 0.25) 0%, rgba(10, 24, 38, 0.42) 100%);
+    --header-bg: #152535;
+    --header-border: rgba(132, 188, 206, 0.18);
+    --header-text: #f3f6f8;
+    --header-sub: #9ab2c2;
+    --nav-group-bg: #1c3145;
+    --nav-group-border: rgba(132, 188, 206, 0.22);
+    --nav-tab-text: #c6d7e3;
     --nav-tab-hover-bg: rgba(255, 255, 255, 0.08);
-    --user-pill-bg: #132842;
-    --user-pill-border: rgba(125, 185, 232, 0.22);
-    --hdr-btn-bg: #132842;
-    --hdr-btn-border: rgba(125, 185, 232, 0.24);
-    --hdr-btn-text: #e8f1f9;
-    --route-bg: linear-gradient(135deg, rgba(14, 41, 68, 0.92) 0%, rgba(11, 48, 56, 0.88) 100%);
-    --route-border: rgba(94, 234, 212, 0.24);
-    --route-text: #f1f7fc;
-    --route-sub: #9fb8cf;
-    --route-node-bg: #132c47;
-    --route-node-border: rgba(125, 185, 232, 0.28);
-    --route-ship-bg: #0f766e;
+    --user-pill-bg: #1c3145;
+    --user-pill-border: rgba(132, 188, 206, 0.22);
+    --hdr-btn-bg: #1c3145;
+    --hdr-btn-border: rgba(132, 188, 206, 0.24);
+    --hdr-btn-text: #eaf2f7;
+    --route-bg: linear-gradient(135deg, rgba(20, 44, 64, 0.94) 0%, rgba(16, 48, 56, 0.9) 100%);
+    --route-border: rgba(94, 214, 202, 0.24);
+    --route-text: #f3f6f8;
+    --route-sub: #9eb7c7;
+    --route-node-bg: #193146;
+    --route-node-border: rgba(132, 188, 206, 0.26);
+    --route-ship-bg: #0d7a72;
     --route-ship-text: #ffffff;
-    --fta-badge-bg: #132c47;
-    --fta-badge-border: rgba(125, 185, 232, 0.28);
-    --fta-badge-text: #dbeafe;
-    --panel: #0e2035;
-    --panel-2: #132944;
-    --panel-3: #1a3554;
-    --panel-tint: #132b46;
-    --input-bg: #0a1829;
-    --input-border: rgba(125, 185, 232, 0.28);
-    --border: rgba(125, 185, 232, 0.17);
-    --border-strong: rgba(125, 185, 232, 0.30);
-    --text: #f1f7fc;
-    --text-secondary: #c5d8e9;
-    --muted: #93acc4;
+    --fta-badge-bg: #193146;
+    --fta-badge-border: rgba(132, 188, 206, 0.26);
+    --fta-badge-text: #dceaf4;
+    --panel: rgba(19, 38, 56, 0.92);
+    --panel-2: #182f44;
+    --panel-3: #203b54;
+    --panel-tint: #173147;
+    --input-bg: #0f2030;
+    --input-border: rgba(132, 188, 206, 0.28);
+    --border: rgba(132, 188, 206, 0.18);
+    --border-strong: rgba(132, 188, 206, 0.30);
+    --text: #f3f6f8;
+    --text-secondary: #c7d8e4;
+    --muted: #94aec0;
     --accent: #2dd4bf;
     --accent-bright: #14b8a6;
     --accent-hover: #0d9488;
-    --accent-grad: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
-    --accent-soft: rgba(20, 184, 166, 0.18);
+    --accent-grad: linear-gradient(135deg, #0d8d84 0%, #0f6d8a 100%);
+    --accent-soft: rgba(20, 184, 166, 0.17);
     --accent-border: rgba(45, 212, 191, 0.34);
-    --accent-text: #5eead4;
-    --cobalt: #3b82f6;
-    --cobalt-soft: rgba(59, 130, 246, 0.18);
-    --cobalt-border: rgba(96, 165, 250, 0.34);
-    --cobalt-text: #93c5fd;
-    --indigo: #818cf8;
-    --indigo-soft: rgba(129, 140, 248, 0.18);
-    --indigo-border: rgba(165, 180, 252, 0.34);
-    --indigo-text: #c7d2fe;
+    --accent-text: #6ee7dc;
+    --cobalt: #5ba4df;
+    --cobalt-soft: rgba(91, 164, 223, 0.17);
+    --cobalt-border: rgba(91, 164, 223, 0.34);
+    --cobalt-text: #a5d2f7;
+    --indigo: #2dd4bf;
+    --indigo-soft: rgba(20, 184, 166, 0.17);
+    --indigo-border: rgba(45, 212, 191, 0.34);
+    --indigo-text: #6ee7dc;
     --emerald: #10b981;
-    --emerald-soft: rgba(16, 185, 129, 0.18);
+    --emerald-soft: rgba(16, 185, 129, 0.17);
     --emerald-border: rgba(52, 211, 153, 0.34);
     --emerald-text: #6ee7b7;
-    --amber: #f59e0b;
-    --amber-soft: rgba(245, 158, 11, 0.18);
-    --amber-border: rgba(251, 191, 36, 0.34);
-    --amber-text: #fcd34d;
-    --red: #f43f5e;
-    --red-soft: rgba(244, 63, 94, 0.18);
-    --red-border: rgba(251, 113, 133, 0.36);
-    --red-text: #fda4af;
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
-    --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.48);
-    --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.68);
-    --code-bg: #081524;
-    --code-text: #d6e6f5;
+    --amber: #f3b544;
+    --amber-soft: rgba(243, 181, 68, 0.17);
+    --amber-border: rgba(243, 181, 68, 0.34);
+    --amber-text: #fbd385;
+    --red: #f45b69;
+    --red-soft: rgba(244, 91, 105, 0.17);
+    --red-border: rgba(244, 91, 105, 0.35);
+    --red-text: #fda9b1;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 50px -14px rgba(0, 0, 0, 0.65);
+    --code-bg: #0d1d2d;
+    --code-text: #d6e5f0;
   }
 
   :root {
@@ -175,7 +179,10 @@
     margin: 0;
     font-family: var(--font-sans);
     background-color: var(--bg-canvas);
-    background-image: var(--bg-gradient);
+    background-image: var(--bg-gradient), var(--bg-image);
+    background-size: cover, cover;
+    background-position: center top, center top;
+    background-attachment: fixed, fixed;
     min-height: 100vh;
     color: var(--text);
     line-height: 1.5;
@@ -257,7 +264,6 @@
      ========================================================================== */
   header.sovereign-header {
     background: var(--header-bg);
-    backdrop-filter: blur(12px);
     color: var(--header-text);
     border-bottom: 1px solid var(--header-border);
     position: sticky;
@@ -267,7 +273,7 @@
   .topbar-inner {
     max-width: var(--container-max);
     margin: 0 auto;
-    padding: 8px 32px;
+    padding: 5px 32px;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -277,35 +283,44 @@
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
     flex-shrink: 0;
     cursor: pointer;
     border-radius: 10px;
-    padding: 2px 6px 2px 2px;
+    padding-right: 4px;
     transition: opacity .2s ease;
   }
   .brand:hover { opacity: 0.92; }
-  .brand-mark-svg {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-    display: block;
-  }
-  .brand-mark-stroke { stroke: #0c2d48; }
-  .brand-mark-arrow-down { fill: #0c2d48; }
-  [data-theme="dark"] .brand-mark-stroke { stroke: #dbeafe; }
-  [data-theme="dark"] .brand-mark-arrow-down { fill: #e2f1ff; }
   .brand-name {
     margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font: 800 19px/1 var(--font-display);
-    letter-spacing: -0.03em;
-    color: var(--header-text);
+    width: 164px;
+    height: 52px;
+    position: relative;
+    overflow: hidden;
+    display: block;
   }
-  .brand-word-trade { font-weight: 800; color: var(--header-text); }
-  .brand-word-graph { font-weight: 600; color: var(--accent-bright); }
+  .brand-logo-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.12);
+    pointer-events: none;
+    user-select: none;
+  }
+  .brand-logo-light { display: block; mix-blend-mode: multiply; }
+  .brand-logo-dark { display: none; }
+  [data-theme="dark"] .brand-logo-light { display: none; }
+  [data-theme="dark"] .brand-logo-dark { display: block; }
+  .brand-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .brand small { display: none; }
 
   /* Primary Multi-Page Navigation (Single-Row + Grouped Task Switcher Palette) */
@@ -577,8 +592,8 @@
   }
 
   @media (max-width: 420px) {
-    .brand-word-trade, .brand-word-graph { display: none; }
-    .brand-mark-svg { width: 34px; height: 34px; }
+    .brand-name { width: 42px; height: 42px; }
+    .brand-logo-img { object-position: left center; transform: scale(1.25); }
   }
   @media (max-width: 780px) {
     .topbar-inner { flex-wrap: wrap; padding: 8px 14px; gap: 8px 10px; }
@@ -622,18 +637,7 @@
     box-shadow: var(--shadow-sm);
   }
   .card.featured-card {
-    border-top: 3px solid var(--accent-bright);
-  }
-  #worksheetBuilderPane .card.featured-card,
-  #rooBuilderPane .card.featured-card {
-    border-top-color: var(--indigo);
-  }
-  #evidenceAuditBuilderPane .card.featured-card {
-    border-top-color: var(--amber);
-  }
-  #counterfactualBuilderPane .card.featured-card,
-  #regimesBuilderPane .card.featured-card {
-    border-top-color: var(--cobalt);
+    border-top: 2px solid var(--accent-bright);
   }
   .card-header {
     display: flex;
@@ -1692,28 +1696,21 @@
     transform: translateY(-2px);
   }
   .hub-goal-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
+    background: rgba(12, 35, 54, 0.72);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(8px);
+  }
+  .hub-tool-ico {
     background: var(--accent-soft);
     color: var(--accent-text);
-    border: 1px solid var(--accent-border);
   }
-  .hub-goal-icon.tone-emerald { background: var(--emerald-soft); color: var(--emerald-text); border-color: var(--emerald-border); }
-  .hub-goal-icon.tone-teal { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent-border); }
-  .hub-goal-icon.tone-cobalt { background: var(--cobalt-soft); color: var(--cobalt-text); border-color: var(--cobalt-border); }
-  .hub-goal-icon.tone-amber { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
-  .hub-goal-icon.tone-indigo,
-  .hub-goal-icon.tone-violet { background: var(--indigo-soft); color: var(--indigo-text); border-color: var(--indigo-border); }
-  .hub-tool-ico.tone-teal { background: var(--accent-soft); color: var(--accent-text); }
-  .hub-tool-ico.tone-cobalt { background: var(--cobalt-soft); color: var(--cobalt-text); }
-  .hub-tool-ico.tone-indigo { background: var(--indigo-soft); color: var(--indigo-text); }
-  .hub-tool-ico.tone-amber { background: var(--amber-soft); color: var(--amber-text); }
-  .hub-tool-ico.tone-emerald { background: var(--emerald-soft); color: var(--emerald-text); }
-  .hub-tool-ico.tone-rose { background: var(--red-soft); color: var(--red-text); }
   .hub-goal-body {
     flex: 1;
     min-width: 0;
@@ -2150,11 +2147,14 @@
   [data-theme="dark"] .hub-search-input::placeholder { color: #8da8c2; }
   [data-theme="dark"] .hub-search-wrap svg { color: #5eead4; }
   .hub-search-input:focus-visible { outline-color: #ffc44a; }
-  .hub-primary-grid { gap: 14px; margin-bottom: 30px; }
+  .hub-primary-grid { gap: 16px; margin-bottom: 30px; }
   .hub-goal-card {
-    padding: 20px;
+    padding: 0;
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
     will-change: transform;
     transition:
       transform .34s cubic-bezier(.22, 1, .36, 1),
@@ -2162,30 +2162,53 @@
       box-shadow .34s cubic-bezier(.22, 1, .36, 1),
       background-color .28s ease;
   }
-  .hub-goal-card::before {
+  .hub-goal-media {
+    position: relative;
+    width: 100%;
+    height: 118px;
+    overflow: hidden;
+    background: #0c2338;
+    border-bottom: 1px solid var(--border);
+  }
+  .hub-goal-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+  }
+  .hub-goal-media::after {
     content: "";
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--card-accent, var(--accent-bright));
-    opacity: 0.72;
-    transition: opacity .28s ease;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 28, 46, 0.14) 0%, rgba(8, 28, 46, 0.56) 100%);
+    pointer-events: none;
   }
-  .hub-goal-card.tone-amber { --card-accent: #f59e0b; }
-  .hub-goal-card.tone-teal { --card-accent: #0d9488; }
-  .hub-goal-card.tone-cobalt { --card-accent: #2563eb; }
-  .hub-goal-card.tone-indigo { --card-accent: #6366f1; }
-  .hub-goal-card:hover::before,
-  .hub-goal-card:focus-visible::before { opacity: 1; }
+  .hub-goal-card:hover .hub-goal-media img,
+  .hub-goal-card:focus-visible .hub-goal-media img {
+    transform: scale(1.05);
+  }
+  .hub-goal-media .hub-goal-icon {
+    position: absolute;
+    left: 14px;
+    bottom: 11px;
+    z-index: 2;
+  }
+  .hub-goal-body {
+    padding: 16px 18px 18px;
+    position: relative;
+    width: 100%;
+    flex: 1;
+  }
   .hub-goal-card:hover,
   .hub-goal-card:focus-visible {
-    border-color: var(--card-accent, var(--accent-bright));
-    box-shadow: 0 14px 28px -12px rgba(12, 36, 56, 0.16), 0 4px 12px -4px rgba(255, 197, 77, 0.20);
+    border-color: var(--accent-bright);
+    box-shadow: 0 16px 32px -12px rgba(12, 35, 54, 0.18), 0 4px 12px -4px rgba(243, 183, 68, 0.22);
     transform: translateY(-3px);
   }
   [data-theme="dark"] .hub-goal-card:hover,
   [data-theme="dark"] .hub-goal-card:focus-visible {
-    box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(94, 234, 212, 0.25);
+    box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(45, 212, 191, 0.32);
   }
   .hub-goal-card:active {
     transform: translateY(-1px) scale(0.992);
@@ -2193,17 +2216,17 @@
   }
   .hub-goal-card .hub-goal-arrow {
     position: absolute;
-    top: 21px;
-    right: 18px;
+    top: 17px;
+    right: 16px;
     transition: transform .34s cubic-bezier(.22, 1, .36, 1), color .26s ease;
   }
   .hub-goal-card:hover .hub-goal-arrow,
   .hub-goal-card:focus-visible .hub-goal-arrow {
-    color: var(--text);
+    color: var(--accent-bright);
     transform: translateX(4px);
   }
   .hub-goal-card .hub-goal-icon {
-    box-shadow: 0 0 0 0 rgba(255, 197, 77, 0);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     transform: scale(1);
     transition:
       background-color .34s cubic-bezier(.22, 1, .36, 1),
@@ -2217,11 +2240,11 @@
   }
   .hub-goal-card:hover .hub-goal-icon,
   .hub-goal-card:focus-visible .hub-goal-icon {
-    background: #ffc54d;
-    border-color: #f5b038;
-    color: #102c3e;
+    background: #f5b942;
+    border-color: #f5b942;
+    color: #0d2336;
     transform: scale(1.06);
-    box-shadow: 0 8px 18px -5px rgba(255, 197, 77, 0.58), 0 0 0 4px rgba(255, 197, 77, 0.16);
+    box-shadow: 0 8px 18px -4px rgba(245, 185, 66, 0.62);
   }
   .hub-goal-card:hover .hub-goal-icon svg,
   .hub-goal-card:focus-visible .hub-goal-icon svg {
@@ -2464,7 +2487,9 @@
     .review-heading .kicker { text-shadow: 0 1px 5px #062a3b; }
     .hub-intro h2 { font-size: 32px; margin: 10px 0 120px; }
     .hub-primary-grid { gap: 10px; }
-    .hub-goal-card { padding: 16px 34px 16px 14px; gap: 12px; }
+    .hub-goal-card { padding: 0; gap: 0; }
+    .hub-goal-media { height: 102px; }
+    .hub-goal-body { padding: 13px 34px 14px 14px; }
     .hub-goal-card .hub-goal-arrow { right: 12px; top: 14px; }
     .hub-goal-title { font-size: 15px; }
     .hub-goal-desc { font-size: 13px; }
@@ -2492,25 +2517,11 @@
 <a href="#mainContent" class="skip-link" id="skipToMainLink">Lewati ke konten utama</a>
 <header class="sovereign-header">
   <div class="topbar-inner">
-    <div class="brand" role="button" aria-label="TradeGraph" tabindex="0" onclick="setMode('hub')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setMode('hub');}" title="Kembali ke TradeGraph Task Hub">
+    <div class="brand" role="button" aria-label="TradeGraph" tabindex="0" onclick="setMode('hub')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setMode('hub');}" title="Kembali ke Beranda">
       <h1 class="brand-name">
-        <svg class="brand-mark-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#0d9488" stroke-width="2.4" fill="none" opacity="0.55"/>
-          <line x1="32" y1="4" x2="32" y2="26" stroke="#0d9488" stroke-width="2" opacity="0.65"/>
-          <line x1="8" y1="18" x2="29" y2="30" stroke="#0d9488" stroke-width="2" opacity="0.65"/>
-          <line x1="56" y1="18" x2="35" y2="30" class="brand-mark-stroke" stroke-width="2" opacity="0.6"/>
-          <line x1="32" y1="60" x2="32" y2="38" class="brand-mark-stroke" stroke-width="2" opacity="0.6"/>
-          <path d="M12 41 L32 23 L29 19 L43 17 L40 31 L36 27 L16 45 Z" fill="#0d9488"/>
-          <path d="M52 23 L32 41 L35 45 L21 47 L24 33 L28 37 L48 19 Z" class="brand-mark-arrow-down"/>
-          <circle cx="32" cy="4" r="3.2" fill="#0d9488"/>
-          <circle cx="8" cy="18" r="3.2" fill="#0d9488"/>
-          <circle cx="8" cy="46" r="3.2" fill="#0d9488"/>
-          <circle cx="56" cy="18" r="3.2" class="brand-mark-arrow-down"/>
-          <circle cx="56" cy="46" r="3.2" class="brand-mark-arrow-down"/>
-          <circle cx="32" cy="60" r="3.2" class="brand-mark-arrow-down"/>
-          <circle cx="32" cy="32" r="4.2" fill="#f5b038"/>
-        </svg>
-        <span id="appTitle"><span class="brand-word-trade">Trade</span><span class="brand-word-graph">Graph</span></span>
+        <img class="brand-logo-img brand-logo-light" src="/brand/tradegraph-light.png" alt="TradeGraph" />
+        <img class="brand-logo-img brand-logo-dark" src="/brand/tradegraph-dark.png" alt="TradeGraph" />
+        <span id="appTitle" class="brand-sr-only">TradeGraph</span>
       </h1>
       <small id="appSubtitle">Kalkulator Tarif FTA, Pajak Impor-Ekspor, Lartas &amp; Bea Keluar</small>
     </div>
@@ -2629,7 +2640,7 @@
           <div class="card-header">
             <h2 class="card-title" id="lblScreenHeading" style="margin:0;">Cek Boleh Kirim &amp; Izin</h2>
           </div>
-          <p class="form-intro-note" id="lblScreenSub">Pilih arah pengiriman dan kode HS untuk cek larangan atau izin yang diperlukan.</p>
+          <p class="form-intro-note" id="lblScreenSub">Pilih arah kirim dan kode HS untuk cek larangan dan izin.</p>
           <div class="form-step-tabs" id="screenDirTabs" data-active-idx="0" style="margin-bottom:16px;">
             <button type="button" class="form-step-btn active" id="screenDirImportBtn" onclick="setScreeningDirection('import')">Cek Impor</button>
             <button type="button" class="form-step-btn" id="screenDirExportBtn" onclick="setScreeningDirection('export')">Cek Ekspor</button>
@@ -2673,7 +2684,7 @@
           <div class="card-header">
             <h2 class="card-title" id="lblRooHeading" style="margin:0;">Uji Asal Barang (RoO)</h2>
           </div>
-          <p class="form-intro-note">Periksa syarat asal FTA dan bahan baku untuk mengetahui apakah barang memenuhi tarif preferensi.</p>
+          <p class="form-intro-note">Uji syarat asal FTA dan bahan baku untuk tarif preferensi.</p>
           <div class="form-step-tabs" id="rooDirTabs" data-active-idx="0" style="margin-bottom:14px;">
             <button type="button" class="form-step-btn active" id="rooDirImportBtn" onclick="setRooDirection('import')">Impor (Masuk ID)</button>
             <button type="button" class="form-step-btn" id="rooDirExportBtn" onclick="setRooDirection('export')">Ekspor (Dari ID)</button>
@@ -2776,7 +2787,7 @@
           <div class="card-header">
             <h2 class="card-title" id="lblWsHeading" style="margin:0;">Lembar Biaya FTA (RVC/QVC &amp; De Minimis)</h2>
           </div>
-          <p class="form-intro-note" id="lblWsSub">Hitung RVC/QVC tidak langsung, periksa batas De Minimis nilai FOB maupun berat tekstil (Bab 50–63) per jalur PSR lintas 6 FTA sebelum lanjut ke uji asal barang.</p>
+          <p class="form-intro-note" id="lblWsSub">Hitung RVC/QVC dan batas De Minimis nilai atau berat untuk 6 FTA.</p>
           <div class="route-visualizer hidden" id="wsRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field">
@@ -2837,7 +2848,7 @@
           </div>
           <label class="check-chip" style="margin-bottom:14px;">
             <input type="checkbox" id="wsValuationClosed" />
-            <span id="lblWsClosed">Seluruh biaya bahan non-originating dalam satu batch &amp; mata uang yang sama sudah lengkap (valuasi ditutup)</span>
+            <span id="lblWsClosed">Semua biaya bahan non-originating sudah lengkap</span>
           </label>
           <div class="actions-row">
             <button type="button" class="btn btn-primary" id="btnRunWorksheet" style="flex:1;">Hitung RVC &amp; Batas Biaya</button>
@@ -2851,7 +2862,7 @@
           <div class="card-header">
             <h2 class="card-title" id="lblAuditHeading" style="margin:0;">Audit Bukti &amp; Konflik Dokumen (CQ10)</h2>
           </div>
-          <p class="form-intro-note" id="lblAuditSub">Deteksi kontradiksi nilai antar-dokumen, SKA kedaluwarsa, ketidakcocokan kiriman, dan klaim belum diverifikasi menggunakan SHACL &amp; HermiT OWL 2 DL.</p>
+          <p class="form-intro-note" id="lblAuditSub">Cek konflik angka RVC, SKA kedaluwarsa, dan klaim belum terverifikasi.</p>
           <div class="route-visualizer hidden" id="auditRouteVisualizer"></div>
           <div class="field">
             <label for="auditHsCode_btn" id="lblAuditHs">Kode HS Produk</label>
@@ -2891,7 +2902,7 @@
           <div class="card-header">
             <h2 class="card-title" style="margin:0;">Cek Impor Sementara</h2>
           </div>
-          <p class="form-intro-note">Uji kelayakan barang pameran atau proyek serta susun tenggat ekspor kembalinya.</p>
+          <p class="form-intro-note">Uji syarat impor sementara dan tenggat ekspor kembali.</p>
           <div class="route-visualizer hidden" id="tempRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field">
@@ -2995,7 +3006,7 @@
           <div class="card-header">
             <h2 class="card-title" style="margin:0;">Cari Kode HS (BTKI 2022)</h2>
           </div>
-          <p class="form-intro-note">Ketik nama produk atau pilih cirinya untuk menemukan kode HS 8 digit yang tepat.</p>
+          <p class="form-intro-note">Ketik nama atau pilih ciri produk untuk menemukan kode HS 8 digit.</p>
           <div class="field">
             <label for="hsClsQuery">Kata Kunci / Deskripsi Produk</label>
             <input type="text" id="hsClsQuery" placeholder="Mis. baja gulungan, baterai lithium, sawit, pompa air, pakaian bekas..." />
@@ -3037,7 +3048,7 @@
           <div class="card-header">
             <h2 class="card-title" style="margin:0;">Simulasi Hemat Tarif (What-If)</h2>
           </div>
-          <p class="form-intro-note">Cari perubahan bahan baku, nilai lokal, atau rute agar barang mendapat tarif FTA lebih rendah.</p>
+          <p class="form-intro-note">Cari perubahan bahan, nilai lokal, atau rute agar tarif lebih hemat.</p>
           <div class="form-step-tabs" id="cfDirTabs" data-active-idx="0" style="margin-bottom:14px;">
             <button type="button" class="form-step-btn active" id="cfDirImportBtn" onclick="setCfDirection('import')">Simulasi Impor</button>
             <button type="button" class="form-step-btn" id="cfDirExportBtn" onclick="setCfDirection('export')">Simulasi Ekspor</button>
@@ -3083,7 +3094,7 @@
           <div class="card-header">
             <h2 class="card-title" style="margin:0;">Bandingkan Fasilitas Kepabeanan</h2>
           </div>
-          <p class="form-intro-note">Bandingkan PIB + FTA, Impor Sementara, KITE, dan Kawasan Berikat sesuai tujuan usaha Anda.</p>
+          <p class="form-intro-note">Bandingkan PIB + FTA, Impor Sementara, KITE, dan Kawasan Berikat.</p>
           <div class="grid-2">
             <div class="field">
               <label for="regDirection">Arah Transaksi</label>
@@ -3660,11 +3671,8 @@
   </div>
 </div>
 
-<footer class="app-footer">
-  <div>
-    <strong>TradeGraph Maritime Trade Intelligence</strong> &mdash; <span id="footerLegalText">Mengacu pada BTKI 2022, PMK Bea Masuk FTA &amp; Bea Keluar, Permendag Lartas, dan PerBPOM Resmi</span>
-  </div>
-  <div class="admin-only" style="display:flex;gap:8px;align-items:center;">
+<footer class="app-footer admin-only" style="justify-content:flex-end;">
+  <div style="display:flex;gap:8px;align-items:center;">
     <span class="pill mono" id="kbVersionPill">KB ...</span>
     <span class="pill mono" id="kbShaPill">sha256 ...</span>
   </div>
@@ -5292,13 +5300,13 @@ function renderDraftQuickChecks() {
   if (MODE === "import") {
     return `
       <div class="review-quick-block">
-        <div class="review-quick-sep">${t("Atau pemeriksaan instan (lewati uji FTA)", "Or instant check (skips FTA)")}</div>
+        <div class="review-quick-sep">${t("Atau cek cepat tanpa uji FTA", "Or quick check without FTA")}</div>
         <div class="review-quick-list">
           <button type="button" class="review-quick-btn" id="reviewQuickImportLartas" onclick="runQuickLartas()">
             <span class="review-quick-ico">${UI_ICONS.shield}</span>
             <span class="review-quick-copy">
-              <span class="review-quick-title">${t("Cek Izin Lartas Impor Saja", "Check Import Permits Only")} <span class="review-quick-badge">${t("Instan", "Instant")}</span></span>
-              <span class="review-quick-sub">${t("Hanya butuh Kode HS, Tanggal & Jenis API — cek larangan, PI, LS, dan BPOM tanpa menghitung tarif FTA.", "Needs only HS Code, Date & API — checks bans, PI, LS, and BPOM without running FTA calculation.")}</span>
+              <span class="review-quick-title">${t("Cek Izin Lartas Impor Saja", "Import Permits Only")} <span class="review-quick-badge">${t("Instan", "Instant")}</span></span>
+              <span class="review-quick-sub">${t("Cek larangan, PI, LS, dan BPOM tanpa hitung tarif FTA.", "Check bans, PI, LS, and BPOM without tariff calculation.")}</span>
             </span>
             <span class="hub-goal-arrow">${UI_ICONS.arrowRight}</span>
           </button>
@@ -5308,21 +5316,21 @@ function renderDraftQuickChecks() {
   if (MODE === "export") {
     return `
       <div class="review-quick-block">
-        <div class="review-quick-sep">${t("Atau pemeriksaan instan (lewati syarat SKA FTA)", "Or instant check (skips FTA CO rules)")}</div>
+        <div class="review-quick-sep">${t("Atau cek cepat tanpa uji SKA", "Or quick check without CO rules")}</div>
         <div class="review-quick-list">
           <button type="button" class="review-quick-btn" id="reviewQuickExportDuty" onclick="runQuickExportDuty()">
             <span class="review-quick-ico">${UI_ICONS.calculator}</span>
             <span class="review-quick-copy">
               <span class="review-quick-title">${t("Hitung Bea Keluar Saja", "Export Duty Only")} <span class="review-quick-badge">${t("Instan", "Instant")}</span></span>
-              <span class="review-quick-sub">${t("Hanya butuh Kode HS, Tanggal & Berat/HR/HPE — cek tarif & estimasi Bea Keluar (PMK 38/2024 jo. 68/2025).", "Needs only HS Code, Date & Weight/HR/HPE — calculates export duty instantly.")}</span>
+              <span class="review-quick-sub">${t("Hitung tarif dan estimasi Bea Keluar dari HS dan harga patokan.", "Calculate export duty rate and estimate from HS and reference price.")}</span>
             </span>
             <span class="hub-goal-arrow">${UI_ICONS.arrowRight}</span>
           </button>
           <button type="button" class="review-quick-btn" id="reviewQuickExportLartas" onclick="runQuickExportLartas()">
             <span class="review-quick-ico">${UI_ICONS.shield}</span>
             <span class="review-quick-copy">
-              <span class="review-quick-title">${t("Cek Izin Ekspor (Lartas) Saja", "Export Permits Only")} <span class="review-quick-badge">${t("Instan", "Instant")}</span></span>
-              <span class="review-quick-sub">${t("Periksa larangan ekspor serta kewajiban ET, PE, LS, dan PEB secara langsung.", "Check export prohibitions and ET, PE, LS, and PEB permit requirements directly.")}</span>
+              <span class="review-quick-title">${t("Cek Izin Ekspor Saja", "Export Permits Only")} <span class="review-quick-badge">${t("Instan", "Instant")}</span></span>
+              <span class="review-quick-sub">${t("Cek larangan ekspor serta kewajiban ET, PE, LS, dan PEB.", "Check export bans and ET, PE, LS, and PEB requirements.")}</span>
             </span>
             <span class="hub-goal-arrow">${UI_ICONS.arrowRight}</span>
           </button>
@@ -5384,49 +5392,27 @@ function renderDraft() {
   const r = computeDraftReadiness();
   const isExample = draftSource.startsWith("example");
   const isTransfer = draftSource === "transfer" || draftSource === "example-transfer";
-  const kickerText = draftSource === "example-transfer" ? t("Contoh dari langkah sebelumnya", "Example from previous step")
-    : draftSource === "example-edited" ? t("Contoh dimodifikasi", "Modified example")
-    : draftSource === "example" ? t("Data contoh aktif", "Active example")
-    : draftSource === "transfer" ? t("Terusan hasil analisis", "Carried from previous result")
-    : draftSource === "edited" ? t("Draf sedang diedit", "Draft in progress")
+  const kickerText = !r.ready
+    ? t(`Perlu dilengkapi: ${r.missing.slice(0, 2).join(", ")}${r.missing.length > 2 ? ` (+${r.missing.length - 2})` : ""}`, `Missing: ${r.missing.slice(0, 2).join(", ")}${r.missing.length > 2 ? ` (+${r.missing.length - 2})` : ""}`)
+    : isExample ? t("Data contoh", "Example data")
+    : isTransfer ? t("Terusan hasil sebelumnya", "From previous step")
+    : draftSource === "edited" ? t("Draf diperbarui", "Draft updated")
     : t("Draf baru", "New draft");
 
-  const pillCls = r.ready ? (isExample ? "is-example" : "is-ready") : "is-incomplete";
-  const pillText = r.ready
-    ? (isExample ? t(`Siap diuji · ${r.completed}/${r.total} contoh terisi`, `Ready to test · ${r.completed}/${r.total} sample filled`)
-        : t(`Siap dianalisis · ${r.completed}/${r.total} lengkap`, `Ready to run · ${r.completed}/${r.total} complete`))
-    : t(`Belum lengkap · ${r.completed}/${r.total} wajib`, `Incomplete · ${r.completed}/${r.total} required`);
-
-  const progressCaption = r.ready
-    ? (isExample
-        ? t("Skenario contoh lengkap dan siap dijalankan. Ubah angka bila ingin menguji pengiriman Anda.", "Sample scenario is complete and ready. Edit values anytime to test your own shipment.")
-        : isTransfer
-          ? t("Seluruh parameter terusan terisi. Klik tombol di bawah untuk evaluasi lanjutan.", "Transferred parameters are prefilled. Run below to continue evaluation.")
-          : t("Semua data wajib sudah lengkap. Anda siap menjalankan analisis kepatuhan.", "All required fields are filled. Ready to run compliance evaluation."))
-    : t(`Lengkapi data wajib berikut: ${r.missing.join(", ")}.`, `Complete required fields: ${r.missing.join(", ")}.`);
+  const bodyNote = isExample
+    ? `<p>${t("Data contoh terisi. Ganti dengan detail pengiriman Anda sebelum mengajukan dokumen.", "Sample data loaded. Replace with your shipment details before filing.")}</p>`
+    : (!r.ready ? `<p>${t(`Lengkapi ${r.missing.join(", ")} pada formulir di kiri.`, `Fill in ${r.missing.join(", ")} on the left.`)}</p>` : `<div style="height:14px;"></div>`);
 
   $("resultsPane").innerHTML = `
     <div class="review-sheet">
       <div class="review-heading">
-        <div class="review-status-row">
-          <span class="kicker">${esc(kickerText)}</span>
-          <span class="readiness-pill ${pillCls}"><span class="r-dot" aria-hidden="true"></span>${esc(pillText)}</span>
-        </div>
+        <span class="kicker">${esc(kickerText)}</span>
         <h2 id="assessmentTitle">${t("Tinjau data", "Review inputs")}</h2>
-        <div class="review-progress-wrap">
-          <div class="review-progress-track" role="progressbar" aria-valuenow="${r.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(t("Kelengkapan data wajib", "Required input readiness"))}">
-            <div class="review-progress-fill" style="width:${Math.max(r.pct, 6)}%;"></div>
-          </div>
-          <div class="review-progress-caption">${esc(progressCaption)}</div>
-        </div>
       </div>
       <div class="review-body">
         <dl>${reviewRows().map(([label,value]) => `<div><dt>${esc(label)}</dt>
           <dd class="${value ? "" : "missing"}">${esc(value || "—")}</dd></div>`).join("")}</dl>
-        <p>${r.ready
-          ? (isExample ? t("Ganti data contoh dengan data pengiriman Anda sebelum mengambil keputusan bisnis.", "Replace the example with your actual shipment details before filing.")
-              : t("Periksa kembali ringkasan di atas lalu jalankan pemeriksaan.", "Confirm the summary above and run the assessment."))
-          : t("Isi kolom yang masih bertanda (—) di formulir sebelah kiri, atau gunakan tombol pemeriksaan instan di bawah bila tersedia.", "Fill in the remaining (—) fields on the left, or use an instant check below if available.")}</p>
+        ${bodyNote}
         <button type="button" class="btn review-run" onclick="$(TASK_FIELDS[MODE].button).click()">
           ${esc(action.textContent.trim())} ${UI_ICONS.arrowRight}
         </button>
@@ -7143,157 +7129,148 @@ const TASK_CATALOG_META = [
   {
     mode: "screening",
     primary: true,
-    tone: "tone-amber",
+    media: "/brand/card-permits.jpg",
     iconKey: "shield",
     num: 1,
     titleId: "Cek Boleh Kirim & Izin",
-    titleEn: "Check Eligibility & Permits",
-    descId: "Periksa apakah barang boleh impor/ekspor atau memerlukan izin Lartas.",
-    descEn: "Check if goods are allowed, prohibited, or require import/export permits.",
+    titleEn: "Eligibility & Permits",
+    descId: "Cek larangan barang dan izin Lartas impor atau ekspor.",
+    descEn: "Check trade bans and import/export permit rules.",
     keywords: "screening lartas larangan izin pi ls bpom et pe boleh impor ekspor",
   },
   {
     mode: "import",
     primary: true,
-    tone: "tone-teal",
+    media: "/brand/card-import.jpg",
     iconKey: "ship",
     num: 2,
     titleId: "Hitung Tarif & Pajak Impor",
-    titleEn: "Import Tariff & Tax Calculator",
-    descId: "Bandingkan tarif FTA termurah beserta estimasi Bea Masuk, PPN, dan PPh.",
-    descEn: "Compare active FTA rates to minimize import duty, VAT, and income tax.",
+    titleEn: "Import Tariff & Tax",
+    descId: "Bandingkan tarif FTA, Bea Masuk, PPN, dan PPh.",
+    descEn: "Compare FTA duty rates, VAT, and income tax.",
     keywords: "impor pib fta pajak pdri bea masuk atiga rcep acfta ijepa tarif",
   },
   {
     mode: "export",
     primary: true,
-    tone: "tone-cobalt",
+    media: "/brand/card-export.jpg",
     iconKey: "globe",
     num: 3,
     titleId: "Hitung Bea Keluar & Ekspor",
-    titleEn: "Export Duty & Compliance",
-    descId: "Hitung Bea Keluar, syarat ekspor, dan pilihan SKA terbaik untuk pembeli.",
-    descEn: "Calculate export duty, permits, and the best FTA certificate for buyers.",
+    titleEn: "Export Duty & Permits",
+    descId: "Hitung Bea Keluar, syarat ekspor, dan SKA terbaik.",
+    descEn: "Calculate export duty, permits, and best CO scheme.",
     keywords: "ekspor peb bea keluar ska pmk 68 back to back transit cpo kakao",
   },
   {
     mode: "docs",
     primary: true,
-    tone: "tone-indigo",
+    media: "/brand/card-docs.jpg",
     iconKey: "fileText",
     num: 4,
     titleId: "Buat Draf Dokumen",
-    titleEn: "Generate Draft Documents",
-    descId: "Isi formulir syarat secara otomatis lalu unduh dalam format Word (.docx).",
-    descEn: "Auto-fill required compliance forms and export ready-to-print .docx files.",
+    titleEn: "Draft Documents",
+    descId: "Siapkan formulir syarat otomatis dalam format Word (.docx).",
+    descEn: "Prepare required forms and download ready .docx files.",
     keywords: "dokumen template docx zip ska dv20 pi ls bpom surat draf",
   },
   {
     mode: "hs_classify",
     primary: false,
-    tone: "tone-teal",
     iconKey: "tag",
     num: 5,
     titleId: "Cari Kode HS",
     titleEn: "Find HS Code",
-    descId: "Temukan kode HS 8 digit dari nama atau ciri produk Anda",
-    descEn: "Identify the right 8-digit BTKI code from product traits",
+    descId: "Temukan kode HS 8 digit dari ciri produk.",
+    descEn: "Find the matching 8-digit BTKI code from product traits.",
     keywords: "cari hs klasifikasi btki owl facet kode produk",
   },
   {
     mode: "worksheet",
     primary: false,
-    tone: "tone-indigo",
     iconKey: "calculator",
     num: 6,
-    titleId: "Lembar Biaya FTA (6 FTA)",
+    titleId: "Lembar Biaya FTA",
     titleEn: "Multi-FTA Cost Worksheet",
-    descId: "Hitung RVC/QVC, De Minimis nilai & berat tekstil Bab 50–63 lintas 6 FTA",
-    descEn: "Calculate indirect RVC/QVC, value & textile weight De Minimis across 6 FTAs",
+    descId: "Hitung RVC/QVC dan batas De Minimis untuk 6 FTA.",
+    descEn: "Screen RVC/QVC and value or weight De Minimis across 6 FTAs.",
     keywords: "lembar biaya fta atiga rcep acfta ijepa ikcepa iacepa rvc qvc de minimis berat tekstil vnm fob worksheet",
   },
   {
     mode: "roo",
     primary: false,
-    tone: "tone-indigo",
     iconKey: "microscope",
     num: 7,
     titleId: "Uji Asal Barang (RoO)",
-    titleEn: "Rules of Origin (RoO) Check",
-    descId: "Periksa syarat asal FTA dan bahan baku yang menghambat",
-    descEn: "Verify PSR criteria and diagnose blocking BOM materials",
+    titleEn: "Rules of Origin (RoO)",
+    descId: "Uji syarat asal FTA dan bahan baku yang menghambat.",
+    descEn: "Test PSR criteria and find blocking BOM materials.",
     keywords: "roo asal barang bom rvc ctc wo dv20 kumulasi hermit",
   },
   {
     mode: "evidence_audit",
     primary: false,
-    tone: "tone-rose",
     iconKey: "shield",
     num: 8,
-    titleId: "Audit Bukti & Konflik (CQ10)",
-    titleEn: "Evidence Conflict Audit (CQ10)",
-    descId: "Deteksi konflik nilai antar-dokumen, SKA kedaluwarsa & klaim belum diverifikasi",
-    descEn: "Detect cross-document contradictions, expired COs & unverified claims via SHACL/HermiT",
+    titleId: "Audit Bukti & Konflik",
+    titleEn: "Evidence Conflict Audit",
+    descId: "Cek konflik nilai RVC, SKA kedaluwarsa, dan klaim bukti.",
+    descEn: "Spot conflicting RVC values, expired COs, and unverified claims.",
     keywords: "audit bukti konflik cq10 shacl hermit dokumen ska rvc kontradiksi kedaluwarsa mismatch",
   },
   {
     mode: "counterfactual",
     primary: false,
-    tone: "tone-cobalt",
     iconKey: "sparkles",
     num: 9,
-    titleId: "Simulasi Hemat Tarif (What-If)",
+    titleId: "Simulasi Hemat Tarif",
     titleEn: "Tariff Savings Simulator",
-    descId: "Cari perubahan bahan atau rute untuk membuka tarif 0%",
-    descEn: "Test BOM, RVC, or route changes to unlock lower FTA rates",
+    descId: "Uji perubahan bahan atau rute untuk membuka tarif 0%.",
+    descEn: "Test material or route changes to unlock lower FTA rates.",
     keywords: "counterfactual what if simulasi hemat repair bom sourcing",
   },
   {
     mode: "regimes",
     primary: false,
-    tone: "tone-cobalt",
     iconKey: "building",
     num: 10,
-    titleId: "Bandingkan Fasilitas Kepabeanan",
+    titleId: "Bandingkan Fasilitas",
     titleEn: "Compare Customs Regimes",
-    descId: "Bandingkan PIB, KITE, Kawasan Berikat & Impor Sementara",
-    descEn: "Compare PIB+FTA, KITE, Bonded Zone, and Temporary Import",
+    descId: "Bandingkan PIB, KITE, Kawasan Berikat, dan Impor Sementara.",
+    descEn: "Compare PIB, KITE, Bonded Zone, and Temporary Import.",
     keywords: "rezim fasilitas kite kawasan berikat bc 2.3 pib",
   },
   {
     mode: "temp_import",
     primary: false,
-    tone: "tone-amber",
     iconKey: "refresh",
     num: 11,
     titleId: "Cek Impor Sementara",
-    titleEn: "Temporary Import Check",
-    descId: "Uji syarat barang pameran/proyek & jadwal ekspor kembali",
-    descEn: "Verify PMK 178/2017 rules and H+30 re-export deadlines",
+    titleEn: "Temporary Import",
+    descId: "Uji syarat barang pameran dan tenggat ekspor kembali.",
+    descEn: "Check exhibition rules and re-export deadlines.",
     keywords: "impor sementara pameran proyek pmk 178 re-export",
   },
   {
     mode: "batch",
     primary: false,
-    tone: "tone-emerald",
     iconKey: "table",
     num: 12,
-    titleId: "Cek Massal (Excel / CSV)",
-    titleEn: "Bulk Check (Excel / CSV)",
-    descId: "Periksa banyak barang sekaligus dan unduh laporan Excel",
-    descEn: "Screen multiple SKUs at once and export an Excel report",
+    titleId: "Cek Massal (Excel/CSV)",
+    titleEn: "Bulk Check (Excel/CSV)",
+    descId: "Periksa banyak barang sekaligus dan ekspor ke Excel.",
+    descEn: "Screen multiple items at once and export to Excel.",
     keywords: "batch massal excel csv portofolio audit banyak barang",
   },
   {
     mode: "impact",
     primary: false,
-    tone: "tone-amber",
     iconKey: "zap",
     num: 13,
     titleId: "Simulasi Aturan Baru",
-    titleEn: "Regulation Impact Check",
-    descId: "Lihat dampak perubahan PMK/Permendag terhadap biaya kirim",
-    descEn: "See how upcoming PMK or Permendag changes affect your SKUs",
+    titleEn: "Regulation Impact",
+    descId: "Lihat dampak perubahan PMK atau Permendag pada biaya kirim.",
+    descEn: "See how PMK or Permendag updates affect shipping costs.",
     keywords: "regulasi dampak aturan baru temporal diff pmk permendag",
   },
 ];
@@ -7331,13 +7308,16 @@ function renderTaskHubSections() {
       <div class="hub-section-label">${t("Mulai Cepat", "Quick Start")}</div>
       <div class="hub-primary-grid">
         ${primaries.map(item => `
-          <button type="button" aria-label="${esc(t(item.titleId,item.titleEn))}" class="hub-goal-card ${item.tone}" onclick="setMode('${item.mode}')">
-            <div class="hub-goal-icon ${item.tone}">${UI_ICONS[item.iconKey] || ""}</div>
+          <button type="button" aria-label="${esc(t(item.titleId,item.titleEn))}" class="hub-goal-card" onclick="setMode('${item.mode}')">
+            <div class="hub-goal-media">
+              <img src="${item.media}" alt="" loading="lazy" />
+              <div class="hub-goal-icon">${UI_ICONS[item.iconKey] || ""}</div>
+            </div>
             <div class="hub-goal-body">
               <h3 class="hub-goal-title">${esc(t(item.titleId, item.titleEn))}</h3>
               <p class="hub-goal-desc">${esc(t(item.descId, item.descEn))}</p>
+              <span class="hub-goal-arrow">${UI_ICONS.arrowRight}</span>
             </div>
-            <span class="hub-goal-arrow">${UI_ICONS.arrowRight}</span>
           </button>
         `).join("")}
       </div>
@@ -7349,7 +7329,7 @@ function renderTaskHubSections() {
       <div class="hub-more-panel">
         ${specialists.map(item => `
           <button type="button" class="hub-tool-row" onclick="setMode('${item.mode}')">
-            <div class="hub-tool-ico ${item.tone}">${UI_ICONS[item.iconKey] || ""}</div>
+            <div class="hub-tool-ico">${UI_ICONS[item.iconKey] || ""}</div>
             <div class="hub-tool-text">
               <div class="hub-tool-title">${esc(t(item.titleId, item.titleEn))}</div>
               <div class="hub-tool-sub">${esc(t(item.descId, item.descEn))}</div>
@@ -7366,8 +7346,6 @@ function renderTaskHubSections() {
 function renderTaskHub() {
   const pane = $("taskHubPane");
   if (!pane) return;
-  const kbVer = CATALOG?.kb_version || "0.17.0";
-  const agrCount = (CATALOG?.agreements || []).length || 6;
 
   pane.innerHTML = `
     <div class="hub-shell">
@@ -7383,13 +7361,6 @@ function renderTaskHub() {
       </div>
 
       <div id="taskHubSections"></div>
-
-      <div class="hub-footnote">
-        ${t(
-          `13 fitur kepatuhan terintegrasi · BTKI 2022 · ${agrCount} FTA aktif · Basis Pengetahuan v${kbVer}`,
-          `13 compliance tools · BTKI 2022 · ${agrCount} active FTAs · Knowledge Base v${kbVer}`
-        )}
-      </div>
     </div>
   `;
   renderTaskHubSections();
@@ -9459,7 +9430,7 @@ function applyTranslations() {
   $("resetTask").textContent = t("Atur ulang", "Reset");
   $("reviewOrigin").textContent = t("Tinjau RVC & dokumen →", "Review RVC & documents →");
   $("lblScreenHeading").textContent = t("Cek Boleh Kirim & Izin", "Eligibility & permits");
-  $("lblScreenSub").textContent = t("Pilih arah pengiriman dan kode HS untuk memeriksa larangan dan izin.", "Choose a direction and HS code to check restrictions and permits.");
+  $("lblScreenSub").textContent = t("Pilih arah kirim dan kode HS untuk cek larangan dan izin.", "Pick direction and HS code to check bans and permits.");
   $("rooDirImportBtn").textContent = t("Impor (masuk ID)", "Import to ID");
   $("rooDirExportBtn").textContent = t("Ekspor (dari ID)", "Export from ID");
   $("cfDirImportBtn").textContent = t("Simulasi impor", "Import scenario");
@@ -9511,20 +9482,20 @@ function applyTranslations() {
   if (MODE === "docs" && DOCS_STUDIO_MODE === "catalog") renderStandaloneDocsStudio();
   $("btnRunHsClassify").textContent = t("Cari kode HS", "Find HS code");
   $("btnRunWorksheet").textContent = t("Hitung RVC & batas biaya", "Screen RVC & cost limits");
-  $("lblWsHeading").textContent = t("Lembar Biaya FTA (RVC/QVC & De Minimis)", "Multi-FTA Cost Worksheet (RVC/QVC & De Minimis)");
-  $("lblWsSub").textContent = t("Hitung RVC/QVC tidak langsung, periksa batas De Minimis nilai FOB maupun berat tekstil (Bab 50–63) per jalur PSR lintas 6 FTA sebelum lanjut ke uji asal barang.", "Calculate indirect RVC/QVC, screen FOB value and textile weight (Ch. 50–63) De Minimis limits across 6 FTAs before RoO assessment.");
-  if ($("lblWsAgreement")) $("lblWsAgreement").textContent = t("Skema Perjanjian FTA", "FTA Agreement Scheme");
+  $("lblWsHeading").textContent = t("Lembar Biaya FTA", "Multi-FTA Cost Worksheet");
+  $("lblWsSub").textContent = t("Hitung RVC/QVC dan batas De Minimis nilai atau berat untuk 6 FTA.", "Screen RVC/QVC and value or weight De Minimis across 6 FTAs.");
+  if ($("lblWsAgreement")) $("lblWsAgreement").textContent = t("Skema Perjanjian FTA", "FTA Scheme");
   $("lblWsHsCode").textContent = t("Kode HS Produk Jadi", "Finished Good HS Code");
-  $("lblWsPartner").textContent = t("Negara Mitra FTA", "FTA Partner Country");
+  $("lblWsPartner").textContent = t("Negara Mitra FTA", "FTA Partner");
   $("lblWsDate").textContent = t("Tanggal", "Date");
   $("lblWsCurrency").textContent = t("Mata Uang", "Currency");
   $("lblWsFob").textContent = t("Nilai FOB Batch", "Batch FOB Value");
-  $("lblWsMaterials").textContent = t("Biaya Bahan Non-Originating (VNM)", "Non-Originating Material Costs (VNM)");
+  $("lblWsMaterials").textContent = t("Biaya Bahan Non-Originating (VNM)", "Non-Originating Costs (VNM)");
   $("btnAddWsMat").textContent = t("+ Tambah Bahan", "+ Add Material");
-  $("lblWsClosed").textContent = t("Seluruh biaya bahan non-originating dalam satu batch & mata uang yang sama sudah lengkap (valuasi ditutup)", "All non-originating material costs for this single batch & currency are complete (valuation closed)");
+  $("lblWsClosed").textContent = t("Semua biaya bahan non-originating sudah lengkap", "All non-originating material costs are complete");
   if ($("btnOpenWorksheetFromRoo")) $("btnOpenWorksheetFromRoo").textContent = t("Hitung RVC & De Minimis dari biaya bahan →", "Calculate RVC & De Minimis from material costs →");
-  if ($("lblAuditHeading")) $("lblAuditHeading").textContent = t("Audit Bukti & Konflik Dokumen (CQ10)", "Evidence & Document Conflict Audit (CQ10)");
-  if ($("lblAuditSub")) $("lblAuditSub").textContent = t("Deteksi kontradiksi nilai antar-dokumen, SKA kedaluwarsa, ketidakcocokan kiriman, dan klaim belum diverifikasi menggunakan SHACL & HermiT OWL 2 DL.", "Detect cross-document contradictions, expired COs, shipment mismatches, and unverified claims using SHACL & HermiT OWL 2 DL.");
+  if ($("lblAuditHeading")) $("lblAuditHeading").textContent = t("Audit Bukti & Konflik", "Evidence Conflict Audit");
+  if ($("lblAuditSub")) $("lblAuditSub").textContent = t("Cek konflik angka RVC, SKA kedaluwarsa, dan klaim belum terverifikasi.", "Spot conflicting RVC values, expired COs, and unverified claims.");
   if ($("btnRunEvidenceAudit")) $("btnRunEvidenceAudit").textContent = t("Audit konsistensi & konflik bukti", "Audit evidence & conflicts");
   $("btnRunRooDiagnose").textContent = t("Periksa asal barang", "Check rules of origin");
   $("btnRunTempImport").textContent = t("Evaluasi impor sementara", "Assess temporary import");

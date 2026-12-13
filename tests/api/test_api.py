@@ -26,15 +26,20 @@ def client():
 
 def test_workbench_serves_tradegraph_logos(client):
     html = client.get("/").text
-    assert "brand-mark-svg" in html
-    assert "/brand/tradegraph-mark.png" in html
-    assert "/brand/tradegraph-mark-dark.png" in html
     for variant in ("light", "dark", "mark", "mark-dark"):
         path = f"/brand/tradegraph-{variant}.png"
+        assert path in html
         logo = client.get(path)
         assert logo.status_code == 200
         assert logo.headers["content-type"] == "image/png"
         assert logo.content.startswith(b"\x89PNG\r\n\x1a\n")
+    for asset in ("bg-maritime-light.jpg", "bg-maritime-dark.jpg", "card-permits.jpg", "card-import.jpg", "card-export.jpg", "card-docs.jpg"):
+        path = f"/brand/{asset}"
+        assert path in html
+        img = client.get(path)
+        assert img.status_code == 200
+        assert img.headers["content-type"] == "image/jpeg"
+        assert img.content.startswith(b"\xff\xd8\xff")
     assert client.get("/favicon.ico").content == client.get("/brand/tradegraph-mark.png").content
     assert "/brand/freight.webp" in html
     photo = client.get("/brand/freight.webp")
@@ -87,9 +92,12 @@ def test_workbench_html_health_catalog_and_regulations(client):
     assert "computeDraftReadiness" in home.text
     assert "renderCorridorCard" in home.text
     assert "syncHsComboboxCats" in home.text
-    assert "brand-mark-svg" in home.text
+    assert "brand-logo-light" in home.text
     assert 'name="color-scheme"' in home.text
     assert 'data-active-idx="0"' in home.text
+    assert "13 fitur kepatuhan terintegrasi" not in home.text
+    assert "TradeGraph Maritime Trade Intelligence" not in home.text
+    assert "Anda siap menjalankan analisis kepatuhan" not in home.text
 
     health = client.get("/api/v1/health")
     assert health.status_code == 200
