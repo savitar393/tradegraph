@@ -915,6 +915,71 @@
     border: 1px solid var(--border);
   }
   .bom-row .checks { grid-column: 1 / -1; display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); padding-top: 4px; }
+  .ws-mat-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background: var(--panel);
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .ws-row-idx {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    grid-column: 1 / -1;
+    margin-bottom: -2px;
+  }
+  .ws-helper-link {
+    background: transparent;
+    border: none;
+    padding: 4px 0 0;
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ws-helper-link:hover { text-decoration: underline; }
+  .ws-alt-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .ws-alt-card.within { border-color: var(--emerald-border); }
+  .ws-alt-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ws-check-row {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+  }
+  @media (max-width: 520px) {
+    .ws-mat-row { grid-template-columns: 1fr auto; }
+    .ws-mat-row .ws-val { grid-column: 1 / 2; }
+  }
 
   /* Buttons */
   .btn {
@@ -1922,7 +1987,7 @@
       <div class="task-switcher-wrap" id="taskSwitcherWrap">
         <button type="button" class="nav-tab task-switcher-trigger" id="taskSwitcherBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="taskSwitcherMenu">
           <span id="taskSwitcherIcon" style="display:inline-flex;align-items:center;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.14"/></svg></span>
-          <span id="taskSwitcherLabel">Semua Fitur (11)</span>
+          <span id="taskSwitcherLabel">Semua Fitur (12)</span>
           <kbd class="kbd-hint">Ctrl K</kbd>
           <span class="switcher-caret" aria-hidden="true">▾</span>
         </button>
@@ -1939,6 +2004,7 @@
             </div>
             <div class="task-switcher-group" data-group="roo">
               <div class="task-switcher-group-title" id="navGrpRoo">Asal Barang &amp; Simulasi</div>
+              <button type="button" class="nav-tab task-switcher-item" id="modeWorksheetBtn" data-search="lembar biaya atiga rvc de minimis vnm fob worksheet hitung biaya bahan">Lembar Biaya ATIGA</button>
               <button type="button" class="nav-tab task-switcher-item" id="modeRooBtn" data-search="uji roo asal barang bom kumulasi">Uji Asal Barang (RoO)</button>
               <button type="button" class="nav-tab task-switcher-item" id="modeCounterfactualBtn" data-search="counterfactual what if bom sourcing repair hemat simulasi">Simulasi Hemat Tarif</button>
             </div>
@@ -2093,7 +2159,8 @@
             </div>
             <div class="field">
               <label for="rooRvcPercent">Regional Value Content / RVC (%)</label>
-              <input type="number" id="rooRvcPercent" min="0" max="100" step="0.5" value="30" />
+              <input type="number" id="rooRvcPercent" min="0" max="100" step="any" value="30" />
+              <button type="button" class="ws-helper-link" id="btnOpenWorksheetFromRoo" onclick="handoffRooToWorksheet()">Hitung RVC &amp; De Minimis dari biaya bahan &rarr;</button>
             </div>
           </div>
           <div class="field">
@@ -2157,6 +2224,62 @@
           </details>
           <div class="actions-row" style="margin-top:12px;">
             <button type="button" class="btn btn-primary" id="btnRunRooDiagnose" style="flex:1;">Periksa Asal Barang</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASK: ATIGA RVC & DE MINIMIS COST WORKSHEET -->
+      <div id="worksheetBuilderPane" class="hidden">
+        <div class="card featured-card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2 class="card-title" id="lblWsHeading" style="margin:0;">Lembar Biaya ATIGA (RVC &amp; De Minimis)</h2>
+          </div>
+          <p class="form-intro-note" id="lblWsSub">Hitung RVC tidak langsung, periksa batas De Minimis per jalur PSR, dan lihat selisih biayanya sebelum lanjut ke uji asal barang.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label for="wsHsCode" id="lblWsHsCode">Kode HS Produk Jadi</label>
+              <input type="text" id="wsHsCode" list="hsCodeList" placeholder="Mis. 8422.11.00" />
+            </div>
+            <div class="field">
+              <label for="wsPartnerCountry" id="lblWsPartner">Negara Mitra ATIGA</label>
+              <select id="wsPartnerCountry"></select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="wsDate" id="lblWsDate">Tanggal</label>
+              <input type="date" id="wsDate" />
+            </div>
+            <div class="field">
+              <label for="wsCurrency" id="lblWsCurrency">Mata Uang</label>
+              <input type="text" id="wsCurrency" list="wsCurrencyList" maxlength="3" value="USD" placeholder="USD" style="text-transform:uppercase;" />
+              <datalist id="wsCurrencyList">
+                <option value="USD">USD</option>
+                <option value="SGD">SGD</option>
+                <option value="MYR">MYR</option>
+                <option value="THB">THB</option>
+                <option value="IDR">IDR</option>
+                <option value="EUR">EUR</option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="wsFob" id="lblWsFob">Nilai FOB Batch</label>
+              <input type="number" id="wsFob" min="0.01" step="0.01" placeholder="10000" />
+            </div>
+          </div>
+          <div style="margin:10px 0 14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--panel-2);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <label id="lblWsMaterials" style="margin:0;font-weight:700;">Biaya Bahan Non-Originating (VNM)</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAddWsMat">+ Tambah Bahan</button>
+            </div>
+            <div id="wsMaterialsContainer"></div>
+          </div>
+          <label class="check-chip" style="margin-bottom:14px;">
+            <input type="checkbox" id="wsValuationClosed" />
+            <span id="lblWsClosed">Seluruh biaya bahan non-originating dalam satu batch &amp; mata uang yang sama sudah lengkap (valuasi ditutup)</span>
+          </label>
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" id="btnRunWorksheet" style="flex:1;">Hitung RVC &amp; Batas Biaya</button>
           </div>
         </div>
       </div>
@@ -3355,6 +3478,10 @@ const FRIENDLY_STATUS = {
     UPCOMING_REVOCATION: "Akan Dicabut",
     AMENDED_GAP: "Ada Perubahan Baru",
     AMENDED: "Telah Diubah",
+    CALCULATED: "Batas Biaya Dihitung",
+    WITHIN_LIMIT: "Dalam Batas",
+    OVER_LIMIT: "Melebihi Batas",
+    REVIEW: "Perlu Bukti Lain",
   },
   en: {
     CLEAR: "Clear / No Permit Needed",
@@ -3420,6 +3547,10 @@ const FRIENDLY_STATUS = {
     UPCOMING_REVOCATION: "Upcoming Revocation",
     AMENDED_GAP: "New Amendment Available",
     AMENDED: "Amended",
+    CALCULATED: "Costs Screened",
+    WITHIN_LIMIT: "Within Limit",
+    OVER_LIMIT: "Over Limit",
+    REVIEW: "Needs Evidence",
   },
 };
 
@@ -3753,7 +3884,7 @@ function statusTone(status) {
     "BLOCKED_NO_BACK_TO_BACK", "BLOCKED_NON_PARTY_HUB",
     "DISALLOWED_BILATERAL", "HUB_NOT_A_PARTY", "ERROR", "BREAKING", "REVOKES",
     "relRevokes", "CRITICAL", "REVOKED", "MISSING_ARCHIVE", "HASH_MISMATCH",
-    "UNSATISFIED", "NOT_SATISFIED",
+    "UNSATISFIED", "NOT_SATISFIED", "OVER_LIMIT",
   ].includes(status)) return "danger";
   if ([
     "BORDER_BLOCKED", "POST_BORDER_PENDING", "EXCLUDED_TO_MFN",
@@ -3762,16 +3893,17 @@ function statusTone(status) {
     "ADVERSE", "AMENDS", "relAmends", "PARTIALLY_REVOKES", "relPartiallyRevokes",
     "partiallyRevokesDocument", "HIGH", "ATTENTION", "UPCOMING_REVOCATION",
     "AMENDED_GAP", "NEW_UNTRACKED", "RELATION_DRIFT", "MISSING",
-    "UNDETERMINED", "OUT_OF_COVERAGE",
+    "UNDETERMINED", "OUT_OF_COVERAGE", "REVIEW",
   ].includes(status)) return "warn";
   if ([
     "CLEAR", "ELIGIBLE", "SATISFIED", "EXPORT_READY", "ALLOWED", "READY",
     "ZERO_RATE", "NOT_SUBJECT", "FAVORABLE", "HEALTHY", "CURRENT", "UP_TO_DATE", "DIRECT",
+    "WITHIN_LIMIT",
   ].includes(status)) return "ok";
   if ([
     "ELIGIBLE_PENDING_DOCS", "PARTIAL", "NOT_REQUESTED", "REGULATORY_UPDATE", "ENACTED",
     "MEDIUM", "KB_ONLY_UNARCHIVED", "METADATA_DRIFT", "LOW", "INFO", "STALE", "AMENDED",
-    "NOT_APPLICABLE",
+    "NOT_APPLICABLE", "CALCULATED",
   ].includes(status)) return "info";
   return "";
 }
@@ -3979,6 +4111,7 @@ const TASK_FIELDS = {
   screening: { hs: "screenHsCode", date: "screenDate", button: "btnRunScreening" },
   import: { hs: "hsCode", date: "asOfDate", partner: "dispatchCountry", amount: "cifValue", button: "btnOptimize" },
   export: { hs: "hsCode", date: "asOfDate", partner: "exportDestCountry", amount: "fobValue", button: "btnExportEvaluate" },
+  worksheet: { hs: "wsHsCode", date: "wsDate", partner: "wsPartnerCountry", amount: "wsFob", button: "btnRunWorksheet" },
   roo: { hs: "rooHsCode", date: "rooDate", partner: "rooPartnerCountry", button: "btnRunRooDiagnose" },
   hs_classify: { date: "hsClsDate", button: "btnRunHsClassify" },
   counterfactual: { hs: "cfHsCode", date: "cfDate", partner: "cfPartnerCountry", amount: "cfValue", button: "btnRunCounterfactual" },
@@ -3998,6 +4131,7 @@ function startDraft() {
     $("apiMode").value = "";
   }
   if (MODE === "export") applyExportPreset({payload: {include_explain:true}});
+  if (MODE === "worksheet") applyWorksheetPreset({payload: {currency: "USD", valuation_closed: false, materials: []}});
   if (MODE === "roo") applyRooPreset(blank);
   if (MODE === "hs_classify") applyHsClassifyPreset(blank);
   if (MODE === "regimes") applyRegimePreset(blank);
@@ -4047,8 +4181,18 @@ function reviewRows() {
   if (date) rows.push([t("Tanggal", "Date"), $(date).value]);
   if (amount) {
     const value = $(amount).value;
-    rows.push([MODE === "regimes" ? t("Nilai", "Value") : dir === "export" ? "FOB" : "CIF",
-      value && "USD " + Number(value).toLocaleString(t("id-ID", "en-US"), { maximumFractionDigits: 2 })]);
+    const ccy = MODE === "worksheet" ? ($("wsCurrency").value.trim().toUpperCase() || "USD") : "USD";
+    rows.push([MODE === "regimes" ? t("Nilai", "Value") : (MODE === "export" || MODE === "worksheet") ? "FOB" : "CIF",
+      value && ccy + " " + Number(value).toLocaleString(t("id-ID", "en-US"), { maximumFractionDigits: 2 })]);
+  }
+  if (MODE === "worksheet") {
+    const mats = collectWorksheetMaterials();
+    const totalVnm = mats.reduce((acc, m) => acc + (Number(m.value) || 0), 0);
+    const ccy = $("wsCurrency").value.trim().toUpperCase() || "USD";
+    rows.push([t("Bahan non-originating (VNM)", "Non-originating (VNM)"),
+      `${ccy} ${totalVnm.toLocaleString(t("id-ID", "en-US"), { maximumFractionDigits: 2 })} (${mats.length} ${t("baris", "rows")})`]);
+    rows.push([t("Penutupan valuasi", "Valuation scope"),
+      $("wsValuationClosed").checked ? t("Lengkap (ditutup)", "Complete (closed)") : t("Belum ditutup", "Open (undetermined)")]);
   }
   if (MODE === "hs_classify") {
     rows.push([t("Deskripsi", "Description"), $("hsClsQuery").value]);
@@ -4173,8 +4317,40 @@ function validateTask(quick = false) {
   if (!quick && MODE === "import" && !$("apiMode").value) {
     return showFieldError($("apiMode"), t("Pilih jenis API atau Tanpa API.", "Choose API type or No API."));
   }
-  if (amount && !quick && !$(amount).value && ["regimes","counterfactual"].includes(MODE)) {
+  if (amount && !quick && !$(amount).value && ["regimes","counterfactual","worksheet"].includes(MODE)) {
     return showFieldError($(amount), t("Isi nilai barang.", "Enter the goods value."));
+  }
+  if (MODE === "worksheet") {
+    const ccyEl = $("wsCurrency");
+    const ccy = ccyEl.value.trim().toUpperCase();
+    ccyEl.value = ccy;
+    if (!/^[A-Z]{3}$/.test(ccy)) {
+      return showFieldError(ccyEl, t("Gunakan kode mata uang 3 huruf, misalnya USD.", "Enter a 3-letter currency code, e.g. USD."));
+    }
+    const fobVal = Number($("wsFob").value);
+    if (!(fobVal > 0)) {
+      return showFieldError($("wsFob"), t("Nilai FOB harus lebih besar dari 0.", "FOB value must be greater than 0."));
+    }
+    let vnmCents = 0;
+    const fobCents = Math.round(fobVal * 100);
+    for (const row of document.querySelectorAll("#wsMaterialsContainer .ws-mat-row")) {
+      const hsInp = row.querySelector(".ws-hs");
+      const valInp = row.querySelector(".ws-val");
+      const hsVal = hsInp.value.trim();
+      const rawVal = valInp.value.trim();
+      if (!hsVal && !rawVal) continue;
+      if (!/^(?:\d{6}(?:\d{2})?|\d{4}\.\d{2}(?:\.\d{2})?)$/.test(hsVal)) {
+        return showFieldError(hsInp, t("Masukkan kode HS 6 atau 8 digit, misalnya 8422.11.00.", "Enter a 6- or 8-digit HS code, e.g. 8422.11.00."));
+      }
+      const numVal = Number(rawVal);
+      if (!(numVal > 0)) {
+        return showFieldError(valInp, t("Biaya bahan harus lebih besar dari 0.", "Material cost must be greater than 0."));
+      }
+      vnmCents += Math.round(numVal * 100);
+    }
+    if (vnmCents > fobCents) {
+      return showFieldError($("wsFob"), t("Total biaya bahan non-originating melebihi nilai FOB. Periksa batch dan mata uang.", "Non-originating costs exceed FOB. Check the batch and currency."));
+    }
   }
   if (!quick) {
     const invalid = Array.from($("taskInputs").querySelectorAll('input[type=number]')).find(el =>
@@ -5722,6 +5898,7 @@ const UI_ICONS = {
   shield: `<svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" fill="currentColor" fill-opacity="0.14"/><path d="m9 12 2 2 4-4"/></svg>`,
   tag: `<svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" fill="currentColor" fill-opacity="0.14"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>`,
   microscope: `<svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" fill="currentColor" fill-opacity="0.16"/></svg>`,
+  calculator: `<svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" fill="currentColor" fill-opacity="0.12"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>`,
   sparkles: `<svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" fill="currentColor" fill-opacity="0.16"/></svg>`,
   ship: `<svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76" fill="currentColor" fill-opacity="0.14"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>`,
   globe: `<svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.14"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
@@ -5801,11 +5978,23 @@ const TASK_CATALOG_META = [
     keywords: "cari hs klasifikasi btki owl facet kode produk",
   },
   {
+    mode: "worksheet",
+    primary: false,
+    tone: "",
+    iconKey: "calculator",
+    num: 6,
+    titleId: "Lembar Biaya ATIGA",
+    titleEn: "ATIGA Cost Worksheet",
+    descId: "Hitung RVC, cek batas De Minimis & selisih biaya tiap jalur PSR",
+    descEn: "Calculate indirect RVC, De Minimis caps & cost margins per PSR path",
+    keywords: "lembar biaya atiga rvc de minimis vnm fob worksheet hitung biaya bahan",
+  },
+  {
     mode: "roo",
     primary: false,
     tone: "",
     iconKey: "microscope",
-    num: 6,
+    num: 7,
     titleId: "Uji Asal Barang (RoO)",
     titleEn: "Rules of Origin (RoO) Check",
     descId: "Periksa syarat asal FTA dan bahan baku yang menghambat",
@@ -5942,7 +6131,7 @@ function renderTaskHubSections() {
 function renderTaskHub() {
   const pane = $("taskHubPane");
   if (!pane) return;
-  const kbVer = CATALOG?.kb_version || "0.15.0";
+  const kbVer = CATALOG?.kb_version || "0.16.0";
   const agrCount = (CATALOG?.agreements || []).length || 6;
 
   pane.innerHTML = `
@@ -5962,8 +6151,8 @@ function renderTaskHub() {
 
       <div class="hub-footnote">
         ${t(
-          `11 fitur kepatuhan terintegrasi · BTKI 2022 · ${agrCount} FTA aktif · Basis Pengetahuan v${kbVer}`,
-          `11 compliance tools · BTKI 2022 · ${agrCount} active FTAs · Knowledge Base v${kbVer}`
+          `12 fitur kepatuhan terintegrasi · BTKI 2022 · ${agrCount} FTA aktif · Basis Pengetahuan v${kbVer}`,
+          `12 compliance tools · BTKI 2022 · ${agrCount} active FTAs · Knowledge Base v${kbVer}`
         )}
       </div>
     </div>
@@ -6031,7 +6220,7 @@ function updateTaskSwitcherTrigger() {
     if (ico) ico.innerHTML = (UI_ICONS[meta.iconKey] || UI_ICONS.grid).replace('ui-ico-lg', 'ui-ico');
   } else {
     btn.classList.remove("has-active-task");
-    lbl.textContent = t("Semua Fitur (11)", "All Tools (11)");
+    lbl.textContent = t("Semua Fitur (12)", "All Tools (12)");
     if (ico) ico.innerHTML = UI_ICONS.grid;
   }
 }
@@ -6220,6 +6409,407 @@ function handoffFromScreeningToTempImport() {
   if (ctx?.hs_code) $("tempHsCode").value = ctx.hs_code;
   if (ctx?.as_of_date) $("tempDate").value = ctx.as_of_date;
   reviewTransfer();
+}
+
+/* ==========================================================================
+   TASK: ATIGA RVC & DE MINIMIS COST WORKSHEET + BIDIRECTIONAL RoO HANDOFF
+   ========================================================================== */
+let LAST_WORKSHEET_RESULT = null;
+let LAST_WORKSHEET_PAYLOAD = null;
+
+function renumberWorksheetRows() {
+  document.querySelectorAll("#wsMaterialsContainer .ws-mat-row").forEach((row, idx) => {
+    const tag = row.querySelector(".ws-row-idx");
+    if (tag) tag.textContent = `#${idx + 1}`;
+  });
+}
+
+function addWorksheetMaterialRow(mat = {}) {
+  const row = document.createElement("div");
+  row.className = "ws-mat-row";
+  row.innerHTML = `
+    <span class="ws-row-idx">#1</span>
+    <input type="text" class="ws-hs" list="allHsList" aria-label="${t("Kode HS bahan non-originating", "Non-originating material HS code")}" placeholder="${t("HS 6/8 digit (mis. 8422.11.00)", "6/8-digit HS (e.g. 8422.11.00)")}" value="${esc(mat.hs_code || "")}" />
+    <input type="number" class="ws-val" min="0.01" step="0.01" aria-label="${t("Biaya bahan non-originating", "Non-originating material cost")}" placeholder="${t("Biaya bahan", "Material cost")}" value="${esc(mat.value ?? "")}" />
+    <button type="button" class="btn btn-secondary btn-sm ws-del" aria-label="${t("Hapus baris bahan", "Remove material row")}" style="padding:4px 8px;">&times;</button>
+  `;
+  row.querySelector(".ws-del").onclick = () => {
+    row.remove();
+    renumberWorksheetRows();
+    onTaskEdit();
+  };
+  $("wsMaterialsContainer").appendChild(row);
+  renumberWorksheetRows();
+}
+
+function applyWorksheetPreset(preset) {
+  const p = preset.payload || {};
+  $("wsHsCode").value = p.hs_code || "";
+  $("wsPartnerCountry").value = p.partner_country || "";
+  $("wsDate").value = p.as_of_date || "";
+  $("wsCurrency").value = p.currency || "USD";
+  $("wsFob").value = p.fob ?? "";
+  $("wsValuationClosed").checked = Boolean(p.valuation_closed);
+  $("wsMaterialsContainer").innerHTML = "";
+  (p.materials || []).forEach(addWorksheetMaterialRow);
+}
+
+function collectWorksheetMaterials() {
+  return Array.from(document.querySelectorAll("#wsMaterialsContainer .ws-mat-row")).map(row => {
+    const hs = row.querySelector(".ws-hs").value.trim();
+    const val = row.querySelector(".ws-val").value.trim();
+    if (!hs && !val) return null;
+    return { hs_code: hs, value: val };
+  }).filter(Boolean);
+}
+
+function collectWorksheetPayload() {
+  return {
+    hs_code: $("wsHsCode").value.trim(),
+    partner_country: $("wsPartnerCountry").value,
+    as_of_date: $("wsDate").value,
+    currency: ($("wsCurrency").value.trim().toUpperCase() || "USD"),
+    fob: $("wsFob").value.trim(),
+    materials: collectWorksheetMaterials(),
+    valuation_closed: $("wsValuationClosed").checked,
+  };
+}
+
+function truncateDecimalStr(raw, maxDecimals = 4) {
+  if (raw == null) return "";
+  const s = String(raw).trim();
+  if (!s.includes(".")) return s;
+  const [intPart, fracPart] = s.split(".");
+  const cut = fracPart.slice(0, maxDecimals).replace(/0+$/, "");
+  return cut ? `${intPart}.${cut}` : intPart;
+}
+
+function formatWsAmount(currency, raw) {
+  if (raw == null || raw === "") return "—";
+  const s = String(raw).trim();
+  const neg = s.startsWith("-");
+  const absStr = neg ? s.slice(1) : s;
+  const num = Number(absStr);
+  const formatted = Number.isFinite(num)
+    ? num.toLocaleString(t("id-ID", "en-US"), { minimumFractionDigits: absStr.includes(".") ? 2 : 0, maximumFractionDigits: 2 })
+    : absStr;
+  return `${neg ? "-" : ""}${currency} ${formatted}`;
+}
+
+function formatWsPercent(raw) {
+  if (raw == null || raw === "") return "—";
+  const s = String(raw).trim();
+  if (!s.includes(".")) return `${s}%`;
+  const [i, f] = s.split(".");
+  if (f.length <= 2) return `${s}%`;
+  return `${i}.${f.slice(0, 2)}%`;
+}
+
+function worksheetAlternativeLabel(alt) {
+  return (alt.checks || []).map(c => {
+    if (c.kind === "RVC" && c.minimum != null) return `RVC ≥ ${c.minimum}%`;
+    return c.kind;
+  }).join(" + ") || alt.id;
+}
+
+function pickWorksheetCtcCheck(res, altIndex = null) {
+  const alts = res?.alternatives || [];
+  if (altIndex != null && alts[altIndex]) {
+    const ctc = (alts[altIndex].checks || []).find(c => c.failed_value != null);
+    if (ctc) return ctc;
+  }
+  const preferred = alts.find(a => a.status === "WITHIN_LIMIT" && (a.checks || []).some(c => c.failed_value != null));
+  if (preferred) return preferred.checks.find(c => c.failed_value != null);
+  const anyCtc = alts.find(a => (a.checks || []).some(c => c.failed_value != null));
+  return anyCtc ? anyCtc.checks.find(c => c.failed_value != null) : null;
+}
+
+function handoffWorksheetToRoo(altIndex = null) {
+  const res = LAST_WORKSHEET_RESULT;
+  const req = LAST_WORKSHEET_PAYLOAD || collectWorksheetPayload();
+  if (!res) return setMode("roo");
+  const ctc = pickWorksheetCtcCheck(res, altIndex);
+  const rvcVal = res.rvc_percent != null ? truncateDecimalStr(res.rvc_percent, 4) : "";
+  const materials = (req.materials || []).map(m => ({
+    hs_code: m.hs_code,
+    non_originating: true,
+  }));
+  const dmPair = (ctc && res.fob != null && ctc.failed_value != null)
+    ? [res.fob, ctc.failed_value]
+    : null;
+
+  setMode("roo");
+  applyRooPreset({
+    payload: {
+      direction: "import",
+      hs_code: res.hs_code || req.hs_code,
+      partner_country: res.partner_country || req.partner_country,
+      as_of_date: res.as_of_date || req.as_of_date,
+      rvc_percent: rvcVal,
+      materials,
+      de_minimis_fob: dmPair,
+    },
+  });
+  if (dmPair) {
+    const det = $("rooBuilderPane")?.querySelector("details");
+    if (det) det.open = true;
+  }
+  reviewTransfer();
+}
+
+function handoffWorksheetToImport(altIndex = null) {
+  const res = LAST_WORKSHEET_RESULT;
+  const req = LAST_WORKSHEET_PAYLOAD || collectWorksheetPayload();
+  if (!res) return setMode("import");
+  const ctc = pickWorksheetCtcCheck(res, altIndex);
+  const rvcVal = res.rvc_percent != null ? truncateDecimalStr(res.rvc_percent, 4) : "";
+  const materials = (req.materials || []).map(m => ({
+    hs_code: m.hs_code,
+    non_originating: true,
+  }));
+  const dmPair = (ctc && res.fob != null && ctc.failed_value != null)
+    ? [res.fob, ctc.failed_value]
+    : null;
+
+  setMode("import");
+  applyPreset({
+    payload: {
+      hs_code: res.hs_code || req.hs_code,
+      dispatch_country: res.partner_country || req.partner_country,
+      as_of_date: res.as_of_date || req.as_of_date,
+      cif_value: res.fob || req.fob,
+      currency: res.currency || req.currency || "USD",
+      api_type: "",
+      rvc_percent: rvcVal,
+      materials,
+      de_minimis_fob: dmPair,
+      include_plan: true,
+      include_explain: true,
+    },
+  });
+  $("apiMode").value = "";
+  reviewTransfer();
+}
+
+function handoffRooToWorksheet() {
+  const p = collectRooPayload();
+  const partners = new Set(CATALOG?.worksheet_partners || []);
+  const materials = (p.materials || [])
+    .filter(m => m.non_originating !== false && m.hs_code)
+    .map(m => ({ hs_code: m.hs_code, value: "" }));
+  setMode("worksheet");
+  applyWorksheetPreset({
+    payload: {
+      hs_code: p.hs_code || "",
+      partner_country: partners.has(p.partner_country) ? p.partner_country : "",
+      as_of_date: p.as_of_date || "",
+      currency: "USD",
+      fob: p.de_minimis_fob?.[0] || "",
+      valuation_closed: false,
+      materials,
+    },
+  });
+  reviewTransfer();
+}
+
+async function runWorksheetScreen() {
+  if (!validateTask()) return;
+  const reqId = ++REQUEST_SEQ;
+  const payload = collectWorksheetPayload();
+  renderLoadingState(
+    t("Menghitung RVC ATIGA & Batas Biaya De Minimis per Jalur PSR...", "Screening ATIGA Indirect RVC & De Minimis Cost Ceilings..."),
+    `HS ${payload.hs_code} · ${payload.partner_country} → ID · ${payload.as_of_date}`
+  );
+  try {
+    const resp = await fetch("/api/v1/roo/worksheet", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await assessmentResponse(resp);
+    if (reqId !== REQUEST_SEQ) return;
+    LAST_WORKSHEET_RESULT = data;
+    LAST_WORKSHEET_PAYLOAD = payload;
+    if (reqId === REQUEST_SEQ && MODE === "worksheet") renderWorksheetResult(data);
+  } catch (err) {
+    if (reqId === REQUEST_SEQ && MODE === "worksheet") {
+      showAssessmentError(err);
+    }
+  } finally {
+    completeAssessment(reqId);
+  }
+}
+
+function renderWorksheetResult(res) {
+  LAST_RESULT = res;
+  LAST_VIEW_KIND = "worksheet";
+  const reqMats = LAST_WORKSHEET_PAYLOAD?.materials || [];
+  const alts = res.alternatives || [];
+  const cits = res.citations || [];
+  const ccy = res.currency || "USD";
+  const withinCount = alts.filter(a => a.status === "WITHIN_LIMIT").length;
+  const reviewCount = alts.filter(a => a.status === "REVIEW").length;
+  const isCalc = res.status === "CALCULATED";
+  const heroTone = !isCalc ? "warn" : (withinCount > 0 ? "ok" : (reviewCount > 0 ? "warn" : "prohibited"));
+
+  let headline = "";
+  if (res.status === "OUT_OF_COVERAGE") {
+    headline = t("Di Luar Cakupan Lembar Biaya ATIGA", "Outside ATIGA Cost Worksheet Coverage");
+  } else if (res.status === "UNDETERMINED") {
+    headline = t("Valuasi Belum Ditutup — RVC & Batas Biaya Belum Dapat Dihitung", "Valuation Scope Open — Costs Not Yet Screened");
+  } else if (withinCount > 0) {
+    headline = t(
+      `${withinCount} dari ${alts.length} Jalur PSR ATIGA Memenuhi Batas Biaya`,
+      `${withinCount} of ${alts.length} ATIGA PSR Paths Within Cost Limit`
+    );
+  } else if (reviewCount > 0) {
+    headline = t("Memerlukan Bukti Independen Tambahan (Review)", "Independent Origin Evidence Required");
+  } else {
+    headline = t("Seluruh Jalur Biaya Melebihi Batas PSR ATIGA", "All Screened PSR Cost Paths Over Limit");
+  }
+
+  const scopeNotice = res.status === "OUT_OF_COVERAGE"
+    ? t("Pastikan negara mitra termasuk anggota ASEAN (ATIGA), tanggal berada dalam cakupan KB, dan kode HS memiliki aturan PSR ATIGA.", "Ensure the partner is an ATIGA ASEAN member, the date falls within KB coverage, and the HS code has an ATIGA PSR.")
+    : res.status === "UNDETERMINED"
+    ? t("Centang konfirmasi penutupan valuasi setelah seluruh biaya bahan non-originating untuk satu batch & mata uang yang sama lengkap.", "Confirm valuation closure once all non-originating material costs for one batch and currency are complete.")
+    : t("Lembar biaya ini hanya menyaring batas moneter RVC & De Minimis (tidak menetapkan asal barang atau hak tarif Form D). Lanjutkan ke Uji Asal Barang (RoO) untuk evaluasi penuh.", "This worksheet screens RVC & De Minimis monetary ceilings only (no assertion of origin or Form D entitlement). Continue to RoO Assessment for full evaluation.");
+
+  const handoffHtml = isCalc ? `
+    <div class="handoff-bar">
+      <span class="handoff-bar-lbl">${t("Langkah berikutnya", "Next Step")}:</span>
+      <button type="button" class="btn btn-primary btn-sm" id="btnWsToRoo" onclick="handoffWorksheetToRoo()">${t("Teruskan ke Uji Asal Barang (RoO)", "Continue to RoO Assessment")} &rarr;</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnWsToImport" onclick="handoffWorksheetToImport()">${t("Bawa ke Hitung Tarif Impor", "Carry to Import Tariff")} &rarr;</button>
+    </div>` : "";
+
+  const kpiHtml = isCalc ? `
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k-lbl">${t("RVC Tidak Langsung", "Indirect RVC")}</div>
+        <div class="k-val ${withinCount > 0 ? "positive" : ""}">${esc(formatWsPercent(res.rvc_percent))}</div>
+        <div class="k-sub">${res.rvc_percent && res.rvc_percent.includes(".") && res.rvc_percent.split(".")[1].length > 2 ? t("Dibandingkan pada batas nilai eksak", "Compared at exact monetary ceiling") : t("(FOB − VNM) / FOB", "(FOB − VNM) / FOB")}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${t("Nilai FOB Batch", "Batch FOB Value")}</div>
+        <div class="k-val" style="font-size:17px;">${esc(formatWsAmount(ccy, res.fob))}</div>
+        <div class="k-sub">${esc(ccy)}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${t("Total VNM", "Total VNM")}</div>
+        <div class="k-val" style="font-size:17px;">${esc(formatWsAmount(ccy, res.vnm))}</div>
+        <div class="k-sub">${reqMats.length} ${t("baris bahan non-originating", "non-originating rows")}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${t("Jalur Dalam Batas", "Paths Within Limit")}</div>
+        <div class="k-val ${withinCount > 0 ? "positive" : "negative"}">${withinCount} / ${alts.length}</div>
+        <div class="k-sub">${t("Alternatif PSR ATIGA", "ATIGA PSR alternatives")}</div>
+      </div>
+    </div>` : "";
+
+  const altCardsHtml = alts.length ? alts.map((alt, idx) => {
+    const label = worksheetAlternativeLabel(alt);
+    const hasCtc = (alt.checks || []).some(c => c.failed_value != null);
+    const checksHtml = (alt.checks || []).map(c => {
+      if (c.kind === "RVC" && c.limit != null) {
+        const marginText = formatWsAmount(ccy, c.margin);
+        const isOver = c.status === "OVER_LIMIT";
+        return `<div class="ws-check-row">
+          <div>
+            <strong>RVC &ge; ${esc(c.minimum)}%</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+              ${t("Batas maks. VNM", "Max VNM ceiling")}: <span class="mono">${esc(formatWsAmount(ccy, c.limit))}</span>
+              &middot; ${t("Aktual VNM", "Actual VNM")}: <span class="mono">${esc(formatWsAmount(ccy, res.vnm))}</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span class="pill ${statusTone(c.status)}">${esc(statusLabel(c.status))}</span>
+            <div class="mono" style="font-size:12px;margin-top:4px;font-weight:700;color:${isOver ? "var(--red-text)" : "var(--emerald-text)"};">
+              ${t("Selisih", "Margin")}: ${esc(marginText)}
+            </div>
+          </div>
+        </div>`;
+      }
+      if (c.limit != null && c.failed_value != null) {
+        const failedNums = (c.failed_rows || []).map(r => {
+          const code = reqMats[r - 1]?.hs_code;
+          return code ? `#${r} (${code})` : `#${r}`;
+        });
+        const marginText = formatWsAmount(ccy, c.margin);
+        const isOver = c.status === "OVER_LIMIT";
+        return `<div class="ws-check-row">
+          <div>
+            <strong>${esc(c.kind)} &middot; ${t("Batas De Minimis", "De Minimis Cap")} &le; ${esc(c.maximum)}% FOB</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+              ${t("Batas gagal", "Failed cap")}: <span class="mono">${esc(formatWsAmount(ccy, c.limit))}</span>
+              &middot; ${t("Nilai gagal", "Failed value")}: <span class="mono">${esc(formatWsAmount(ccy, c.failed_value))}</span> (${esc(formatWsPercent(c.share_percent))})
+            </div>
+            <div style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;">
+              ${failedNums.length
+                ? `${t("Bahan gagal perubahan klasifikasi", "Materials failing classification change")}: <span class="mono">${esc(failedNums.join(", "))}</span>`
+                : t("Tidak ada bahan yang gagal perubahan klasifikasi.", "No materials fail the classification change.")}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span class="pill ${statusTone(c.status)}">${esc(statusLabel(c.status))}</span>
+            <div class="mono" style="font-size:12px;margin-top:4px;font-weight:700;color:${isOver ? "var(--red-text)" : "var(--emerald-text)"};">
+              ${t("Selisih", "Margin")}: ${esc(marginText)}
+            </div>
+          </div>
+        </div>`;
+      }
+      return `<div class="ws-check-row">
+        <div>
+          <strong>${esc(c.kind)}</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">${t("Memerlukan bukti independen (kriteria non-biaya atau pengecualian PSR).", "Requires independent evidence (non-cost criterion or PSR exclusion).")}</div>
+        </div>
+        <span class="pill ${statusTone(c.status)}">${esc(statusLabel(c.status))}</span>
+      </div>`;
+    }).join("");
+
+    return `<div class="ws-alt-card ${alt.status === "WITHIN_LIMIT" ? "within" : ""}">
+      <div class="ws-alt-head">
+        <div>
+          <span class="pill mono" style="margin-right:6px;">${t("Jalur", "Path")} ${idx + 1}</span>
+          <strong style="font-size:14.5px;color:var(--text);">${esc(label)}</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="pill ${statusTone(alt.status)}">${esc(statusLabel(alt.status))}</span>
+          ${hasCtc ? `<button type="button" class="btn btn-secondary btn-sm" onclick="handoffWorksheetToRoo(${idx})">${t("Bawa jalur ini ke Uji RoO", "Use this path in RoO")} &rarr;</button>` : ""}
+        </div>
+      </div>
+      ${checksHtml}
+    </div>`;
+  }).join("") : "";
+
+  const citsHtml = cits.length ? `
+    <div class="card" style="margin-bottom:0;overflow-x:auto;">
+      <h2>${t("Dasar Hukum ATIGA & PSR", "ATIGA & PSR Legal Citations")} (${cits.length})</h2>
+      <table>
+        <thead><tr><th>${t("Peraturan", "Regulation")}</th><th>${t("Pasal / Lampiran", "Clause")}</th><th>${t("Berlaku", "Effective")}</th><th>PDF</th></tr></thead>
+        <tbody>${cits.map(renderCitationRow).join("")}</tbody>
+      </table>
+    </div>` : "";
+
+  $("resultsPane").innerHTML = `
+    <div class="verdict-hero ${heroTone}">
+      <div class="verdict-top">
+        <div>
+          <div class="verdict-route">
+            <span class="pill mono">HS ${esc(res.hs_code)}</span>
+            <span>${esc(res.partner_country)} &rarr; ID</span>
+            <span>&middot; ${esc(res.as_of_date)}</span>
+            ${res.rule ? `<span class="pill info">PSR: ${esc(res.rule)}</span>` : ""}
+          </div>
+          <h2 class="verdict-title">${esc(headline)}</h2>
+          <p style="margin:6px 0 0;font-size:12.5px;color:var(--text-secondary);">${esc(scopeNotice)}</p>
+        </div>
+        <span class="pill ${statusTone(res.status)}">${esc(statusLabel(res.status))}</span>
+      </div>
+      ${handoffHtml}
+    </div>
+    ${kpiHtml}
+    ${altCardsHtml ? `<div style="margin-bottom:14px;">${altCardsHtml}</div>` : ""}
+    ${citsHtml}
+  `;
 }
 
 /* ==========================================================================
@@ -7280,6 +7870,15 @@ function getActivePresetList() {
   if (MODE === "hs_classify") {
     return (CATALOG.hs_classifier_presets || []).map(p => ({ id: p.id, title: p.title, summary: "BTKI OWL", route: "", raw: p }));
   }
+  if (MODE === "worksheet") {
+    return (CATALOG.worksheet_presets || []).map(p => ({
+      id: p.id,
+      title: LANG === "en" ? (p.title_en || p.title) : p.title,
+      summary: "ATIGA",
+      route: "",
+      raw: p,
+    }));
+  }
   if (MODE === "roo") {
     return (CATALOG.roo_presets || []).map(p => ({ id: p.id, title: p.title, summary: (p.payload?.direction || "import").toUpperCase(), route: "", raw: p }));
   }
@@ -7320,6 +7919,8 @@ async function loadExample() {
     await ensureHsClassifierFacetsLoaded();
     if (request !== REQUEST_SEQ) return;
     applyHsClassifyPreset(item.raw);
+  } else if (MODE === "worksheet") {
+    applyWorksheetPreset(item.raw);
   } else if (MODE === "roo") {
     applyRooPreset(item.raw);
   } else if (MODE === "counterfactual") {
@@ -7430,6 +8031,7 @@ function applyTranslations() {
   $("modeHubBtn").innerHTML = `${UI_ICONS.home}<span>${esc(t("Beranda", "Home"))}</span>`;
   $("modeScreeningBtn").innerHTML = switcherItemHtml("shield", "tone-emerald", t("Cek Boleh Kirim & Izin", "Check Eligibility & Permits"));
   $("modeHsClassBtn").innerHTML = switcherItemHtml("tag", "tone-emerald", t("Cari Kode HS", "Find HS Code"));
+  $("modeWorksheetBtn").innerHTML = switcherItemHtml("calculator", "tone-violet", t("Lembar Biaya ATIGA", "ATIGA Cost Worksheet"));
   $("modeRooBtn").innerHTML = switcherItemHtml("microscope", "tone-violet", t("Uji Asal Barang (RoO)", "Rules of Origin (RoO)"));
   $("modeCounterfactualBtn").innerHTML = switcherItemHtml("sparkles", "tone-violet", t("Simulasi Hemat Tarif", "Tariff Savings Simulator"));
   $("modeImportBtn").innerHTML = switcherItemHtml("ship", "", t("Hitung Tarif Impor", "Import Tariff & Tax"));
@@ -7514,6 +8116,18 @@ function applyTranslations() {
   $("docsModeCatalogBtn").textContent = t("Pilih templat", "Templates");
   if (MODE === "docs" && DOCS_STUDIO_MODE === "catalog") renderStandaloneDocsStudio();
   $("btnRunHsClassify").textContent = t("Cari kode HS", "Find HS code");
+  $("btnRunWorksheet").textContent = t("Hitung RVC & batas biaya", "Screen RVC & cost limits");
+  $("lblWsHeading").textContent = t("Lembar Biaya ATIGA (RVC & De Minimis)", "ATIGA Cost Worksheet (RVC & De Minimis)");
+  $("lblWsSub").textContent = t("Hitung RVC tidak langsung, periksa batas De Minimis per jalur PSR, dan lihat selisih biayanya sebelum lanjut ke uji asal barang.", "Calculate indirect RVC, screen De Minimis limits per PSR path, and inspect cost margins before RoO assessment.");
+  $("lblWsHsCode").textContent = t("Kode HS Produk Jadi", "Finished Good HS Code");
+  $("lblWsPartner").textContent = t("Negara Mitra ATIGA", "ATIGA Partner Country");
+  $("lblWsDate").textContent = t("Tanggal", "Date");
+  $("lblWsCurrency").textContent = t("Mata Uang", "Currency");
+  $("lblWsFob").textContent = t("Nilai FOB Batch", "Batch FOB Value");
+  $("lblWsMaterials").textContent = t("Biaya Bahan Non-Originating (VNM)", "Non-Originating Material Costs (VNM)");
+  $("btnAddWsMat").textContent = t("+ Tambah Bahan", "+ Add Material");
+  $("lblWsClosed").textContent = t("Seluruh biaya bahan non-originating dalam satu batch & mata uang yang sama sudah lengkap (valuasi ditutup)", "All non-originating material costs for this single batch & currency are complete (valuation closed)");
+  if ($("btnOpenWorksheetFromRoo")) $("btnOpenWorksheetFromRoo").textContent = t("Hitung RVC & De Minimis dari biaya bahan →", "Calculate RVC & De Minimis from material costs →");
   $("btnRunRooDiagnose").textContent = t("Periksa asal barang", "Check rules of origin");
   $("btnRunTempImport").textContent = t("Evaluasi impor sementara", "Assess temporary import");
   $("btnRunCounterfactual").textContent = t("Cari opsi penghematan", "Find savings options");
@@ -7548,6 +8162,7 @@ function applyTranslations() {
   else if (LAST_RESULT && LAST_VIEW_KIND === "export" && MODE === "export") renderExportResult(LAST_RESULT);
   else if (LAST_RESULT && LAST_VIEW_KIND === "batch" && MODE === "batch") renderBatchResult(LAST_RESULT);
   else if (LAST_RESULT && LAST_VIEW_KIND === "impact" && MODE === "impact") renderImpactResult(LAST_RESULT);
+  else if (LAST_RESULT && LAST_VIEW_KIND === "worksheet" && MODE === "worksheet") renderWorksheetResult(LAST_RESULT);
   else if (LAST_RESULT && LAST_VIEW_KIND === "roo" && MODE === "roo") renderRooResult(LAST_RESULT);
   else if (LAST_RESULT && LAST_VIEW_KIND === "temp_import" && MODE === "temp_import") renderTempImportResult(LAST_RESULT);
   else if (LAST_RESULT && LAST_VIEW_KIND === "hs_classify" && MODE === "hs_classify") renderHsClassifyResult(LAST_RESULT);
@@ -7573,7 +8188,7 @@ function setMode(mode) {
     openAuthModal("login");
     return;
   }
-  const validModes = ["hub", "screening", "hs_classify", "roo", "counterfactual", "import", "export", "regimes", "temp_import", "docs", "batch", "impact", "gov"];
+  const validModes = ["hub", "screening", "hs_classify", "worksheet", "roo", "counterfactual", "import", "export", "regimes", "temp_import", "docs", "batch", "impact", "gov"];
   transferIsExample = draftSource.startsWith("example");
   MODE = validModes.includes(mode) ? mode : "hub";
   ++REQUEST_SEQ;
@@ -7583,6 +8198,7 @@ function setMode(mode) {
     hub: "modeHubBtn",
     screening: "modeScreeningBtn",
     hs_classify: "modeHsClassBtn",
+    worksheet: "modeWorksheetBtn",
     roo: "modeRooBtn",
     counterfactual: "modeCounterfactualBtn",
     import: "modeImportBtn",
@@ -7607,6 +8223,7 @@ function setMode(mode) {
   const isHub = MODE === "hub";
   const isScreening = MODE === "screening";
   const isHsClass = MODE === "hs_classify";
+  const isWorksheet = MODE === "worksheet";
   const isRoo = MODE === "roo";
   const isCf = MODE === "counterfactual";
   const isImport = MODE === "import";
@@ -7642,6 +8259,7 @@ function setMode(mode) {
 
   $("screeningBuilderPane").classList.toggle("hidden", !isScreening);
   $("hsClassifyBuilderPane").classList.toggle("hidden", !isHsClass);
+  $("worksheetBuilderPane").classList.toggle("hidden", !isWorksheet);
   $("rooBuilderPane").classList.toggle("hidden", !isRoo);
   $("counterfactualBuilderPane").classList.toggle("hidden", !isCf);
   $("singleShipmentPane").classList.toggle("hidden", !(isImport || isExport));
@@ -7888,8 +8506,14 @@ async function init() {
   });
   document.body.appendChild(allDl);
 
+  const wsPartnerSet = new Set(CATALOG.worksheet_partners || []);
   CATALOG.countries.forEach(c => {
     if (c.code !== "ID") {
+      if (wsPartnerSet.has(c.code)) {
+        const wsOpt = document.createElement("option");
+        wsOpt.value = c.code; wsOpt.textContent = `${c.code} — ${c.label}`;
+        $("wsPartnerCountry").appendChild(wsOpt);
+      }
       const opt = document.createElement("option");
       opt.value = c.code; opt.textContent = `${c.code} — ${c.label}`;
       $("dispatchCountry").appendChild(opt);
@@ -8040,6 +8664,7 @@ async function init() {
   $("modeHubBtn").onclick = () => setMode("hub");
   $("modeScreeningBtn").onclick = () => setMode("screening");
   $("modeHsClassBtn").onclick = () => setMode("hs_classify");
+  $("modeWorksheetBtn").onclick = () => setMode("worksheet");
   $("modeRooBtn").onclick = () => setMode("roo");
   $("modeCounterfactualBtn").onclick = () => setMode("counterfactual");
   $("modeImportBtn").onclick = () => setMode("import");
@@ -8062,6 +8687,8 @@ async function init() {
 
   $("btnRunScreening").onclick = runScreeningTask;
   $("btnRunHsClassify").onclick = runHsClassify;
+  $("btnAddWsMat").onclick = () => addWorksheetMaterialRow();
+  $("btnRunWorksheet").onclick = runWorksheetScreen;
   $("btnAddRooMat").onclick = () => addRooMaterialRow();
   $("btnRunRooDiagnose").onclick = runRooDiagnose;
   $("btnAddCfMat").onclick = () => addCfMaterialRow();

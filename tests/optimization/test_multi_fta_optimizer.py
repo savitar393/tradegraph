@@ -175,7 +175,7 @@ def test_cli_optimize_and_assess_with_revocation_alert(tmp_path, capsys):
     rc_opt = cli_main(["optimize", str(case_path), "--kb", str(CANONICAL_KB), "--plan"])
     assert rc_opt == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["kb_version"] == "0.15.0"
+    assert payload["kb_version"] == "0.16.0"
     assert payload["recommended_agreement"] == "ijepa"
     assert payload["lartas"]["status"] == "BORDER_BLOCKED"
     assert set(payload["lartas"]["missing_border_docs"]) == {"bpomSkiBorder", "bpomIzinEdar"}

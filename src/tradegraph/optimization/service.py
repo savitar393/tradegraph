@@ -48,6 +48,13 @@ def _q2(value: Decimal) -> Decimal:
     return value.quantize(CENT, rounding=ROUND_HALF_UP)
 
 
+def _dec_literal(value: Decimal) -> str:
+    text = format(value.normalize(), "f")
+    if "." not in text:
+        text = f"{text}.0"
+    return f'"{text}"^^xsd:decimal'
+
+
 def _normalize_api_type(raw: str | None) -> str | None:
     if raw is None:
         return None
@@ -494,6 +501,54 @@ class MultiFtaOptimizer:
                 return subj
         raise ValueError(f"HS code {raw_code!r} was not found in the canonical KB.")
 
+    def _find_hs_hierarchy_iri(self, prefix: str, code_prop: URIRef, cls: URIRef, code_digits: str) -> URIRef | None:
+        direct = TG[f"{prefix}-{code_digits}"]
+        if (direct, RDF.type, cls) in self._owl:
+            return direct
+        for lit in (RDFLiteral(code_digits), RDFLiteral(code_digits, datatype=XSD.string)):
+            for subj in self._owl.subjects(code_prop, lit):
+                if isinstance(subj, URIRef):
+                    return subj
+        return None
+
+    def _material_classification_turtle(self, idx: int, raw_code: str) -> str:
+        try:
+            mat_hs_local = str(self.resolve_hs_iri(raw_code)).split("#")[-1]
+            return f"ex:material{idx} tg:hasTariffClassification tg:{mat_hs_local} ."
+        except ValueError:
+            pass
+        digits = re.sub(r"\D+", "", raw_code.strip())
+        if len(digits) not in (6, 8):
+            raise ValueError(
+                f"Material HS code {raw_code!r} was not found in the canonical KB and is not a valid 6-digit or 8-digit HS code."
+            )
+        hs6, hs4, hs2 = digits[:6], digits[:4], digits[:2]
+        formatted = f"{digits[:4]}.{digits[4:6]}" + (f".{digits[6:8]}" if len(digits) == 8 else "")
+        lines: list[str] = []
+
+        sub_iri = self._find_hs_hierarchy_iri("hs6", TG.subheadingCode, TG.HSSubheading, hs6)
+        if sub_iri is not None:
+            sub_ref = f"tg:{str(sub_iri).split('#')[-1]}"
+        else:
+            head_iri = self._find_hs_hierarchy_iri("hs4", TG.headingCode, TG.HSHeading, hs4)
+            if head_iri is not None:
+                head_ref = f"tg:{str(head_iri).split('#')[-1]}"
+            else:
+                chap_iri = self._find_hs_hierarchy_iri("hs2", TG.chapterCode, TG.HSChapter, hs2)
+                if chap_iri is not None:
+                    chap_ref = f"tg:{str(chap_iri).split('#')[-1]}"
+                else:
+                    chap_ref = f"ex:matHs2_{hs2}"
+                    lines.append(f'{chap_ref} a tg:HSChapter ; tg:chapterCode "{hs2}" .')
+                head_ref = f"ex:matHs4_{hs4}"
+                lines.append(f'{head_ref} a tg:HSHeading ; tg:headingCode "{hs4}" ; tg:headingChapter {chap_ref} .')
+            sub_ref = f"ex:matHs6_{hs6}"
+            lines.append(f'{sub_ref} a tg:HSSubheading ; tg:subheadingCode "{hs6}" ; tg:subheadingHeading {head_ref} .')
+
+        lines.append(f'ex:matHs{idx} a tg:HSCode ; tg:codeValue "{formatted}" ; tg:tariffSubheading {sub_ref} .')
+        lines.append(f"ex:material{idx} tg:hasTariffClassification ex:matHs{idx} .")
+        return "\n".join(lines)
+
     def resolve_country_iri(self, raw_country: str) -> URIRef:
         text = raw_country.strip()
         if text.startswith(("http://", "https://", "urn:")):
@@ -852,7 +907,7 @@ ex:{name} a tg:Document ; tg:documentType tg:{doc_type} ;
         if spec.materials:
             entries_turtle = []
             for idx, mat in enumerate(spec.materials, 1):
-                mat_hs_local = str(self.resolve_hs_iri(mat.hs_code)).split("#")[-1]
+                mat_cls_turtle = self._material_classification_turtle(idx, mat.hs_code)
                 cumul = ""
                 if mat.origin_country:
                     escaped_origin = mat.origin_country.strip().replace("\\", "\\\\").replace('"', '\\"')
@@ -867,7 +922,7 @@ ex:{name} a tg:Document ; tg:documentType tg:{doc_type} ;
                     cumul += f" ; tg:materialOriginProofVerified {'true' if mat.origin_proof_verified else 'false'}"
                 facts.append(f"""
 ex:batch tg:usesMaterial ex:material{idx} .
-ex:material{idx} tg:hasTariffClassification tg:{mat_hs_local} .
+{mat_cls_turtle}
 ex:entry{idx} tg:entryMaterial ex:material{idx} ; tg:nonOriginatingInput {'true' if mat.non_originating else 'false'} {cumul} .
 """)
                 entries_turtle.append(f"ex:entry{idx}")
@@ -880,7 +935,7 @@ ex:entry{idx} tg:entryMaterial ex:material{idx} ; tg:nonOriginatingInput {'true'
                 add_doc("atigaBomDoc", "atigaBomStatement", "; tg:documentComponentList ex:bom")
 
         if spec.rvc_percent is not None:
-            add_doc("rvcDoc", "rvcWorksheet", f"; tg:recordedRvcPercent {_q2(spec.rvc_percent)}")
+            add_doc("rvcDoc", "rvcWorksheet", f"; tg:recordedRvcPercent {_dec_literal(spec.rvc_percent)}")
 
         if spec.wo_confirmed is not None:
             add_doc("woDoc", "whollyObtainedStatement", f"; tg:whollyObtainedConfirmed {'true' if spec.wo_confirmed else 'false'}")
@@ -898,13 +953,13 @@ ex:entry{idx} tg:entryMaterial ex:material{idx} ; tg:nonOriginatingInput {'true'
                 fob, failed = spec.de_minimis_fob
                 dm_parts.append(
                     f"; tg:valuationScopeClosed true ; tg:valuationCurrency ex:usd "
-                    f"; tg:fobValue {_q2(fob)} ; tg:failedCtcMaterialValue {_q2(failed)}"
+                    f"; tg:fobValue {_dec_literal(fob)} ; tg:failedCtcMaterialValue {_dec_literal(failed)}"
                 )
             if spec.de_minimis_weight is not None:
                 tot_w, fail_w = spec.de_minimis_weight
                 dm_parts.append(
-                    f"; tg:weightScopeClosed true ; tg:totalProductWeight {_q2(tot_w)} "
-                    f"; tg:failedCtcMaterialWeight {_q2(fail_w)}"
+                    f"; tg:weightScopeClosed true ; tg:totalProductWeight {_dec_literal(tot_w)} "
+                    f"; tg:failedCtcMaterialWeight {_dec_literal(fail_w)}"
                 )
             add_doc("dmDoc", "deMinimisValueStatement", " ".join(dm_parts))
 
@@ -914,7 +969,7 @@ ex:entry{idx} tg:entryMaterial ex:material{idx} ; tg:nonOriginatingInput {'true'
 
         dv20_percent = getattr(spec, "dv20_percent", None)
         if dv20_percent is not None:
-            extra = f"; tg:recordedDomesticValueAdditionPercent {_q2(dv20_percent)}"
+            extra = f"; tg:recordedDomesticValueAdditionPercent {_dec_literal(dv20_percent)}"
             highest_contrib = getattr(spec, "highest_contributor_country", None)
             if highest_contrib:
                 hc_local = str(self.resolve_country_iri(highest_contrib)).split("#")[-1]

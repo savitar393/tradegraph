@@ -191,7 +191,7 @@ def test_cli_explain_flag_on_optimize_and_assess(tmp_path, capsys):
     rc_opt = cli_main(["optimize", str(case_path), "--kb", str(CANONICAL_KB), "--agreements", "acfta,rcep", "--explain"])
     assert rc_opt == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["kb_version"] == "0.15.0"
+    assert payload["kb_version"] == "0.16.0"
     assert payload["recommended_agreement"] == "rcep"
     assert payload["lartas"]["status"] == "CLEAR"
     assert any("21 Tahun 2025" in (c["regulation_number"] or "") and c["url"] for c in payload["lartas"]["citations"])

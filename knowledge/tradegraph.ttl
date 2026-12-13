@@ -9,12 +9,12 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://www.semanticweb.org/tradegraph/kb> a owl:Ontology ;
-    owl:versionIRI <http://www.semanticweb.org/tradegraph/kb/version/0.15.0> ;
-    owl:versionInfo "0.15.0" ;
+    owl:versionIRI <http://www.semanticweb.org/tradegraph/kb/version/0.16.0> ;
+    owl:versionInfo "0.16.0" ;
     rdfs:label "TradeGraph" ;
     rdfs:comment "Inti ontologi perdagangan lintas negara dan referensi awal dari register pengetahuan."@id ;
     :compatibleEngineProfile "tradegraph-jdk21-owl2dl-swrl-comparisons-v1" ;
-    :currentRevision :revision-0.15.0 .
+    :currentRevision :revision-0.16.0 .
 
 :compatibleEngineProfile a owl:AnnotationProperty .
 :currentRevision a owl:AnnotationProperty .
@@ -936,8 +936,8 @@
 [] a owl:AllDifferent ;
     owl:distinctMembers ( :coverageSupported :coveragePartial :coverageOutOfCoverage ) .
 
-:revision-0.15.0 a owl:NamedIndividual, :KnowledgeRevision ;
-    :knowledgeVersion "0.15.0" ;
+:revision-0.16.0 a owl:NamedIndividual, :KnowledgeRevision ;
+    :knowledgeVersion "0.16.0" ;
     :declaresCoverage :scope-pump-import, :scope-pump-exhibition, :scope-coffee-export,
         :scope-atiga-psr-generic, :scope-rcep-psr-generic,
         :scope-acfta-psr-generic, :scope-ijepa-psr-generic,
@@ -2410,6 +2410,50 @@ SELECT DISTINCT ?shipment WHERE {
 
 
 
+:ctcComparisonDigits a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :OriginCriterionKind ; rdfs:range xsd:integer .
+:criterionCC :ctcComparisonDigits 2 .
+:criterionCTH :ctcComparisonDigits 4 .
+:criterionCTSH :ctcComparisonDigits 6 .
+
+:atiga-valuation a owl:NamedIndividual, :SourceClause ;
+    :clauseInDocument :source-atiga-text ;
+    :clauseLocator "Article 29(2)(b) (Value of Non-Originating Materials, Parts or Goods)" .
+
+:query-atiga-worksheet a owl:NamedIndividual, catalog:QueryDefinition ;
+    catalog:id "atiga-worksheet" ;
+    rdfs:label "Batas biaya per alternatif PSR ATIGA untuk satu batch impor"@id ;
+    catalog:parameters ( "code" "dispatch" "at" "fob" ) ;
+    :hasSourceClause :atiga-article-29, :atiga-valuation, :atiga-article-33 ;
+    catalog:sparql """PREFIX tg: <http://www.semanticweb.org/tradegraph/kb#>
+SELECT DISTINCT ?psr ?rule ?alt ?kind ?digits ?minimum ?vnmLimit ?band ?maximum ?failedLimit ?restricted
+WHERE {
+    tg:atiga tg:agreementParty ?dispatch, tg:indonesia .
+    FILTER (?dispatch != tg:indonesia)
+    tg:scope-atiga-psr-generic tg:coverageAgreement tg:atiga ; tg:coverageProcedure tg:importForUse ;
+        tg:coverageWindow ?window .
+    ?window tg:windowFrom ?start ; tg:windowUntil ?end .
+    FILTER (?at >= ?start && ?at < ?end)
+    ?code tg:tariffSubheading ?sub .
+    ?sub tg:subheadingHeading/tg:headingChapter/tg:chapterCode ?chapter .
+    ?psr tg:psrAgreement tg:atiga ; tg:psrForSubheading ?sub ;
+        tg:conciseRuleText ?rule ; tg:hasPsrAlternative ?alt .
+    ?alt tg:requiresCriterionKind ?kind .
+    BIND(EXISTS { ?alt (tg:excludesChapter|tg:excludesHeading|tg:excludesSubheading) ?excluded } AS ?restricted)
+    OPTIONAL {
+        ?alt tg:alternativeRvcThreshold/tg:minimumRvcPercent ?minimum .
+        BIND((?fob * (100 - ?minimum) / 100) AS ?vnmLimit)
+    }
+    OPTIONAL {
+        ?kind tg:ctcComparisonDigits ?digits .
+        tg:atiga tg:hasDeMinimisBand ?band .
+        ?band tg:deMinimisBasis tg:basisFobValue ; tg:deMinimisChapterMin ?low ;
+            tg:deMinimisChapterMax ?high ; tg:deMinimisMaxPercent ?maximum .
+        FILTER (?chapter >= ?low && ?chapter <= ?high)
+        BIND((?fob * ?maximum / 100) AS ?failedLimit)
+    }
+} ORDER BY ?alt ?kind""" .
+
 :calc-atiga-rvc-indirect a owl:NamedIndividual, catalog:CalculationDefinition ;
     catalog:id "atiga-rvc-indirect" ; rdfs:label "Kandungan nilai regional dengan metode tidak langsung"@id ;
     :hasSourceClause :atiga-article-29 ;
@@ -2429,6 +2473,29 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT (((?fob - ?vnm) * 100 / ?fob) AS ?value) (tg:percentUnit AS ?unit) WHERE {
     ?worksheet tg:fobValue ?fob ; tg:nonOriginatingMaterialValue ?vnm ; tg:valuationCurrency ?inputCurrency .
     FILTER (isIRI(?inputCurrency) && DATATYPE(?fob) = xsd:decimal && DATATYPE(?vnm) = xsd:decimal
+        && ?fob > 0 && ?vnm >= 0 && ?vnm <= ?fob)
+}""" .
+
+:calc-atiga-failed-ctc-share a owl:NamedIndividual, catalog:CalculationDefinition ;
+    catalog:id "atiga-failed-ctc-share" ; rdfs:label "Porsi nilai bahan yang gagal perubahan klasifikasi terhadap FOB"@id ;
+    :hasSourceClause :atiga-article-33 ;
+    catalog:typedParameters (
+        [ catalog:name "worksheet" ; catalog:valueType catalog:IRI ]
+        [ catalog:name "batch" ; catalog:valueType catalog:IRI ; catalog:fromContext "batch" ]
+    ) ;
+    catalog:scopeParameter "worksheet" ;
+    catalog:closureSparql """PREFIX tg: <http://www.semanticweb.org/tradegraph/kb#>
+ASK {
+    ?worksheet a tg:Document ; tg:documentBatch ?batch ; tg:valuationScopeClosed true .
+    FILTER NOT EXISTS { ?worksheet tg:valuationScopeClosed false . }
+    FILTER NOT EXISTS { ?worksheet tg:documentBatch ?other . FILTER (?other != ?batch) }
+}""" ;
+    catalog:sparql """PREFIX tg: <http://www.semanticweb.org/tradegraph/kb#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ((?failed * 100 / ?fob) AS ?value) (tg:percentUnit AS ?unit) WHERE {
+    ?worksheet tg:fobValue ?fob ; tg:nonOriginatingMaterialValue ?vnm ; tg:failedCtcMaterialValue ?failed ; tg:valuationCurrency ?inputCurrency .
+    FILTER (isIRI(?inputCurrency) && DATATYPE(?fob) = xsd:decimal && DATATYPE(?vnm) = xsd:decimal
+        && DATATYPE(?failed) = xsd:decimal && ?failed >= 0 && ?failed <= ?vnm
         && ?fob > 0 && ?vnm >= 0 && ?vnm <= ?fob)
 }""" .
 

@@ -71,12 +71,16 @@ def test_workbench_html_health_catalog_and_regulations(client):
     assert "/api/v1/export-duty" in home.text
     assert "/api/v1/batch/upload" in home.text
     assert "/api/v1/impact/upload" in home.text
+    assert "/api/v1/roo/worksheet" in home.text
+    assert "worksheetBuilderPane" in home.text
+    assert "handoffWorksheetToRoo" in home.text
 
     health = client.get("/api/v1/health")
     assert health.status_code == 200
     h = health.json()
     assert h["status"] == "ok"
-    assert h["kb_version"] == "0.15.0"
+    assert h["kb_version"] == "0.16.0"
+    assert "atiga-worksheet" in h["queries"]
     assert "import-lartas" in h["queries"]
     assert "export-lartas" in h["queries"]
     assert "export-duty" in h["queries"]
@@ -93,7 +97,7 @@ def test_workbench_html_health_catalog_and_regulations(client):
     cat = client.get("/api/v1/catalog")
     assert cat.status_code == 200
     c = cat.json()
-    assert c["kb_version"] == "0.15.0"
+    assert c["kb_version"] == "0.16.0"
     hs_codes = {item["code"] for item in c["hs_codes"]}
     assert {
         "7208.10.00", "7209.26.10", "7210.12.10", "8422.11.00", "8507.60.33",
@@ -179,7 +183,7 @@ def test_optimize_endpoint_with_four_step_plan_explain_and_prohibited_block(clie
     })
     assert resp.status_code == 200
     body = resp.json()
-    assert body["kb_version"] == "0.15.0"
+    assert body["kb_version"] == "0.16.0"
     assert body["recommended_agreement"] == "rcep"
     assert body["lartas"]["status"] == "BORDER_BLOCKED"
     assert len(body["tax_profile_citations"]) >= 2
@@ -249,7 +253,7 @@ def test_export_lartas_and_export_evaluate_endpoints(client):
     proh = client.get("/api/v1/export-lartas", params={"hs_code": "2604.00.00", "as_of_date": "2025-09-15", "explain": "true"})
     assert proh.status_code == 200
     pb = proh.json()
-    assert pb["kb_version"] == "0.15.0"
+    assert pb["kb_version"] == "0.16.0"
     assert pb["export_lartas"]["status"] == "PROHIBITED_EXPORT"
     assert pb["export_lartas"]["prohibited"] is True
     assert any("8 Tahun 2025" in (c["regulation_number"] or "") for c in pb["export_lartas"]["citations"])
@@ -296,7 +300,7 @@ def test_export_lartas_and_export_evaluate_endpoints(client):
     })
     assert exp.status_code == 200
     eb = exp.json()
-    assert eb["kb_version"] == "0.15.0"
+    assert eb["kb_version"] == "0.16.0"
     assert eb["recommended_agreement"] == "rcep"
     assert eb["export_lartas"]["status"] == "EXPORT_PERMITS_MISSING"
     by_agr = {s["agreement"]: s for s in eb["schemes"]}
@@ -379,7 +383,7 @@ def test_export_duty_and_batch_screening_endpoints(client):
     res_json = client.post("/api/v1/batch/screen", json=payload)
     assert res_json.status_code == 200
     body = res_json.json()
-    assert body["kb_version"] == "0.15.0"
+    assert body["kb_version"] == "0.16.0"
     assert body["summary"]["total_export_duty_usd"] == "124000.00"
     assert body["summary"]["prohibited_count"] == 1
 

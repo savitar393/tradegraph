@@ -46,7 +46,7 @@ def test_export_duty_specific_tiered_cpo_and_rbd_palm_olein(services):
         quantity_mt=Decimal("1000"),
         wo_confirmed=True,
     ))
-    assert no_hr.kb_version == "0.15.0"
+    assert no_hr.kb_version == "0.16.0"
     assert no_hr.export_duty.status == "REFERENCE_PRICE_REQUIRED"
     assert no_hr.export_duty.subject_to_export_duty is True
     assert any(st.category == "CUSTOMS_EXPORT_DUTY" for st in no_hr.checklist)
@@ -206,7 +206,7 @@ def test_batch_screener_export_and_import_csv_xlsx_audit_reports(services):
     assert len(parsed_rows) == 6
 
     res = screener.screen(parsed_rows, mode="export", include_explain=True)
-    assert res.kb_version == "0.15.0"
+    assert res.kb_version == "0.16.0"
     assert res.summary.total_rows == 6
     assert res.summary.prohibited_count == 1
     assert res.summary.blocked_count == 2  # Copper (PE+LS) & Tin (ET+PE+LS)
@@ -288,7 +288,7 @@ def test_cli_batch_command_end_to_end(tmp_path, capsys):
     ])
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["kb_version"] == "0.15.0"
+    assert payload["kb_version"] == "0.16.0"
     assert payload["summary"]["total_export_duty_usd"] == "149000.00"  # 124,000 CPO + 25,000 Pine Resin
     assert out_csv.exists() and out_csv.stat().st_size > 100
     assert out_xlsx.exists() and out_xlsx.stat().st_size > 2000

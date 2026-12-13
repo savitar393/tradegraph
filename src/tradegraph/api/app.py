@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from rdflib import Literal as RDFLiteral, RDF, RDFS, URIRef
 
 from tradegraph.api.schemas import (
+    AtigaWorksheetRequest,
     AssessRequest,
     BatchScreenRequest,
     CounterfactualRequest,
@@ -54,6 +55,7 @@ from tradegraph.graph.persistence import CasePersistenceService
 from tradegraph.kb.loader import ENGINE_PROFILE_ID, TG, compile_kb
 from tradegraph.kb.queries import prepare_local_query
 from tradegraph.kb.validation import resolve_runtime_classpath
+from tradegraph.optimization.atiga_worksheet import screen_atiga_costs
 from tradegraph.optimization.batch_service import (
     BatchScreener,
     load_batch_rows_from_csv,
@@ -1014,6 +1016,38 @@ def _build_catalog(optimizer: MultiFtaOptimizer) -> dict[str, object]:
         "presets": list(_PRESETS),
         "export_presets": list(_EXPORT_PRESETS),
         "screening_presets": list(_SCREENING_PRESETS),
+        "worksheet_partners": sorted(
+            str(optimizer._owl.value(party, TG.countryCode))
+            for party in optimizer._owl.objects(TG.atiga, TG.agreementParty) if party != TG.indonesia
+        ),
+        "worksheet_presets": [
+            {
+                "id": "dishwasher-combined",
+                "title": "Mesin cuci piring · RVC35 + CTSH",
+                "title_en": "Dishwasher · RVC35 + CTSH",
+                "payload": {
+                    "hs_code": "8422.11.00", "partner_country": "TH", "as_of_date": "2025-09-15",
+                    "currency": "USD", "fob": "10000", "valuation_closed": True,
+                    "materials": [
+                        {"hs_code": "8422.11.00", "value": "1000"},
+                        {"hs_code": "8422.90.10", "value": "5500"},
+                    ],
+                },
+            },
+            {
+                "id": "pump-over-limit",
+                "title": "Pompa · Simulasi penggantian bahan",
+                "title_en": "Pump · Material substitution",
+                "payload": {
+                    "hs_code": "8413.70.11", "partner_country": "TH", "as_of_date": "2025-09-15",
+                    "currency": "USD", "fob": "10000", "valuation_closed": True,
+                    "materials": [
+                        {"hs_code": "8413.70.11", "value": "1200"},
+                        {"hs_code": "8413.91.30", "value": "5000"},
+                    ],
+                },
+            },
+        ],
         "roo_presets": list(_ROO_PRESETS),
         "temporary_import_presets": list(_TEMPORARY_IMPORT_PRESETS),
         "hs_classifier_presets": list(_HS_CLASSIFIER_PRESETS),
@@ -1737,6 +1771,10 @@ def create_app(
         except ValueError as err:
             raise HTTPException(status_code=422, detail=str(err)) from err
         return result.to_dict()
+
+    @app.post("/api/v1/roo/worksheet")
+    def calculate_worksheet(request: AtigaWorksheetRequest) -> dict[str, object]:
+        return screen_atiga_costs(optimizer, **request.model_dump())
 
     @app.post("/api/v1/roo/diagnose")
     def diagnose_roo(request: RooDiagnoseRequest) -> dict[str, object]:

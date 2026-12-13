@@ -35,7 +35,7 @@ def test_korea_ev_battery_switches_between_rcep_ctsh_and_ikcepa_rvc40(optimizer)
         materials=(MaterialInput("8507.90.92", non_originating=True),),
         rvc_percent=Decimal("30.00"),
     ))
-    assert low_rvc.kb_version == "0.15.0"
+    assert low_rvc.kb_version == "0.16.0"
     assert low_rvc.recommended_agreement == "rcep"
     by_agr = {s.agreement: s for s in low_rvc.schemes}
     assert set(by_agr) == {"ikcepa", "rcep"}

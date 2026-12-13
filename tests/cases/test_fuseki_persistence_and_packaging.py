@@ -196,7 +196,7 @@ def test_fuseki_http_publish_auth_atomic_idempotency_conflict_and_kb_sync(tmp_pa
         # 3. Canonical KB snapshot sync (idempotent PUBLISHED -> ALREADY_SYNCED)
         first_sync = store.publish_kb(warm_optimizer.kb)
         assert first_sync["status"] == "PUBLISHED"
-        assert first_sync["kb_version"] == "0.15.0"
+        assert first_sync["kb_version"] == "0.16.0"
         assert first_sync["triples"] > 1000
 
         second_sync = store.publish_kb(warm_optimizer.kb)

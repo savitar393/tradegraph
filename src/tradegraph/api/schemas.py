@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 import re
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from tradegraph.optimization.counterfactual_service import CounterfactualSpec
 from tradegraph.optimization.export_service import ExportSpec
@@ -354,6 +355,29 @@ class TemporaryImportRequest(BaseModel):
             include_plan=self.include_plan,
             include_explain=self.include_explain,
         )
+
+
+class NonOriginatingCost(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hs_code: str = Field(pattern=r"^(?:[0-9]{6}([0-9]{2})?|[0-9]{4}\.[0-9]{2}(\.[0-9]{2})?)$")
+    value: Decimal = Field(gt=0, max_digits=18, decimal_places=2)
+
+
+class AtigaWorksheetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hs_code: str = Field(pattern=r"^(?:[0-9]{8}|[0-9]{4}\.[0-9]{2}\.[0-9]{2})$")
+    partner_country: str = Field(pattern="^[A-Z]{2}$")
+    as_of_date: date
+    currency: str = Field(pattern="^[A-Z]{3}$")
+    fob: Decimal = Field(gt=0, max_digits=18, decimal_places=2)
+    materials: list[NonOriginatingCost] = Field(max_length=100)
+    valuation_closed: bool = Field(default=False, strict=True)
+
+    @model_validator(mode="after")
+    def validate_costs(self):
+        if sum(item.value for item in self.materials) > self.fob:
+            raise ValueError("Non-originating costs exceed FOB. Check the batch and currency.")
+        return self
 
 
 class RooDiagnoseRequest(BaseModel):
