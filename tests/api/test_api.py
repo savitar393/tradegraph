@@ -26,9 +26,11 @@ def client():
 
 def test_workbench_serves_tradegraph_logos(client):
     html = client.get("/").text
+    assert "brand-mark-svg" in html
+    assert "/brand/tradegraph-mark.png" in html
+    assert "/brand/tradegraph-mark-dark.png" in html
     for variant in ("light", "dark", "mark", "mark-dark"):
         path = f"/brand/tradegraph-{variant}.png"
-        assert path in html
         logo = client.get(path)
         assert logo.status_code == 200
         assert logo.headers["content-type"] == "image/png"
@@ -78,9 +80,16 @@ def test_workbench_html_health_catalog_and_regulations(client):
     assert "handoffWorksheetToRoo" in home.text
     assert "hs-cb-mount" in home.text
     assert '<datalist id="hsCodeList">' not in home.text
+    assert 'allDl.id = "allHsList"' not in home.text
     assert "scrollbar-gutter" in home.text
     assert "data-motion" in home.text
     assert "renderDraftQuickChecks" in home.text
+    assert "computeDraftReadiness" in home.text
+    assert "renderCorridorCard" in home.text
+    assert "syncHsComboboxCats" in home.text
+    assert "brand-mark-svg" in home.text
+    assert 'name="color-scheme"' in home.text
+    assert 'data-active-idx="0"' in home.text
 
     health = client.get("/api/v1/health")
     assert health.status_code == 200

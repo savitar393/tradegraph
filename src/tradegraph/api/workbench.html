@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
 <title>TradeGraph Compliance Workbench</title>
 <link rel="icon" type="image/png" href="/brand/tradegraph-mark.png" />
 <link rel="apple-touch-icon" href="/brand/tradegraph-mark.png" />
@@ -11,139 +12,162 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   /* ==========================================================================
-     LIGHT MODE — Calm Editorial Slate (Clean, Airy Modern SaaS)
+     LIGHT MODE — Maritime Harbor Ledger (Rich Coastal Mist + Crisp Surfaces)
      ========================================================================== */
   :root[data-theme="light"] {
-    --bg-canvas: #f6f8fa;
-    --bg-gradient: none;
-    --header-bg: #ffffff;
-    --header-border: #e2e8f0;
-    --header-text: #0f172a;
-    --header-sub: #52677b;
-    --nav-group-bg: #f1f5f9;
-    --nav-group-border: #e2e8f0;
-    --nav-tab-text: #475569;
+    color-scheme: light;
+    --bg-canvas: #edf3f8;
+    --bg-gradient: radial-gradient(ellipse 92% 420px at 50% -110px, rgba(11, 122, 117, 0.10), rgba(29, 95, 167, 0.045) 55%, transparent 82%);
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --header-border: #d4e1ec;
+    --header-text: #0c2438;
+    --header-sub: #4c6478;
+    --nav-group-bg: #e7f0f6;
+    --nav-group-border: #cddce9;
+    --nav-tab-text: #3c5468;
     --nav-tab-hover-bg: #ffffff;
-    --user-pill-bg: #f6f8fa;
-    --user-pill-border: #e2e8f0;
+    --user-pill-bg: #edf4f9;
+    --user-pill-border: #d4e1ec;
     --hdr-btn-bg: #ffffff;
-    --hdr-btn-border: #e2e8f0;
-    --hdr-btn-text: #334155;
-    --route-bg: #f6f8fa;
-    --route-border: #e2e8f0;
-    --route-text: #0f172a;
-    --route-sub: #52677b;
+    --hdr-btn-border: #cbd9e6;
+    --hdr-btn-text: #1e3a52;
+    --route-bg: linear-gradient(135deg, #f0f8fc 0%, #eefaf6 100%);
+    --route-border: #bfd9e8;
+    --route-text: #0c2438;
+    --route-sub: #456075;
     --route-node-bg: #ffffff;
-    --route-node-border: #cbd5e1;
-    --route-ship-bg: #0f172a;
+    --route-node-border: #bdd4e6;
+    --route-ship-bg: #0c2d48;
     --route-ship-text: #ffffff;
     --fta-badge-bg: #ffffff;
-    --fta-badge-border: #cbd5e1;
-    --fta-badge-text: #0f172a;
+    --fta-badge-border: #bdd4e6;
+    --fta-badge-text: #0c2d48;
     --panel: #ffffff;
-    --panel-2: #f6f8fa;
-    --panel-3: #f1f5f9;
-    --panel-tint: #f6f8fa;
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --text: #0f172a;
-    --text-secondary: #475569;
-    --muted: #52677b;
-    --accent: #08776d;
-    --accent-bright: #08776d;
-    --accent-hover: #075f59;
-    --accent-grad: #08776d;
-    --accent-soft: #eefaf6;
-    --accent-border: #b7e5dd;
-    --accent-text: #075f59;
+    --panel-2: #f3f8fc;
+    --panel-3: #e6eff6;
+    --panel-tint: #eaf5fa;
+    --input-bg: #ffffff;
+    --input-border: #bfd1e0;
+    --border: #d5e2ed;
+    --border-strong: #b8ccdd;
+    --text: #0c2438;
+    --text-secondary: #3c5468;
+    --muted: #526a7e;
+    --accent: #0b7a75;
+    --accent-bright: #0d8b83;
+    --accent-hover: #08635e;
+    --accent-grad: linear-gradient(135deg, #0b7a75 0%, #0e6b8c 100%);
+    --accent-soft: #e4f7f4;
+    --accent-border: #96dfd4;
+    --accent-text: #085d58;
+    --cobalt: #1d5fa7;
+    --cobalt-soft: #e8f1fd;
+    --cobalt-border: #a8caf7;
+    --cobalt-text: #15467f;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --indigo-border: #c7d2fe;
+    --indigo-text: #3730a3;
     --emerald: #059669;
-    --emerald-soft: #ecfdf5;
-    --emerald-border: #a7f3d0;
+    --emerald-soft: #e6f9f0;
+    --emerald-border: #86efac;
     --emerald-text: #065f46;
     --amber: #d97706;
-    --amber-soft: #fffbeb;
-    --amber-border: #fde68a;
+    --amber-soft: #fef6e0;
+    --amber-border: #fcd34d;
     --amber-text: #92400e;
     --red: #dc2626;
-    --red-soft: #fef2f2;
-    --red-border: #fecaca;
+    --red-soft: #fef0f0;
+    --red-border: #fca5a5;
     --red-text: #991b1b;
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 4px 16px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
-    --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
-    --code-bg: #f6f8fa;
-    --code-text: #0f172a;
+    --shadow-sm: 0 1px 3px rgba(12, 36, 56, 0.05), 0 1px 2px rgba(12, 36, 56, 0.03);
+    --shadow-md: 0 8px 22px -6px rgba(12, 36, 56, 0.10), 0 2px 6px rgba(12, 36, 56, 0.04);
+    --shadow-lg: 0 20px 44px -12px rgba(12, 36, 56, 0.18);
+    --code-bg: #eef4f9;
+    --code-text: #0c2438;
   }
 
   /* ==========================================================================
-     DARK MODE — Refined Midnight Slate
+     DARK MODE — Deep Maritime Navy (Luminous Slate Surfaces + Crisp Contrast)
      ========================================================================== */
   :root[data-theme="dark"] {
-    --bg-canvas: #0b1120;
-    --bg-gradient: none;
-    --header-bg: #162636;
-    --header-border: #1e293b;
-    --header-text: #f6f8fa;
-    --header-sub: #94a3b8;
-    --nav-group-bg: #1e293b;
-    --nav-group-border: #334155;
-    --nav-tab-text: #cbd5e1;
-    --nav-tab-hover-bg: rgba(255, 255, 255, 0.06);
-    --user-pill-bg: #1e293b;
-    --user-pill-border: #334155;
-    --hdr-btn-bg: #1e293b;
-    --hdr-btn-border: #334155;
-    --hdr-btn-text: #f1f5f9;
-    --route-bg: #0f172a;
-    --route-border: #1e293b;
-    --route-text: #f6f8fa;
-    --route-sub: #94a3b8;
-    --route-node-bg: #1e293b;
-    --route-node-border: #334155;
-    --route-ship-bg: #08776d;
+    color-scheme: dark;
+    --bg-canvas: #071320;
+    --bg-gradient: radial-gradient(ellipse 92% 440px at 50% -110px, rgba(20, 184, 166, 0.13), rgba(59, 130, 246, 0.07) 55%, transparent 82%);
+    --header-bg: rgba(11, 27, 45, 0.95);
+    --header-border: rgba(125, 185, 232, 0.18);
+    --header-text: #f1f7fc;
+    --header-sub: #94aec6;
+    --nav-group-bg: #132842;
+    --nav-group-border: rgba(125, 185, 232, 0.22);
+    --nav-tab-text: #c2d6e8;
+    --nav-tab-hover-bg: rgba(255, 255, 255, 0.08);
+    --user-pill-bg: #132842;
+    --user-pill-border: rgba(125, 185, 232, 0.22);
+    --hdr-btn-bg: #132842;
+    --hdr-btn-border: rgba(125, 185, 232, 0.24);
+    --hdr-btn-text: #e8f1f9;
+    --route-bg: linear-gradient(135deg, rgba(14, 41, 68, 0.92) 0%, rgba(11, 48, 56, 0.88) 100%);
+    --route-border: rgba(94, 234, 212, 0.24);
+    --route-text: #f1f7fc;
+    --route-sub: #9fb8cf;
+    --route-node-bg: #132c47;
+    --route-node-border: rgba(125, 185, 232, 0.28);
+    --route-ship-bg: #0f766e;
     --route-ship-text: #ffffff;
-    --fta-badge-bg: #1e293b;
-    --fta-badge-border: #334155;
-    --fta-badge-text: #e2e8f0;
-    --panel: #111827;
-    --panel-2: #162033;
-    --panel-3: #1e293b;
-    --panel-tint: #162033;
-    --border: #1f2937;
-    --border-strong: #334155;
-    --text: #f6f8fa;
-    --text-secondary: #cbd5e1;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-bright: #0ea5e9;
-    --accent-hover: #08776d;
-    --accent-grad: #08776d;
-    --accent-soft: rgba(14, 165, 233, 0.14);
-    --accent-border: rgba(56, 189, 248, 0.3);
-    --accent-text: #7dd3fc;
+    --fta-badge-bg: #132c47;
+    --fta-badge-border: rgba(125, 185, 232, 0.28);
+    --fta-badge-text: #dbeafe;
+    --panel: #0e2035;
+    --panel-2: #132944;
+    --panel-3: #1a3554;
+    --panel-tint: #132b46;
+    --input-bg: #0a1829;
+    --input-border: rgba(125, 185, 232, 0.28);
+    --border: rgba(125, 185, 232, 0.17);
+    --border-strong: rgba(125, 185, 232, 0.30);
+    --text: #f1f7fc;
+    --text-secondary: #c5d8e9;
+    --muted: #93acc4;
+    --accent: #2dd4bf;
+    --accent-bright: #14b8a6;
+    --accent-hover: #0d9488;
+    --accent-grad: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    --accent-soft: rgba(20, 184, 166, 0.18);
+    --accent-border: rgba(45, 212, 191, 0.34);
+    --accent-text: #5eead4;
+    --cobalt: #3b82f6;
+    --cobalt-soft: rgba(59, 130, 246, 0.18);
+    --cobalt-border: rgba(96, 165, 250, 0.34);
+    --cobalt-text: #93c5fd;
+    --indigo: #818cf8;
+    --indigo-soft: rgba(129, 140, 248, 0.18);
+    --indigo-border: rgba(165, 180, 252, 0.34);
+    --indigo-text: #c7d2fe;
     --emerald: #10b981;
-    --emerald-soft: rgba(16, 185, 129, 0.14);
-    --emerald-border: rgba(52, 211, 153, 0.3);
+    --emerald-soft: rgba(16, 185, 129, 0.18);
+    --emerald-border: rgba(52, 211, 153, 0.34);
     --emerald-text: #6ee7b7;
     --amber: #f59e0b;
-    --amber-soft: rgba(245, 158, 11, 0.14);
-    --amber-border: rgba(251, 191, 36, 0.3);
+    --amber-soft: rgba(245, 158, 11, 0.18);
+    --amber-border: rgba(251, 191, 36, 0.34);
     --amber-text: #fcd34d;
     --red: #f43f5e;
-    --red-soft: rgba(244, 63, 94, 0.16);
-    --red-border: rgba(251, 113, 133, 0.35);
+    --red-soft: rgba(244, 63, 94, 0.18);
+    --red-border: rgba(251, 113, 133, 0.36);
     --red-text: #fda4af;
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
-    --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
-    --code-bg: #0b1120;
-    --code-text: #cbd5e1;
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.48);
+    --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.68);
+    --code-bg: #081524;
+    --code-text: #d6e6f5;
   }
 
   :root {
     --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    accent-color: var(--accent-bright);
   }
 
   * { box-sizing: border-box; }
@@ -233,15 +257,17 @@
      ========================================================================== */
   header.sovereign-header {
     background: var(--header-bg);
+    backdrop-filter: blur(12px);
     color: var(--header-text);
     border-bottom: 1px solid var(--header-border);
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 40;
   }
   .topbar-inner {
     max-width: var(--container-max);
     margin: 0 auto;
-    padding: 6px 32px;
+    padding: 8px 32px;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -249,28 +275,37 @@
     gap: 16px;
   }
   .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
     cursor: pointer;
     border-radius: 10px;
-    padding-right: 4px;
+    padding: 2px 6px 2px 2px;
+    transition: opacity .2s ease;
   }
+  .brand:hover { opacity: 0.92; }
+  .brand-mark-svg {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .brand-mark-stroke { stroke: #0c2d48; }
+  .brand-mark-arrow-down { fill: #0c2d48; }
+  [data-theme="dark"] .brand-mark-stroke { stroke: #dbeafe; }
+  [data-theme="dark"] .brand-mark-arrow-down { fill: #e2f1ff; }
   .brand-name {
     margin: 0;
-    width: 160px;
-    height: 56px;
-    /* Frame the centered wordmark inside the original 1376 × 768 artwork. */
-    background: url("/brand/tradegraph-light.png") center / 112% auto no-repeat;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font: 800 19px/1 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--header-text);
   }
-  [data-theme="dark"] .brand-name {
-    background-image: url("/brand/tradegraph-dark.png");
-  }
-  .brand-name span {
-    position: absolute;
-    clip-path: inset(50%);
-  }
+  .brand-word-trade { font-weight: 800; color: var(--header-text); }
+  .brand-word-graph { font-weight: 600; color: var(--accent-bright); }
   .brand small { display: none; }
 
   /* Primary Multi-Page Navigation (Single-Row + Grouped Task Switcher Palette) */
@@ -542,16 +577,8 @@
   }
 
   @media (max-width: 420px) {
-    .brand .brand-name {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: var(--header-bg) url("/brand/tradegraph-mark.png") center / 125% auto no-repeat;
-    }
-    [data-theme="dark"] .brand .brand-name {
-      background-image: url("/brand/tradegraph-mark-dark.png");
-      background-size: 110% auto;
-    }
+    .brand-word-trade, .brand-word-graph { display: none; }
+    .brand-mark-svg { width: 34px; height: 34px; }
   }
   @media (max-width: 780px) {
     .topbar-inner { flex-wrap: wrap; padding: 8px 14px; gap: 8px 10px; }
@@ -595,7 +622,18 @@
     box-shadow: var(--shadow-sm);
   }
   .card.featured-card {
-    border-top: 1px solid var(--border);
+    border-top: 3px solid var(--accent-bright);
+  }
+  #worksheetBuilderPane .card.featured-card,
+  #rooBuilderPane .card.featured-card {
+    border-top-color: var(--indigo);
+  }
+  #evidenceAuditBuilderPane .card.featured-card {
+    border-top-color: var(--amber);
+  }
+  #counterfactualBuilderPane .card.featured-card,
+  #regimesBuilderPane .card.featured-card {
+    border-top-color: var(--cobalt);
   }
   .card-header {
     display: flex;
@@ -658,90 +696,224 @@
     background: var(--panel);
   }
 
-  /* Form Step Sub-Tabs (Paso 1: Barang & Rute | Paso 2: RVC & Dokumen) */
+  /* Form Step Sub-Tabs with Gliding Highlight Bar (1. Barang & Rute | 2. RVC & Dokumen) */
   .form-step-tabs {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
     background: var(--panel-3);
     padding: 4px;
-    border-radius: 11px;
+    border-radius: 12px;
     margin-bottom: 16px;
     border: 1px solid var(--border);
+    isolation: isolate;
+  }
+  .form-step-tabs::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 7px);
+    border-radius: 9px;
+    background: var(--panel);
+    border: 1px solid var(--accent-border);
+    box-shadow: 0 3px 10px -2px rgba(11, 122, 117, 0.16), inset 0 -3px 0 0 var(--accent-bright);
+    transform: translateX(0);
+    transition: transform .32s var(--ease-fluid), box-shadow .24s ease;
+    pointer-events: none;
+  }
+  .form-step-tabs[data-active-idx="1"]::before {
+    transform: translateX(calc(100% + 6px));
+  }
+  :root[data-motion="reduced"] .form-step-tabs::before {
+    transition: none;
+  }
+  @media (forced-colors: active) {
+    .form-step-tabs::before {
+      border: 2px solid Highlight;
+    }
   }
   .form-step-btn {
+    position: relative;
+    z-index: 1;
     background: transparent;
     color: var(--text-secondary);
     border: none;
-    border-radius: 8px;
-    padding: 8px 10px;
+    border-radius: 9px;
+    padding: 9px 10px 11px;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     font-family: var(--font-display);
-    transition: all .15s;
+    transition: color .22s ease;
     text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
   }
   .form-step-btn:hover { color: var(--text); }
   .form-step-btn.active {
-    background: var(--panel);
-    color: var(--accent-bright);
-    box-shadow: var(--shadow-sm);
+    color: var(--accent-text);
+  }
+  .step-num-dot {
+    width: 19px;
+    height: 19px;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--panel-2);
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+    transition: background-color .24s ease, color .24s ease, border-color .24s ease;
+    flex-shrink: 0;
+  }
+  .form-step-btn.active .step-num-dot {
+    background: var(--accent-bright);
+    border-color: var(--accent-bright);
+    color: #ffffff;
+  }
+  .form-step-btn.is-complete:not(.active) .step-num-dot {
+    background: var(--emerald-soft);
+    border-color: var(--emerald-border);
+    color: var(--emerald-text);
   }
 
   /* ==========================================================================
-     THEME-AWARE VISUAL TRADE ROUTE BAR (Light in Light Mode, Deep in Dark Mode)
+     MARITIME TRADE CORRIDOR VISUALIZER (Reusable across all route-aware tasks)
      ========================================================================== */
   .route-visualizer {
     background: var(--route-bg);
     color: var(--route-text);
-    border-radius: 12px;
-    padding: 12px 14px;
+    border-radius: 13px;
+    padding: 13px 14px 11px;
     margin-bottom: 16px;
     border: 1px solid var(--route-border);
+    box-shadow: var(--shadow-sm);
   }
   .route-nodes {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
   }
   .route-node {
     background: var(--route-node-bg);
     border: 1px solid var(--route-node-border);
     color: var(--route-text);
-    padding: 5px 9px;
-    border-radius: 8px;
+    padding: 6px 9px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    box-shadow: 0 1px 2px rgba(12, 36, 56, 0.05);
+  }
+  .route-node-dest { justify-content: flex-end; text-align: right; }
+  .route-iso {
+    font: 800 11px/1 var(--mono);
+    padding: 4px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    letter-spacing: 0.04em;
+  }
+  .route-iso.origin {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+  }
+  .route-iso.dest {
+    background: var(--cobalt-soft);
+    border: 1px solid var(--cobalt-border);
+    color: var(--cobalt-text);
+  }
+  .route-node-copy { min-width: 0; display: flex; flex-direction: column; }
+  .route-node-role {
+    font-size: 9.5px;
     font-weight: 700;
-    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    line-height: 1.1;
+  }
+  .route-node-name {
+    font: 700 12px/1.25 var(--font-display);
+    color: var(--route-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-    font-family: var(--font-display);
   }
-  .route-line {
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(90deg, #0284c7, #10b981);
+  .route-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 96px;
     position: relative;
-    display: grid;
-    place-items: center;
   }
-  .route-ship-icon {
+  .route-track-rail {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-bright) 0%, var(--cobalt) 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 99px;
+  }
+  .route-track-rail::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid var(--cobalt);
+    border-right: 2px solid var(--cobalt);
+    transform: rotate(45deg);
+  }
+  .route-ship-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     background: var(--route-ship-bg);
     color: var(--route-ship-text);
     border-radius: 999px;
-    padding: 2px 9px;
-    font-size: 11px;
+    padding: 3px 9px;
+    font: 700 10.5px/1.2 var(--font-display);
+    white-space: nowrap;
+    box-shadow: 0 3px 10px -2px rgba(12, 45, 72, 0.35);
+  }
+  .route-ship-pill.is-transit {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 12px -2px rgba(217, 119, 6, 0.45);
+  }
+  .route-ship-pill svg { width: 12px; height: 12px; flex-shrink: 0; }
+  .route-b2b-note {
+    font-size: 10px;
     font-weight: 700;
+    color: var(--amber-text);
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    padding: 1px 7px;
+    border-radius: 999px;
     white-space: nowrap;
   }
   .route-ftas {
-    margin-top: 9px;
-    padding-top: 8px;
-    border-top: 1px solid var(--route-border);
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--route-border);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 6px;
     font-size: 11.5px;
     color: var(--route-sub);
     font-weight: 600;
@@ -750,11 +922,36 @@
     background: var(--fta-badge-bg);
     border: 1px solid var(--fta-badge-border);
     color: var(--fta-badge-text);
-    padding: 1px 7px;
-    border-radius: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
     font-weight: 700;
     font-family: var(--mono);
     font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .fta-mini-badge.fta-multi {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
+  }
+  .fta-mini-badge.fta-bi {
+    background: var(--cobalt-soft);
+    border-color: var(--cobalt-border);
+    color: var(--cobalt-text);
+  }
+  .fta-mini-badge.fta-blocked {
+    background: var(--red-soft);
+    border-color: var(--red-border);
+    color: var(--red-text);
+    text-decoration: line-through;
+    opacity: 0.85;
+  }
+  .fta-mini-badge.fta-active {
+    background: var(--accent-bright);
+    border-color: var(--accent-bright);
+    color: #ffffff;
   }
 
   /* ==========================================================================
@@ -937,30 +1134,57 @@
   .check-chip .chip-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.3; }
 
   .bom-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 9px;
+    padding: 10px 11px;
+    background: var(--panel);
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .bom-row-top {
     display: grid;
-    grid-template-columns: 1.1fr 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .bom-row-bottom {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .bom-row-flags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .bom-row .checks { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 12px; color: var(--text-secondary); padding-top: 2px; }
+  .hs-cb-compact .hs-cb-trigger {
+    min-height: 38px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    border-radius: 9px;
+  }
+  .hs-cb-compact .hs-cb-code { font-size: 11.5px; padding: 3px 6px; }
+  .ws-mat-row {
+    display: grid;
+    grid-template-columns: minmax(135px, 1.3fr) minmax(82px, 0.85fr) auto;
     gap: 8px;
     align-items: center;
     margin-bottom: 8px;
-    padding: 10px;
-    background: var(--panel-2);
+    padding: 9px 10px;
+    background: var(--panel);
     border-radius: 10px;
     border: 1px solid var(--border);
   }
-  .bom-row .checks { grid-column: 1 / -1; display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); padding-top: 4px; }
-  .ws-mat-row {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr auto;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 8px;
-    padding: 8px 10px;
-    background: var(--panel);
-    border-radius: 9px;
-    border: 1px solid var(--border);
-  }
   .ws-mat-row.has-weight {
-    grid-template-columns: 1.15fr 0.9fr 0.72fr auto;
+    grid-template-columns: minmax(126px, 1.25fr) minmax(74px, 0.8fr) minmax(66px, 0.65fr) auto;
   }
   .ws-row-idx {
     font-family: var(--mono);
@@ -1476,11 +1700,20 @@
     flex-shrink: 0;
     background: var(--accent-soft);
     color: var(--accent-text);
+    border: 1px solid var(--accent-border);
   }
-  .hub-goal-icon.tone-emerald { background: var(--emerald-soft); color: var(--emerald-text); }
-  .hub-goal-icon.tone-amber { background: var(--amber-soft); color: var(--amber-text); }
-  .hub-goal-icon.tone-violet { background: #f5f3ff; color: #5b21b6; }
-  [data-theme="dark"] .hub-goal-icon.tone-violet { background: rgba(139,92,246,0.18); color: #ddd6fe; }
+  .hub-goal-icon.tone-emerald { background: var(--emerald-soft); color: var(--emerald-text); border-color: var(--emerald-border); }
+  .hub-goal-icon.tone-teal { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent-border); }
+  .hub-goal-icon.tone-cobalt { background: var(--cobalt-soft); color: var(--cobalt-text); border-color: var(--cobalt-border); }
+  .hub-goal-icon.tone-amber { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
+  .hub-goal-icon.tone-indigo,
+  .hub-goal-icon.tone-violet { background: var(--indigo-soft); color: var(--indigo-text); border-color: var(--indigo-border); }
+  .hub-tool-ico.tone-teal { background: var(--accent-soft); color: var(--accent-text); }
+  .hub-tool-ico.tone-cobalt { background: var(--cobalt-soft); color: var(--cobalt-text); }
+  .hub-tool-ico.tone-indigo { background: var(--indigo-soft); color: var(--indigo-text); }
+  .hub-tool-ico.tone-amber { background: var(--amber-soft); color: var(--amber-text); }
+  .hub-tool-ico.tone-emerald { background: var(--emerald-soft); color: var(--emerald-text); }
+  .hub-tool-ico.tone-rose { background: var(--red-soft); color: var(--red-text); }
   .hub-goal-body {
     flex: 1;
     min-width: 0;
@@ -1898,13 +2131,30 @@
   :focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; }
   #taskInputs:focus, #assessment:focus, #mainContent:focus, #mainContent:focus-visible { outline: none; }
   .hub-section-label { font: 700 18px var(--font-display); text-transform: none; letter-spacing: -.02em; color: var(--text); }
-  .hub-search-input { height: 46px; border: 0; background: white; color: #132c41; }
-  .hub-search-input::placeholder, .hub-search-wrap svg { color: #546979; }
+  .hub-search-input {
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.96);
+    color: #0c2438;
+    box-shadow: 0 8px 24px -8px rgba(4, 18, 32, 0.35);
+    transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .hub-search-input::placeholder { color: #546979; }
+  .hub-search-wrap svg { color: #4c6478; }
+  [data-theme="dark"] .hub-search-input {
+    background: rgba(8, 22, 38, 0.86);
+    border: 1px solid rgba(94, 234, 212, 0.32);
+    color: #f1f7fc;
+    backdrop-filter: blur(8px);
+  }
+  [data-theme="dark"] .hub-search-input::placeholder { color: #8da8c2; }
+  [data-theme="dark"] .hub-search-wrap svg { color: #5eead4; }
   .hub-search-input:focus-visible { outline-color: #ffc44a; }
   .hub-primary-grid { gap: 14px; margin-bottom: 30px; }
   .hub-goal-card {
     padding: 20px;
     position: relative;
+    overflow: hidden;
     will-change: transform;
     transition:
       transform .34s cubic-bezier(.22, 1, .36, 1),
@@ -1912,15 +2162,30 @@
       box-shadow .34s cubic-bezier(.22, 1, .36, 1),
       background-color .28s ease;
   }
+  .hub-goal-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent-bright));
+    opacity: 0.72;
+    transition: opacity .28s ease;
+  }
+  .hub-goal-card.tone-amber { --card-accent: #f59e0b; }
+  .hub-goal-card.tone-teal { --card-accent: #0d9488; }
+  .hub-goal-card.tone-cobalt { --card-accent: #2563eb; }
+  .hub-goal-card.tone-indigo { --card-accent: #6366f1; }
+  .hub-goal-card:hover::before,
+  .hub-goal-card:focus-visible::before { opacity: 1; }
   .hub-goal-card:hover,
   .hub-goal-card:focus-visible {
-    border-color: var(--accent-bright);
-    box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(255, 197, 77, 0.18);
+    border-color: var(--card-accent, var(--accent-bright));
+    box-shadow: 0 14px 28px -12px rgba(12, 36, 56, 0.16), 0 4px 12px -4px rgba(255, 197, 77, 0.20);
     transform: translateY(-3px);
   }
   [data-theme="dark"] .hub-goal-card:hover,
   [data-theme="dark"] .hub-goal-card:focus-visible {
-    box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 197, 77, 0.24);
+    box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(94, 234, 212, 0.25);
   }
   .hub-goal-card:active {
     transform: translateY(-1px) scale(0.992);
@@ -1938,12 +2203,11 @@
     transform: translateX(4px);
   }
   .hub-goal-card .hub-goal-icon {
-    background: var(--panel-3);
-    color: var(--text);
     box-shadow: 0 0 0 0 rgba(255, 197, 77, 0);
     transform: scale(1);
     transition:
       background-color .34s cubic-bezier(.22, 1, .36, 1),
+      border-color .3s ease,
       color .28s cubic-bezier(.22, 1, .36, 1),
       transform .38s cubic-bezier(.22, 1, .36, 1),
       box-shadow .38s cubic-bezier(.22, 1, .36, 1);
@@ -1954,6 +2218,7 @@
   .hub-goal-card:hover .hub-goal-icon,
   .hub-goal-card:focus-visible .hub-goal-icon {
     background: #ffc54d;
+    border-color: #f5b038;
     color: #102c3e;
     transform: scale(1.06);
     box-shadow: 0 8px 18px -5px rgba(255, 197, 77, 0.58), 0 0 0 4px rgba(255, 197, 77, 0.16);
@@ -1994,9 +2259,37 @@
   #taskInputs [aria-invalid=true] { border-color: var(--red); }
   .field-error { font-size: 13px; color: var(--red-text); font-weight: 600; margin: 6px 0; }
   .review-sheet { background: var(--panel); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-  .review-heading { padding: 30px 26px; background-size: cover, cover; background-position: center, center 46%; }
-  .review-heading .kicker { max-width: 45%; line-height: 1.4; }
-  .review-heading h2 { margin: 10px 0 0; font: 800 25px/1.15 var(--font-display); letter-spacing: -.03em; max-width: 46%; }
+  .review-heading {
+    padding: 24px 26px 22px;
+    background-image: linear-gradient(90deg, #061d30 0%, rgba(6,29,48,.93) 44%, rgba(6,29,48,.52) 64%, transparent 84%),
+      url("/brand/freight.webp");
+    background-size: cover, cover;
+    background-position: center, center 46%;
+  }
+  .review-status-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 68%; }
+  .review-heading .kicker { max-width: none; line-height: 1.4; }
+  .review-heading h2 { margin: 8px 0 0; font: 800 24px/1.15 var(--font-display); letter-spacing: -.03em; max-width: 56%; }
+  .readiness-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font: 700 11px/1.2 var(--font-display);
+    letter-spacing: 0.01em;
+    backdrop-filter: blur(6px);
+  }
+  .readiness-pill .r-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+  .readiness-pill.is-ready { background: rgba(16, 185, 129, 0.24); border: 1px solid rgba(110, 231, 183, 0.45); color: #a7f3d0; }
+  .readiness-pill.is-ready .r-dot { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.8); }
+  .readiness-pill.is-incomplete { background: rgba(245, 158, 11, 0.24); border: 1px solid rgba(252, 211, 77, 0.45); color: #fde68a; }
+  .readiness-pill.is-incomplete .r-dot { background: #fbbf24; }
+  .readiness-pill.is-example { background: rgba(56, 189, 248, 0.24); border: 1px solid rgba(125, 211, 252, 0.45); color: #bae6fd; }
+  .readiness-pill.is-example .r-dot { background: #38bdf8; }
+  .review-progress-wrap { margin-top: 12px; max-width: 48%; }
+  .review-progress-track { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+  .review-progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #fbbf24 0%, #34d399 100%); transition: width .32s var(--ease-fluid); }
+  .review-progress-caption { margin-top: 5px; font-size: 11.5px; color: rgba(241, 247, 252, 0.88); font-weight: 500; line-height: 1.35; }
   .review-body { padding: 14px 26px 22px; }
   .review-body dl { margin: 0; }
   .review-body dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
@@ -2185,9 +2478,11 @@
     #resultsPane .verdict-title { font-size: 19px; }
     #resultsPane .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
     #resultsPane .report-tab-btn { flex: 1 0 42%; }
-    .route-node { white-space: normal; max-width: 36%; }
-    .route-ship-icon { font-size: 10px; padding-inline: 4px; }
-    .bom-row .checks { flex-wrap: wrap; }
+    .route-nodes { grid-template-columns: 1fr; gap: 6px; }
+    .route-node-dest { justify-content: flex-start; text-align: left; }
+    .route-track { min-width: 0; width: 100%; }
+    .bom-row-bottom { grid-template-columns: 1fr; }
+    .review-status-row, .review-heading h2, .review-progress-wrap { max-width: 100%; }
     .actions-row .btn { white-space: normal; }
     input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px; }
   }
@@ -2198,7 +2493,25 @@
 <header class="sovereign-header">
   <div class="topbar-inner">
     <div class="brand" role="button" aria-label="TradeGraph" tabindex="0" onclick="setMode('hub')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setMode('hub');}" title="Kembali ke TradeGraph Task Hub">
-      <h1 class="brand-name"><span id="appTitle">TradeGraph</span></h1>
+      <h1 class="brand-name">
+        <svg class="brand-mark-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#0d9488" stroke-width="2.4" fill="none" opacity="0.55"/>
+          <line x1="32" y1="4" x2="32" y2="26" stroke="#0d9488" stroke-width="2" opacity="0.65"/>
+          <line x1="8" y1="18" x2="29" y2="30" stroke="#0d9488" stroke-width="2" opacity="0.65"/>
+          <line x1="56" y1="18" x2="35" y2="30" class="brand-mark-stroke" stroke-width="2" opacity="0.6"/>
+          <line x1="32" y1="60" x2="32" y2="38" class="brand-mark-stroke" stroke-width="2" opacity="0.6"/>
+          <path d="M12 41 L32 23 L29 19 L43 17 L40 31 L36 27 L16 45 Z" fill="#0d9488"/>
+          <path d="M52 23 L32 41 L35 45 L21 47 L24 33 L28 37 L48 19 Z" class="brand-mark-arrow-down"/>
+          <circle cx="32" cy="4" r="3.2" fill="#0d9488"/>
+          <circle cx="8" cy="18" r="3.2" fill="#0d9488"/>
+          <circle cx="8" cy="46" r="3.2" fill="#0d9488"/>
+          <circle cx="56" cy="18" r="3.2" class="brand-mark-arrow-down"/>
+          <circle cx="56" cy="46" r="3.2" class="brand-mark-arrow-down"/>
+          <circle cx="32" cy="60" r="3.2" class="brand-mark-arrow-down"/>
+          <circle cx="32" cy="32" r="4.2" fill="#f5b038"/>
+        </svg>
+        <span id="appTitle"><span class="brand-word-trade">Trade</span><span class="brand-word-graph">Graph</span></span>
+      </h1>
       <small id="appSubtitle">Kalkulator Tarif FTA, Pajak Impor-Ekspor, Lartas &amp; Bea Keluar</small>
     </div>
 
@@ -2317,7 +2630,7 @@
             <h2 class="card-title" id="lblScreenHeading" style="margin:0;">Cek Boleh Kirim &amp; Izin</h2>
           </div>
           <p class="form-intro-note" id="lblScreenSub">Pilih arah pengiriman dan kode HS untuk cek larangan atau izin yang diperlukan.</p>
-          <div class="form-step-tabs" style="margin-bottom:16px;">
+          <div class="form-step-tabs" id="screenDirTabs" data-active-idx="0" style="margin-bottom:16px;">
             <button type="button" class="form-step-btn active" id="screenDirImportBtn" onclick="setScreeningDirection('import')">Cek Impor</button>
             <button type="button" class="form-step-btn" id="screenDirExportBtn" onclick="setScreeningDirection('export')">Cek Ekspor</button>
           </div>
@@ -2361,10 +2674,11 @@
             <h2 class="card-title" id="lblRooHeading" style="margin:0;">Uji Asal Barang (RoO)</h2>
           </div>
           <p class="form-intro-note">Periksa syarat asal FTA dan bahan baku untuk mengetahui apakah barang memenuhi tarif preferensi.</p>
-          <div class="form-step-tabs" style="margin-bottom:14px;">
+          <div class="form-step-tabs" id="rooDirTabs" data-active-idx="0" style="margin-bottom:14px;">
             <button type="button" class="form-step-btn active" id="rooDirImportBtn" onclick="setRooDirection('import')">Impor (Masuk ID)</button>
             <button type="button" class="form-step-btn" id="rooDirExportBtn" onclick="setRooDirection('export')">Ekspor (Dari ID)</button>
           </div>
+          <div class="route-visualizer hidden" id="rooRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field">
               <label for="rooHsCode_btn">Kode HS Produk Jadi</label>
@@ -2463,6 +2777,7 @@
             <h2 class="card-title" id="lblWsHeading" style="margin:0;">Lembar Biaya FTA (RVC/QVC &amp; De Minimis)</h2>
           </div>
           <p class="form-intro-note" id="lblWsSub">Hitung RVC/QVC tidak langsung, periksa batas De Minimis nilai FOB maupun berat tekstil (Bab 50–63) per jalur PSR lintas 6 FTA sebelum lanjut ke uji asal barang.</p>
+          <div class="route-visualizer hidden" id="wsRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field">
               <label for="wsAgreement" id="lblWsAgreement">Skema Perjanjian FTA</label>
@@ -2537,6 +2852,7 @@
             <h2 class="card-title" id="lblAuditHeading" style="margin:0;">Audit Bukti &amp; Konflik Dokumen (CQ10)</h2>
           </div>
           <p class="form-intro-note" id="lblAuditSub">Deteksi kontradiksi nilai antar-dokumen, SKA kedaluwarsa, ketidakcocokan kiriman, dan klaim belum diverifikasi menggunakan SHACL &amp; HermiT OWL 2 DL.</p>
+          <div class="route-visualizer hidden" id="auditRouteVisualizer"></div>
           <div class="field">
             <label for="auditHsCode_btn" id="lblAuditHs">Kode HS Produk</label>
             <div class="hs-cb-mount" data-hs-for="auditHsCode" data-show-cats="true"></div>
@@ -2576,6 +2892,7 @@
             <h2 class="card-title" style="margin:0;">Cek Impor Sementara</h2>
           </div>
           <p class="form-intro-note">Uji kelayakan barang pameran atau proyek serta susun tenggat ekspor kembalinya.</p>
+          <div class="route-visualizer hidden" id="tempRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field">
               <label for="tempProcedure">Tahap Prosedur</label>
@@ -2721,10 +3038,11 @@
             <h2 class="card-title" style="margin:0;">Simulasi Hemat Tarif (What-If)</h2>
           </div>
           <p class="form-intro-note">Cari perubahan bahan baku, nilai lokal, atau rute agar barang mendapat tarif FTA lebih rendah.</p>
-          <div class="form-step-tabs" style="margin-bottom:14px;">
+          <div class="form-step-tabs" id="cfDirTabs" data-active-idx="0" style="margin-bottom:14px;">
             <button type="button" class="form-step-btn active" id="cfDirImportBtn" onclick="setCfDirection('import')">Simulasi Impor</button>
             <button type="button" class="form-step-btn" id="cfDirExportBtn" onclick="setCfDirection('export')">Simulasi Ekspor</button>
           </div>
+          <div class="route-visualizer hidden" id="cfRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field"><label for="cfHsCode_btn">Kode HS8 Produk</label><div class="hs-cb-mount" data-hs-for="cfHsCode"></div><input type="hidden" id="cfHsCode" value="8507.60.33" /></div>
             <div class="field"><label for="cfPartnerCountry" id="lblCfPartner">Negara Mitra</label><select id="cfPartnerCountry"></select></div>
@@ -2834,26 +3152,13 @@
             <span class="pill info" id="directionBadgePill">PIB &middot; Impor</span>
           </div>
 
-          <!-- Visual Trade Route Bar (100% Theme-Adaptive in Light & Dark Mode) -->
-          <div class="route-visualizer">
-            <div class="route-nodes">
-              <span class="route-node" id="routeOriginNode">TH — Thailand</span>
-              <div class="route-line">
-                <span class="route-ship-icon" id="routeShipLabel">🚢 Langsung</span>
-              </div>
-              <span class="route-node" id="routeDestNode">ID — Indonesia</span>
-            </div>
-            <div class="route-ftas" id="routeActiveFtas">
-              <span>Perjanjian FTA Aktif:</span>
-              <span class="fta-mini-badge">ATIGA</span>
-              <span class="fta-mini-badge">RCEP</span>
-            </div>
-          </div>
+          <!-- Visual Maritime Trade Corridor Bar (Theme-Adaptive in Light & Dark Mode) -->
+          <div class="route-visualizer hidden" id="mainRouteVisualizer"></div>
 
-          <!-- Form Step Sub-Tabs so the Left Form is Compact & Never Cluttered -->
-          <div class="form-step-tabs">
-            <button type="button" class="form-step-btn active" id="formTabStep1Btn" onclick="switchFormStep(1)">① Barang &amp; Rute</button>
-            <button type="button" class="form-step-btn" id="formTabStep2Btn" onclick="switchFormStep(2)">② RVC (%) &amp; Dokumen</button>
+          <!-- Form Step Sub-Tabs with Gliding Highlight Bar -->
+          <div class="form-step-tabs" id="formStepTabs" data-active-idx="0">
+            <button type="button" class="form-step-btn active" id="formTabStep1Btn" onclick="switchFormStep(1)"><span class="step-num-dot">1</span><span>Barang &amp; Rute</span></button>
+            <button type="button" class="form-step-btn" id="formTabStep2Btn" onclick="switchFormStep(2)"><span class="step-num-dot">2</span><span>RVC &amp; Dokumen</span></button>
           </div>
 
           <!-- ==================== FORM STEP 1: BARANG & RUTE ==================== -->
@@ -3854,9 +4159,24 @@ function authHeaders(extra = {}) {
   return h;
 }
 
-/* --- FORM STEP SUB-TAB SWITCHER (Prevents long left form scrolling) --- */
+/* --- FORM STEP SUB-TAB SWITCHER (Gliding Highlight Bar + Completion Badge) --- */
+function syncFormStepCompletion() {
+  const step1Btn = $("formTabStep1Btn");
+  if (!step1Btn) return;
+  const isExport = MODE === "export";
+  const hsOk = Boolean($("hsCode")?.value?.trim());
+  const partnerOk = Boolean($(isExport ? "exportDestCountry" : "dispatchCountry")?.value);
+  const dateOk = Boolean($("asOfDate")?.value);
+  const complete = hsOk && partnerOk && dateOk;
+  step1Btn.classList.toggle("is-complete", complete);
+  const dot = step1Btn.querySelector(".step-num-dot");
+  if (dot) dot.textContent = (complete && !step1Btn.classList.contains("active")) ? "✓" : "1";
+}
+
 function switchFormStep(stepNum) {
   const isStep1 = stepNum === 1;
+  const tabs = $("formStepTabs");
+  if (tabs) tabs.dataset.activeIdx = isStep1 ? "0" : "1";
   $("formTabStep1Btn").classList.toggle("active", isStep1);
   $("formTabStep2Btn").classList.toggle("active", !isStep1);
   $("formStep1Pane").classList.toggle("hidden", !isStep1);
@@ -3864,6 +4184,7 @@ function switchFormStep(stepNum) {
   $("reviewOrigin").classList.toggle("hidden", !isStep1);
   $("formTabStep1Btn").setAttribute("aria-pressed", isStep1);
   $("formTabStep2Btn").setAttribute("aria-pressed", !isStep1);
+  syncFormStepCompletion();
 }
 
 /* --- ADMIN SUB-TAB SWITCHER --- */
@@ -4066,30 +4387,115 @@ function syncRvcControls(fromSlider = false) {
   }
 }
 
+const BILATERAL_FTAS = new Set(["IJEPA", "IK-CEPA", "IA-CEPA"]);
+const CORRIDOR_SHIP_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>`;
+const CORRIDOR_TRANSIT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="m13 8 4 4-4 4"/></svg>`;
+
+function countryDisplayParts(code) {
+  if (!code) return { code: "", name: "" };
+  if (code === "ID") return { code: "ID", name: "Indonesia" };
+  const obj = (CATALOG?.countries || []).find(c => c.code === code);
+  return { code, name: obj ? obj.label : code };
+}
+
+function renderCorridorCard(el, { direction = "import", partnerCode = "", hubCode = "", backToBack = false, activeAgreement = "", extraLabel = "" }) {
+  if (!el) return;
+  if (!partnerCode) {
+    el.classList.add("hidden");
+    return;
+  }
+  el.classList.remove("hidden");
+  const isExport = direction === "export";
+  const origin = isExport ? countryDisplayParts("ID") : countryDisplayParts(partnerCode);
+  const dest = isExport ? countryDisplayParts(partnerCode) : countryDisplayParts("ID");
+  const ftas = COUNTRY_FTA_MAP[partnerCode] || ["MFN"];
+  const agrNorm = String(activeAgreement || "").toUpperCase().replace("IKCEPA", "IK-CEPA").replace("IACEPA", "IA-CEPA");
+  const hasTransit = Boolean(hubCode && isExport);
+  const laneLabel = hasTransit
+    ? `${t("Transit", "Via")} ${hubCode}`
+    : (extraLabel || (isExport ? t("Ekspor Langsung", "Direct Export") : t("Impor Langsung", "Direct Import")));
+
+  const badgesHtml = ftas.map(f => {
+    const isBi = BILATERAL_FTAS.has(f);
+    const isBlockedB2B = Boolean(hasTransit && backToBack && isBi);
+    const isFocused = Boolean(agrNorm && f.toUpperCase() === agrNorm);
+    const cls = isFocused ? "fta-active" : isBlockedB2B ? "fta-blocked" : (f === "MFN" ? "" : (isBi ? "fta-bi" : "fta-multi"));
+    const titleAttr = isBlockedB2B ? ` title="${esc(t("Perjanjian bilateral tidak mengizinkan Back-to-Back CO", "Bilateral FTA does not allow Back-to-Back CO"))}"` : "";
+    return `<span class="fta-mini-badge ${cls}"${titleAttr}>${esc(f)}</span>`;
+  }).join("");
+
+  el.innerHTML = `
+    <div class="route-nodes">
+      <div class="route-node">
+        <span class="route-iso origin">${esc(origin.code)}</span>
+        <div class="route-node-copy">
+          <span class="route-node-role">${esc(t("Asal", "Origin"))}</span>
+          <span class="route-node-name" title="${esc(origin.name)}">${esc(origin.name)}</span>
+        </div>
+      </div>
+      <div class="route-track">
+        <div class="route-track-rail">
+          <span class="route-ship-pill${hasTransit ? " is-transit" : ""}">
+            ${hasTransit ? CORRIDOR_TRANSIT_SVG : CORRIDOR_SHIP_SVG}
+            <span>${esc(laneLabel)}</span>
+          </span>
+        </div>
+        ${hasTransit && backToBack ? `<span class="route-b2b-note">Back-to-Back CO</span>` : ""}
+      </div>
+      <div class="route-node route-node-dest">
+        <div class="route-node-copy">
+          <span class="route-node-role">${esc(t("Tujuan", "Destination"))}</span>
+          <span class="route-node-name" title="${esc(dest.name)}">${esc(dest.name)}</span>
+        </div>
+        <span class="route-iso dest">${esc(dest.code)}</span>
+      </div>
+    </div>
+    <div class="route-ftas">
+      <span>${esc(t("Skema FTA di koridor ini:", "Active FTAs on this corridor:"))}</span>
+      ${badgesHtml}
+    </div>
+  `;
+}
+
 function updateRouteVisualizer() {
   if (!CATALOG) return;
   const isExport = MODE === "export";
-  const partnerCode = $(isExport ? "exportDestCountry" : "dispatchCountry").value;
-  $("routeActiveFtas").closest(".route-visualizer").classList.toggle("hidden", !partnerCode);
-  const partnerObj = (CATALOG.countries || []).find(c => c.code === partnerCode);
-  const partnerLabel = partnerObj ? `${partnerObj.code} — ${partnerObj.label}` : partnerCode;
-  const hubCode = isExport ? ($("transshipmentHub").value || "") : "";
-
-  if (isExport) {
-    $("routeOriginNode").textContent = "ID — Indonesia";
-    $("routeDestNode").textContent = partnerLabel;
-    $("routeShipLabel").textContent = hubCode ? `🚢 Transit ${hubCode}` : t("🚢 Ekspor Langsung", "🚢 Direct Export");
-  } else {
-    $("routeOriginNode").textContent = partnerLabel;
-    $("routeDestNode").textContent = "ID — Indonesia";
-    $("routeShipLabel").textContent = t("🚢 Impor Langsung", "🚢 Direct Import");
-  }
-
-  const ftas = COUNTRY_FTA_MAP[partnerCode] || ["MFN"];
-  $("routeActiveFtas").innerHTML = `
-    <span>${t("Skema Perjanjian Dagang di Rute Ini:", "Active FTA Schemes on This Route:")}</span>
-    ${ftas.map(f => `<span class="fta-mini-badge">${esc(f)}</span>`).join(" ")}
-  `;
+  renderCorridorCard($("mainRouteVisualizer"), {
+    direction: isExport ? "export" : "import",
+    partnerCode: $(isExport ? "exportDestCountry" : "dispatchCountry")?.value || "",
+    hubCode: isExport ? ($("transshipmentHub")?.value || "") : "",
+    backToBack: isExport ? Boolean($("requiresBackToBack")?.checked) : false,
+  });
+  renderCorridorCard($("rooRouteVisualizer"), {
+    direction: ROO_DIR,
+    partnerCode: $("rooPartnerCountry")?.value || "",
+    hubCode: ROO_DIR === "export" ? ($("rooTransitHub")?.value || "") : "",
+    backToBack: ROO_DIR === "export" ? Boolean($("rooBackToBack")?.checked) : false,
+  });
+  renderCorridorCard($("wsRouteVisualizer"), {
+    direction: "import",
+    partnerCode: $("wsPartnerCountry")?.value || "",
+    activeAgreement: $("wsAgreement")?.value || "",
+  });
+  renderCorridorCard($("auditRouteVisualizer"), {
+    direction: "import",
+    partnerCode: $("auditPartnerCountry")?.value || "",
+    activeAgreement: $("auditAgreement")?.value || "",
+    extraLabel: t("Audit Bukti CQ10", "CQ10 Evidence Audit"),
+  });
+  renderCorridorCard($("cfRouteVisualizer"), {
+    direction: CF_DIR,
+    partnerCode: $("cfPartnerCountry")?.value || "",
+    hubCode: CF_DIR === "export" ? ($("cfTransitHub")?.value || "") : "",
+    backToBack: CF_DIR === "export" ? Boolean($("cfBackToBack")?.checked) : false,
+  });
+  const tempProc = $("tempProcedure")?.value || "temporaryImport";
+  renderCorridorCard($("tempRouteVisualizer"), {
+    direction: tempProc === "reExportTemporaryImport" ? "export" : "import",
+    partnerCode: $("tempDispatchCountry")?.value || "",
+    extraLabel: tempProc === "reExportTemporaryImport" ? t("Ekspor Kembali", "Re-Export") : t("Impor Sementara", "Temp. Import"),
+  });
+  syncFormStepCompletion();
 }
 
 function inferHsCategory(code) {
@@ -4131,9 +4537,10 @@ function getAllKnownHsItems() {
   return list;
 }
 
-function formatHsDigits(raw) {
+function formatHsDigits(raw, allowHs6 = false) {
   const digits = String(raw || "").replace(/\D+/g, "");
   if (digits.length === 8) return `${digits.slice(0, 4)}.${digits.slice(4, 6)}.${digits.slice(6, 8)}`;
+  if (allowHs6 && digits.length === 6) return `${digits.slice(0, 4)}.${digits.slice(4, 6)}`;
   return String(raw || "").trim();
 }
 
@@ -4176,11 +4583,14 @@ function renderHsComboboxOptions(cb) {
   });
 
   cb.visibleOptions = items.slice(0, 80);
-  const customFormatted = /^\d{8}$/.test(qDigits) ? formatHsDigits(qDigits) : null;
+  const customPattern = cb.allowHs6 ? /^\d{6}(\d{2})?$/ : /^\d{8}$/;
+  const customFormatted = customPattern.test(qDigits) ? formatHsDigits(qDigits, cb.allowHs6) : null;
   const showCustom = Boolean(customFormatted && !cb.visibleOptions.some(h => h.code === customFormatted));
 
   if (!cb.visibleOptions.length && !showCustom) {
-    cb.list.innerHTML = `<div class="hs-cb-empty">${t("Tidak ada komoditas yang cocok. Ketik 8 digit kode HS (mis. 8422.11.00) untuk memakai kode langsung.", "No matching commodities. Type an 8-digit HS code (e.g. 8422.11.00) to use it directly.")}</div>`;
+    cb.list.innerHTML = `<div class="hs-cb-empty">${cb.allowHs6
+      ? t("Tidak ada komoditas yang cocok. Ketik kode HS 6 atau 8 digit (mis. 8422.90 / 8507.90.92) untuk memakai kode langsung.", "No matching commodities. Type a 6- or 8-digit HS code (e.g. 8422.90 / 8507.90.92) to use it directly.")
+      : t("Tidak ada komoditas yang cocok. Ketik 8 digit kode HS (mis. 8422.11.00) untuk memakai kode langsung.", "No matching commodities. Type an 8-digit HS code (e.g. 8422.11.00) to use it directly.")}</div>`;
     cb.activeIdx = -1;
     return;
   }
@@ -4210,21 +4620,24 @@ function renderHsComboboxOptions(cb) {
         <span class="hs-cb-opt-code">${esc(customFormatted)}</span>
         <span class="hs-cb-opt-body">
           <span class="hs-cb-opt-title">${t("Gunakan kode HS", "Use HS code")} ${esc(customFormatted)}</span>
-          <span class="hs-cb-opt-meta">${t("Input kode HS 8 digit manual", "Direct 8-digit HS code entry")}</span>
+          <span class="hs-cb-opt-meta">${cb.allowHs6 ? t("Input kode HS 6/8 digit manual", "Direct 6/8-digit HS code entry") : t("Input kode HS 8 digit manual", "Direct 8-digit HS code entry")}</span>
         </span>
       </button>
     </div>`;
   }
   cb.list.innerHTML = html;
   cb.list.querySelectorAll(".hs-cb-opt").forEach(btn => {
-    btn.addEventListener("click", () => selectHsComboboxValue(cb, btn.dataset.code));
+    btn.addEventListener("click", ev => {
+      ev.stopPropagation();
+      selectHsComboboxValue(cb, btn.dataset.code);
+    });
   });
 }
 
 function selectHsComboboxValue(cb, code) {
-  const formatted = formatHsDigits(code);
+  const formatted = formatHsDigits(code, cb.allowHs6);
   cb.input.value = formatted;
-  syncHsCombobox(cb.input.id);
+  syncHsComboboxInstance(cb);
   closeHsCombobox(cb, true);
   cb.input.dispatchEvent(new Event("input", { bubbles: true }));
   cb.input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -4233,38 +4646,64 @@ function selectHsComboboxValue(cb, code) {
   onTaskEdit();
 }
 
-function syncHsCombobox(inputId) {
-  const cb = HS_COMBOBOXES.get(inputId);
+function syncHsComboboxCats(cb) {
+  if (!cb.showCats || !cb.catsEl) return;
+  const opts = hsCategoryOptions();
+  const existing = cb.catsEl.querySelectorAll(".hs-cb-cat-pill");
+  if (existing.length === opts.length) {
+    existing.forEach((pill, i) => {
+      pill.textContent = opts[i].label;
+      pill.dataset.cat = opts[i].id;
+      pill.classList.toggle("active", cb.cat === opts[i].id);
+    });
+    return;
+  }
+  cb.catsEl.innerHTML = opts.map(c =>
+    `<button type="button" class="hs-cb-cat-pill${cb.cat === c.id ? " active" : ""}" data-cat="${c.id}">${esc(c.label)}</button>`
+  ).join("");
+  cb.catsEl.querySelectorAll(".hs-cb-cat-pill").forEach(pill => {
+    pill.addEventListener("click", ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      cb.cat = pill.dataset.cat;
+      cb.activeIdx = 0;
+      syncHsComboboxCats(cb);
+      renderHsComboboxOptions(cb);
+      cb.search.focus();
+    });
+  });
+}
+
+function syncHsComboboxInstance(cb) {
   if (!cb) return;
   const code = (cb.input.value || "").trim();
   const match = getAllKnownHsItems().find(h => h.code === code);
   if (code) {
-    const desc = match ? cleanHsDescription(match.code, match.label) : t("Kode HS manual", "Custom HS code");
+    const desc = match ? cleanHsDescription(match.code, match.label) : (cb.compact ? t("HS bahan", "Material HS") : t("Kode HS manual", "Custom HS code"));
     cb.valEl.innerHTML = `<span class="hs-cb-code">${esc(code)}</span><span class="hs-cb-name">${esc(desc)}</span>`;
     cb.clearBtn.classList.remove("hidden");
   } else {
-    cb.valEl.innerHTML = `<span class="hs-cb-placeholder">${esc(t("Pilih atau cari komoditas / kode HS...", "Select or search commodity / HS code..."))}</span>`;
+    const ph = cb.placeholder || t("Pilih atau cari komoditas / kode HS...", "Select or search commodity / HS code...");
+    cb.valEl.innerHTML = `<span class="hs-cb-placeholder">${esc(ph)}</span>`;
     cb.clearBtn.classList.add("hidden");
   }
-  if (cb.showCats && cb.catsEl) {
-    cb.catsEl.innerHTML = hsCategoryOptions().map(c =>
-      `<button type="button" class="hs-cb-cat-pill${cb.cat === c.id ? " active" : ""}" data-cat="${c.id}">${esc(c.label)}</button>`
-    ).join("");
-    cb.catsEl.querySelectorAll(".hs-cb-cat-pill").forEach(pill => {
-      pill.onclick = () => {
-        cb.cat = pill.dataset.cat;
-        cb.activeIdx = 0;
-        syncHsCombobox(inputId);
-        renderHsComboboxOptions(cb);
-      };
-    });
-  }
-  cb.search.placeholder = t("Cari nama komoditas atau ketik kode HS...", "Search commodity or type HS code...");
+  syncHsComboboxCats(cb);
+  cb.search.placeholder = cb.allowHs6
+    ? t("Cari bahan baku atau ketik HS 6/8 digit...", "Search material or type 6/8-digit HS...")
+    : t("Cari nama komoditas atau ketik kode HS...", "Search commodity or type HS code...");
   cb.clearBtn.setAttribute("aria-label", t("Hapus pilihan kode HS", "Clear HS code"));
 }
 
+function syncHsCombobox(inputId) {
+  const cb = HS_COMBOBOXES.get(inputId);
+  if (cb) syncHsComboboxInstance(cb);
+}
+
 function syncAllHsComboboxes() {
-  for (const id of HS_COMBOBOXES.keys()) syncHsCombobox(id);
+  for (const cb of HS_COMBOBOXES.values()) syncHsComboboxInstance(cb);
+  document.querySelectorAll(".hs-cb[data-inline-cb]").forEach(el => {
+    if (el._hsCb) syncHsComboboxInstance(el._hsCb);
+  });
 }
 
 function openHsCombobox(cb) {
@@ -4272,7 +4711,7 @@ function openHsCombobox(cb) {
   ACTIVE_HS_CB = cb;
   cb.activeIdx = 0;
   cb.search.value = "";
-  syncHsCombobox(cb.input.id);
+  syncHsComboboxInstance(cb);
   renderHsComboboxOptions(cb);
   cb.panel.classList.remove("hidden");
   positionHsComboboxPanel(cb);
@@ -4287,7 +4726,117 @@ function closeHsCombobox(cb, restoreFocus = false) {
   cb.panel.classList.add("hidden");
   cb.trigger.setAttribute("aria-expanded", "false");
   if (ACTIVE_HS_CB === cb) ACTIVE_HS_CB = null;
-  if (restoreFocus) cb.trigger.focus();
+  if (restoreFocus && cb.trigger.isConnected) cb.trigger.focus();
+}
+
+let INLINE_HS_CB_SEQ = 0;
+function buildHsCombobox(input, mountOrTarget, { showCats = false, compact = false, allowHs6 = false, placeholder = "", replaceMount = true } = {}) {
+  const uid = input.id || `inlineHs_${++INLINE_HS_CB_SEQ}`;
+  const wrap = document.createElement("div");
+  wrap.className = `hs-cb${compact ? " hs-cb-compact" : ""}`;
+  if (!input.id) wrap.dataset.inlineCb = "1";
+  wrap.innerHTML = `
+    <button type="button" class="hs-cb-trigger" ${input.id ? `id="${input.id}_btn"` : ""} role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${uid}_listbox" aria-label="${esc(input.getAttribute("aria-label") || "Kode HS")}">
+      <span class="hs-cb-value"></span>
+      <span class="hs-cb-end">
+        <span class="hs-cb-clear hidden" role="button" tabindex="-1" title="Clear">&times;</span>
+        <span class="hs-cb-chevron" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </span>
+    </button>
+  `;
+  if (replaceMount) mountOrTarget.replaceWith(wrap);
+  else mountOrTarget.appendChild(wrap);
+
+  const panel = document.createElement("div");
+  panel.className = "hs-cb-panel hidden";
+  panel.innerHTML = `
+    <div class="hs-cb-head">
+      <div class="hs-cb-search-wrap">
+        ${UI_ICONS.search}
+        <input type="search" class="hs-cb-search" autocomplete="off" spellcheck="false" aria-label="Cari komoditas atau kode HS" />
+      </div>
+      ${showCats ? `<div class="hs-cb-cats"></div>` : ""}
+    </div>
+    <div class="hs-cb-list" id="${uid}_listbox" role="listbox"></div>
+  `;
+  panel.addEventListener("click", ev => ev.stopPropagation());
+  document.body.appendChild(panel);
+
+  const cb = {
+    input,
+    wrap,
+    trigger: wrap.querySelector(".hs-cb-trigger"),
+    valEl: wrap.querySelector(".hs-cb-value"),
+    clearBtn: wrap.querySelector(".hs-cb-clear"),
+    panel,
+    search: panel.querySelector(".hs-cb-search"),
+    catsEl: panel.querySelector(".hs-cb-cats"),
+    list: panel.querySelector(".hs-cb-list"),
+    showCats,
+    compact,
+    allowHs6,
+    placeholder,
+    cat: "all",
+    activeIdx: 0,
+    visibleOptions: [],
+  };
+  wrap._hsCb = cb;
+  input._hsCb = cb;
+  if (input.id) HS_COMBOBOXES.set(input.id, cb);
+
+  cb.trigger.addEventListener("click", ev => {
+    ev.stopPropagation();
+    if (ev.target.closest(".hs-cb-clear")) {
+      selectHsComboboxValue(cb, "");
+      return;
+    }
+    if (ACTIVE_HS_CB === cb) closeHsCombobox(cb, false);
+    else openHsCombobox(cb);
+  });
+  cb.trigger.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowDown" || ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      openHsCombobox(cb);
+    }
+  });
+  cb.search.addEventListener("input", () => {
+    cb.activeIdx = 0;
+    renderHsComboboxOptions(cb);
+  });
+  cb.search.addEventListener("keydown", ev => {
+    const opts = Array.from(cb.list.querySelectorAll(".hs-cb-opt"));
+    if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      if (!opts.length) return;
+      cb.activeIdx = (cb.activeIdx + 1) % opts.length;
+      opts.forEach((o, i) => o.classList.toggle("is-active", i === cb.activeIdx));
+      opts[cb.activeIdx].scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      if (!opts.length) return;
+      cb.activeIdx = (cb.activeIdx - 1 + opts.length) % opts.length;
+      opts.forEach((o, i) => o.classList.toggle("is-active", i === cb.activeIdx));
+      opts[cb.activeIdx].scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "Enter") {
+      ev.preventDefault();
+      if (opts[cb.activeIdx]) opts[cb.activeIdx].click();
+    } else if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeHsCombobox(cb, true);
+    }
+  });
+  syncHsComboboxInstance(cb);
+  return cb;
+}
+
+function cleanupInlineHsComboboxes(rootEl) {
+  if (!rootEl) return;
+  rootEl.querySelectorAll(".hs-cb[data-inline-cb]").forEach(wrap => {
+    const cb = wrap._hsCb;
+    if (!cb) return;
+    if (ACTIVE_HS_CB === cb) ACTIVE_HS_CB = null;
+    cb.panel?.remove();
+  });
 }
 
 function mountAllHsComboboxes() {
@@ -4295,94 +4844,7 @@ function mountAllHsComboboxes() {
     const inputId = mount.dataset.hsFor;
     const input = $(inputId);
     if (!input || HS_COMBOBOXES.has(inputId)) return;
-    const showCats = mount.dataset.showCats === "true";
-
-    const wrap = document.createElement("div");
-    wrap.className = "hs-cb";
-    wrap.innerHTML = `
-      <button type="button" class="hs-cb-trigger" id="${inputId}_btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${inputId}_listbox">
-        <span class="hs-cb-value"></span>
-        <span class="hs-cb-end">
-          <span class="hs-cb-clear hidden" role="button" tabindex="-1" title="Clear">&times;</span>
-          <span class="hs-cb-chevron" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-        </span>
-      </button>
-    `;
-    mount.replaceWith(wrap);
-
-    const panel = document.createElement("div");
-    panel.className = "hs-cb-panel hidden";
-    panel.innerHTML = `
-      <div class="hs-cb-head">
-        <div class="hs-cb-search-wrap">
-          ${UI_ICONS.search}
-          <input type="search" class="hs-cb-search" autocomplete="off" spellcheck="false" aria-label="Cari komoditas atau kode HS" />
-        </div>
-        ${showCats ? `<div class="hs-cb-cats"></div>` : ""}
-      </div>
-      <div class="hs-cb-list" id="${inputId}_listbox" role="listbox"></div>
-    `;
-    document.body.appendChild(panel);
-
-    const cb = {
-      input,
-      wrap,
-      trigger: wrap.querySelector(".hs-cb-trigger"),
-      valEl: wrap.querySelector(".hs-cb-value"),
-      clearBtn: wrap.querySelector(".hs-cb-clear"),
-      panel,
-      search: panel.querySelector(".hs-cb-search"),
-      catsEl: panel.querySelector(".hs-cb-cats"),
-      list: panel.querySelector(".hs-cb-list"),
-      showCats,
-      cat: "all",
-      activeIdx: 0,
-      visibleOptions: [],
-    };
-    HS_COMBOBOXES.set(inputId, cb);
-
-    cb.trigger.addEventListener("click", ev => {
-      if (ev.target.closest(".hs-cb-clear")) {
-        ev.stopPropagation();
-        selectHsComboboxValue(cb, "");
-        return;
-      }
-      if (ACTIVE_HS_CB === cb) closeHsCombobox(cb, false);
-      else openHsCombobox(cb);
-    });
-    cb.trigger.addEventListener("keydown", ev => {
-      if (ev.key === "ArrowDown" || ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        openHsCombobox(cb);
-      }
-    });
-    cb.search.addEventListener("input", () => {
-      cb.activeIdx = 0;
-      renderHsComboboxOptions(cb);
-    });
-    cb.search.addEventListener("keydown", ev => {
-      const opts = Array.from(cb.list.querySelectorAll(".hs-cb-opt"));
-      if (ev.key === "ArrowDown") {
-        ev.preventDefault();
-        if (!opts.length) return;
-        cb.activeIdx = (cb.activeIdx + 1) % opts.length;
-        opts.forEach((o, i) => o.classList.toggle("is-active", i === cb.activeIdx));
-        opts[cb.activeIdx].scrollIntoView({ block: "nearest" });
-      } else if (ev.key === "ArrowUp") {
-        ev.preventDefault();
-        if (!opts.length) return;
-        cb.activeIdx = (cb.activeIdx - 1 + opts.length) % opts.length;
-        opts.forEach((o, i) => o.classList.toggle("is-active", i === cb.activeIdx));
-        opts[cb.activeIdx].scrollIntoView({ block: "nearest" });
-      } else if (ev.key === "Enter") {
-        ev.preventDefault();
-        if (opts[cb.activeIdx]) opts[cb.activeIdx].click();
-      } else if (ev.key === "Escape") {
-        ev.preventDefault();
-        closeHsCombobox(cb, true);
-      }
-    });
-    syncHsCombobox(inputId);
+    buildHsCombobox(input, mount, { showCats: mount.dataset.showCats === "true" });
   });
 }
 
@@ -4558,22 +5020,33 @@ function updateOriginDocsSummaryCount() {
 function addMaterialRow(mat = {}) {
   const row = document.createElement("div");
   row.className = "bom-row";
-  const countryOpts = [`<option value="">${t("Negara asal bahan", "Material origin")}</option>`]
-    .concat((CATALOG?.countries || []).map(c => `<option value="${esc(c.code)}">${esc(c.code)} - ${esc(c.label)}</option>`))
+  const countryOpts = [`<option value="">${t("Negara asal bahan (opsional)", "Material origin country (optional)")}</option>`]
+    .concat((CATALOG?.countries || []).map(c => `<option value="${esc(c.code)}">${esc(c.code)} — ${esc(c.label)}</option>`))
     .join("");
   row.innerHTML = `
-    <input type="text" class="mat-hs" list="allHsList" aria-label="${t("Kode HS8 bahan baku", "Material HS8 code")}" placeholder="HS8 (mis. 7208.54.10)" value="${esc(mat.hs_code || "")}" />
-    <select class="mat-country" aria-label="${t("Negara asal bahan", "Material origin country")}">${countryOpts}</select>
-    <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text);white-space:nowrap;">
-      <input type="checkbox" class="mat-nonorig" ${mat.non_originating !== false ? "checked" : ""} /> ${t("Impor", "Imported")}
-    </label>
-    <button type="button" class="btn btn-danger btn-sm mat-del" aria-label="${t("Hapus baris bahan", "Remove material row")}">&times;</button>
+    <div class="bom-row-top">
+      <div class="mat-hs-mount"></div>
+      <input type="hidden" class="mat-hs" aria-label="${t("Kode HS8 bahan baku", "Material HS8 code")}" value="${esc(mat.hs_code || "")}" />
+      <button type="button" class="btn btn-danger btn-sm mat-del" aria-label="${t("Hapus baris bahan", "Remove material row")}" style="height:38px;padding:0 11px;">&times;</button>
+    </div>
+    <div class="bom-row-bottom">
+      <select class="mat-country" aria-label="${t("Negara asal bahan", "Material origin country")}">${countryOpts}</select>
+      <label class="check-chip" style="padding:6px 10px;font-size:12px;margin:0;white-space:nowrap;">
+        <input type="checkbox" class="mat-nonorig" ${mat.non_originating !== false ? "checked" : ""} /> <span>${t("Impor", "Imported")}</span>
+      </label>
+    </div>
     <div class="checks">
-      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
         <input type="checkbox" class="mat-proof" ${mat.origin_proof_verified ? "checked" : ""} /> ${t("Bersertifikat SKA Negara Mitra (Kumulasi FTA)", "Verified Partner FTA Certificate (Cumulation)")}
       </label>
     </div>
   `;
+  const hsInp = row.querySelector(".mat-hs");
+  buildHsCombobox(hsInp, row.querySelector(".mat-hs-mount"), {
+    compact: true,
+    allowHs6: true,
+    placeholder: t("Pilih atau cari HS bahan baku (mis. 7208.54.10)...", "Select or search material HS (e.g. 7208.54.10)..."),
+  });
   if (mat.origin_country) {
     const sel = row.querySelector(".mat-country");
     const target = mat.origin_country.toUpperCase();
@@ -4583,7 +5056,11 @@ function addMaterialRow(mat = {}) {
       }
     }
   }
-  row.querySelector(".mat-del").onclick = () => { row.remove(); onTaskEdit(); };
+  row.querySelector(".mat-del").onclick = () => {
+    cleanupInlineHsComboboxes(row);
+    row.remove();
+    onTaskEdit();
+  };
   $("bomContainer").appendChild(row);
 }
 
@@ -4623,6 +5100,7 @@ function applyPreset(preset) {
   $("optPlan").checked = Boolean(p.include_plan);
   $("optExplain").checked = Boolean(p.include_explain);
 
+  cleanupInlineHsComboboxes($("bomContainer"));
   $("bomContainer").innerHTML = "";
   (p.materials || []).forEach(addMaterialRow);
   setCheckedValues("originDocsGrid", p.provided_origin_docs);
@@ -4854,26 +5332,101 @@ function renderDraftQuickChecks() {
   return "";
 }
 
+function computeDraftReadiness() {
+  const {hs, date, partner, amount} = TASK_FIELDS[MODE] || {};
+  const checks = [];
+  if (hs) {
+    const val = ($(hs)?.value || "").trim();
+    const ok = /^\d{4}\.\d{2}\.\d{2}$/.test(val) || /^\d{8}$/.test(val);
+    checks.push([t("Kode HS", "HS code"), ok]);
+  }
+  if (partner) {
+    checks.push([t("Negara Mitra", "Partner country"), Boolean($(partner)?.value)]);
+  }
+  if (date) {
+    checks.push([t("Tanggal", "Date"), Boolean($(date)?.value)]);
+  }
+  if (MODE === "import") {
+    checks.push([t("Jenis API", "API license"), Boolean($("apiMode")?.value)]);
+  }
+  if (amount && ["regimes", "counterfactual", "worksheet"].includes(MODE)) {
+    checks.push([MODE === "worksheet" ? "FOB" : t("Nilai Barang", "Goods value"), Number($(amount)?.value) > 0]);
+  }
+  if (MODE === "temp_import") {
+    checks.push([t("Akhir Izin", "Permit expiry"), Boolean($("tempPermitEnd")?.value)]);
+  }
+  if (MODE === "impact") {
+    checks.push([t("Tanggal Pembanding", "Target date"), Boolean($("impactToDate")?.value)]);
+  }
+  if (MODE === "batch" || MODE === "impact") {
+    const hasSrc = Boolean($(MODE + "FileInput")?.files?.length || $(MODE + "CsvText")?.value?.trim());
+    checks.push([t("Data CSV/Excel", "CSV/Excel data"), hasSrc]);
+  }
+  if (MODE === "hs_classify") {
+    const hasQ = Boolean($("hsClsQuery")?.value?.trim() || ["hsClsSector","hsClsMaterial","hsClsProcess","hsClsApp"].some(id => $(id)?.value));
+    checks.push([t("Ciri / Nama Produk", "Product traits / query"), hasQ]);
+  }
+  if (MODE === "evidence_audit") {
+    checks.push([t("Minimal 1 Dokumen", "At least 1 document"), collectAuditDocuments().length > 0]);
+  }
+  const total = checks.length || 1;
+  const completed = checks.filter(([, ok]) => ok).length;
+  const missing = checks.filter(([, ok]) => !ok).map(([lbl]) => lbl);
+  const pct = Math.round((completed / total) * 100);
+  return { completed, total, missing, ready: missing.length === 0, pct };
+}
+
 function renderDraft() {
   $("assessment").dataset.stage = "draft";
   $("taskInputs").querySelectorAll(".actions-row button").forEach(button => button.disabled = false);
   $("assessmentBar").innerHTML = "";
   const action = $(TASK_FIELDS[MODE].button);
-  const heading = draftSource === "example-transfer" ? t("Contoh dari langkah sebelumnya", "Example from previous step") : draftSource === "example-edited" ? t("Contoh diubah", "Edited example") : draftSource === "example" ? t("Data contoh", "Example data")
-    : draftSource === "transfer" ? t("Data dari langkah sebelumnya", "From previous step")
-    : draftSource === "edited" ? t("Draf diperbarui", "Updated draft") : t("Draf baru", "New draft");
+  const r = computeDraftReadiness();
+  const isExample = draftSource.startsWith("example");
+  const isTransfer = draftSource === "transfer" || draftSource === "example-transfer";
+  const kickerText = draftSource === "example-transfer" ? t("Contoh dari langkah sebelumnya", "Example from previous step")
+    : draftSource === "example-edited" ? t("Contoh dimodifikasi", "Modified example")
+    : draftSource === "example" ? t("Data contoh aktif", "Active example")
+    : draftSource === "transfer" ? t("Terusan hasil analisis", "Carried from previous result")
+    : draftSource === "edited" ? t("Draf sedang diedit", "Draft in progress")
+    : t("Draf baru", "New draft");
+
+  const pillCls = r.ready ? (isExample ? "is-example" : "is-ready") : "is-incomplete";
+  const pillText = r.ready
+    ? (isExample ? t(`Siap diuji · ${r.completed}/${r.total} contoh terisi`, `Ready to test · ${r.completed}/${r.total} sample filled`)
+        : t(`Siap dianalisis · ${r.completed}/${r.total} lengkap`, `Ready to run · ${r.completed}/${r.total} complete`))
+    : t(`Belum lengkap · ${r.completed}/${r.total} wajib`, `Incomplete · ${r.completed}/${r.total} required`);
+
+  const progressCaption = r.ready
+    ? (isExample
+        ? t("Skenario contoh lengkap dan siap dijalankan. Ubah angka bila ingin menguji pengiriman Anda.", "Sample scenario is complete and ready. Edit values anytime to test your own shipment.")
+        : isTransfer
+          ? t("Seluruh parameter terusan terisi. Klik tombol di bawah untuk evaluasi lanjutan.", "Transferred parameters are prefilled. Run below to continue evaluation.")
+          : t("Semua data wajib sudah lengkap. Anda siap menjalankan analisis kepatuhan.", "All required fields are filled. Ready to run compliance evaluation."))
+    : t(`Lengkapi data wajib berikut: ${r.missing.join(", ")}.`, `Complete required fields: ${r.missing.join(", ")}.`);
+
   $("resultsPane").innerHTML = `
     <div class="review-sheet">
       <div class="review-heading">
-        <span class="kicker">${heading}</span>
+        <div class="review-status-row">
+          <span class="kicker">${esc(kickerText)}</span>
+          <span class="readiness-pill ${pillCls}"><span class="r-dot" aria-hidden="true"></span>${esc(pillText)}</span>
+        </div>
         <h2 id="assessmentTitle">${t("Tinjau data", "Review inputs")}</h2>
+        <div class="review-progress-wrap">
+          <div class="review-progress-track" role="progressbar" aria-valuenow="${r.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(t("Kelengkapan data wajib", "Required input readiness"))}">
+            <div class="review-progress-fill" style="width:${Math.max(r.pct, 6)}%;"></div>
+          </div>
+          <div class="review-progress-caption">${esc(progressCaption)}</div>
+        </div>
       </div>
       <div class="review-body">
         <dl>${reviewRows().map(([label,value]) => `<div><dt>${esc(label)}</dt>
           <dd class="${value ? "" : "missing"}">${esc(value || "—")}</dd></div>`).join("")}</dl>
-        <p>${draftSource.startsWith("example") ? t("Ganti data contoh dengan data pengiriman Anda sebelum mengambil keputusan.", "Replace the example with your shipment details before making a decision.")
-          : draftSource === "edited" ? t("Jalankan pemeriksaan untuk melihat hasil terbaru.", "Run the check to see updated results.")
-          : t("Periksa data di atas sebelum menjalankan analisis.", "Confirm these details before running the analysis.")}</p>
+        <p>${r.ready
+          ? (isExample ? t("Ganti data contoh dengan data pengiriman Anda sebelum mengambil keputusan bisnis.", "Replace the example with your actual shipment details before filing.")
+              : t("Periksa kembali ringkasan di atas lalu jalankan pemeriksaan.", "Confirm the summary above and run the assessment."))
+          : t("Isi kolom yang masih bertanda (—) di formulir sebelah kiri, atau gunakan tombol pemeriksaan instan di bawah bila tersedia.", "Fill in the remaining (—) fields on the left, or use an instant check below if available.")}</p>
         <button type="button" class="btn review-run" onclick="$(TASK_FIELDS[MODE].button).click()">
           ${esc(action.textContent.trim())} ${UI_ICONS.arrowRight}
         </button>
@@ -4899,6 +5452,7 @@ function refreshDraft() {
   syncAllHsComboboxes();
   $("taskInputs").querySelectorAll(".form-step-btn").forEach(el =>
     el.setAttribute("aria-pressed", el.classList.contains("active")));
+  updateRouteVisualizer();
   renderDraft();
 }
 
@@ -4908,7 +5462,7 @@ function onTaskEdit() {
 }
 
 function showFieldError(el, message) {
-  const cb = el?.id ? HS_COMBOBOXES.get(el.id) : null;
+  const cb = el?._hsCb || (el?.id ? HS_COMBOBOXES.get(el.id) : null);
   const targetEl = cb ? cb.trigger : el;
   if (targetEl.closest("#formStep1Pane")) switchFormStep(1);
   if (targetEl.closest("#formStep2Pane")) switchFormStep(2);
@@ -5781,6 +6335,7 @@ function applyExportPreset(preset) {
   $("dmFobFailed").value = p.de_minimis_fob ? p.de_minimis_fob[1] : "";
   $("optExplain").checked = Boolean(p.include_explain);
 
+  cleanupInlineHsComboboxes($("bomContainer"));
   $("bomContainer").innerHTML = "";
   (p.materials || []).forEach(addMaterialRow);
   setCheckedValues("exportDocsGrid", p.provided_export_docs);
@@ -6588,7 +7143,7 @@ const TASK_CATALOG_META = [
   {
     mode: "screening",
     primary: true,
-    tone: "tone-emerald",
+    tone: "tone-amber",
     iconKey: "shield",
     num: 1,
     titleId: "Cek Boleh Kirim & Izin",
@@ -6600,7 +7155,7 @@ const TASK_CATALOG_META = [
   {
     mode: "import",
     primary: true,
-    tone: "",
+    tone: "tone-teal",
     iconKey: "ship",
     num: 2,
     titleId: "Hitung Tarif & Pajak Impor",
@@ -6612,7 +7167,7 @@ const TASK_CATALOG_META = [
   {
     mode: "export",
     primary: true,
-    tone: "tone-amber",
+    tone: "tone-cobalt",
     iconKey: "globe",
     num: 3,
     titleId: "Hitung Bea Keluar & Ekspor",
@@ -6624,7 +7179,7 @@ const TASK_CATALOG_META = [
   {
     mode: "docs",
     primary: true,
-    tone: "tone-violet",
+    tone: "tone-indigo",
     iconKey: "fileText",
     num: 4,
     titleId: "Buat Draf Dokumen",
@@ -6636,7 +7191,7 @@ const TASK_CATALOG_META = [
   {
     mode: "hs_classify",
     primary: false,
-    tone: "",
+    tone: "tone-teal",
     iconKey: "tag",
     num: 5,
     titleId: "Cari Kode HS",
@@ -6648,7 +7203,7 @@ const TASK_CATALOG_META = [
   {
     mode: "worksheet",
     primary: false,
-    tone: "",
+    tone: "tone-indigo",
     iconKey: "calculator",
     num: 6,
     titleId: "Lembar Biaya FTA (6 FTA)",
@@ -6660,7 +7215,7 @@ const TASK_CATALOG_META = [
   {
     mode: "roo",
     primary: false,
-    tone: "",
+    tone: "tone-indigo",
     iconKey: "microscope",
     num: 7,
     titleId: "Uji Asal Barang (RoO)",
@@ -6672,7 +7227,7 @@ const TASK_CATALOG_META = [
   {
     mode: "evidence_audit",
     primary: false,
-    tone: "",
+    tone: "tone-rose",
     iconKey: "shield",
     num: 8,
     titleId: "Audit Bukti & Konflik (CQ10)",
@@ -6684,9 +7239,9 @@ const TASK_CATALOG_META = [
   {
     mode: "counterfactual",
     primary: false,
-    tone: "",
+    tone: "tone-cobalt",
     iconKey: "sparkles",
-    num: 7,
+    num: 9,
     titleId: "Simulasi Hemat Tarif (What-If)",
     titleEn: "Tariff Savings Simulator",
     descId: "Cari perubahan bahan atau rute untuk membuka tarif 0%",
@@ -6696,9 +7251,9 @@ const TASK_CATALOG_META = [
   {
     mode: "regimes",
     primary: false,
-    tone: "",
+    tone: "tone-cobalt",
     iconKey: "building",
-    num: 8,
+    num: 10,
     titleId: "Bandingkan Fasilitas Kepabeanan",
     titleEn: "Compare Customs Regimes",
     descId: "Bandingkan PIB, KITE, Kawasan Berikat & Impor Sementara",
@@ -6708,9 +7263,9 @@ const TASK_CATALOG_META = [
   {
     mode: "temp_import",
     primary: false,
-    tone: "",
+    tone: "tone-amber",
     iconKey: "refresh",
-    num: 9,
+    num: 11,
     titleId: "Cek Impor Sementara",
     titleEn: "Temporary Import Check",
     descId: "Uji syarat barang pameran/proyek & jadwal ekspor kembali",
@@ -6720,9 +7275,9 @@ const TASK_CATALOG_META = [
   {
     mode: "batch",
     primary: false,
-    tone: "",
+    tone: "tone-emerald",
     iconKey: "table",
-    num: 10,
+    num: 12,
     titleId: "Cek Massal (Excel / CSV)",
     titleEn: "Bulk Check (Excel / CSV)",
     descId: "Periksa banyak barang sekaligus dan unduh laporan Excel",
@@ -6732,9 +7287,9 @@ const TASK_CATALOG_META = [
   {
     mode: "impact",
     primary: false,
-    tone: "",
+    tone: "tone-amber",
     iconKey: "zap",
-    num: 11,
+    num: 13,
     titleId: "Simulasi Aturan Baru",
     titleEn: "Regulation Impact Check",
     descId: "Lihat dampak perubahan PMK/Permendag terhadap biaya kirim",
@@ -6776,7 +7331,7 @@ function renderTaskHubSections() {
       <div class="hub-section-label">${t("Mulai Cepat", "Quick Start")}</div>
       <div class="hub-primary-grid">
         ${primaries.map(item => `
-          <button type="button" aria-label="${esc(t(item.titleId,item.titleEn))}" class="hub-goal-card" onclick="setMode('${item.mode}')">
+          <button type="button" aria-label="${esc(t(item.titleId,item.titleEn))}" class="hub-goal-card ${item.tone}" onclick="setMode('${item.mode}')">
             <div class="hub-goal-icon ${item.tone}">${UI_ICONS[item.iconKey] || ""}</div>
             <div class="hub-goal-body">
               <h3 class="hub-goal-title">${esc(t(item.titleId, item.titleEn))}</h3>
@@ -6794,7 +7349,7 @@ function renderTaskHubSections() {
       <div class="hub-more-panel">
         ${specialists.map(item => `
           <button type="button" class="hub-tool-row" onclick="setMode('${item.mode}')">
-            <div class="hub-tool-ico">${UI_ICONS[item.iconKey] || ""}</div>
+            <div class="hub-tool-ico ${item.tone}">${UI_ICONS[item.iconKey] || ""}</div>
             <div class="hub-tool-text">
               <div class="hub-tool-title">${esc(t(item.titleId, item.titleEn))}</div>
               <div class="hub-tool-sub">${esc(t(item.descId, item.descEn))}</div>
@@ -6926,6 +7481,7 @@ let LAST_SCREEN_CONTEXT = null;
 
 function setScreeningDirection(dir) {
   SCREEN_DIR = dir === "export" ? "export" : "import";
+  if ($("screenDirTabs")) $("screenDirTabs").dataset.activeIdx = SCREEN_DIR === "export" ? "1" : "0";
   $("screenDirImportBtn").classList.toggle("active", SCREEN_DIR === "import");
   $("screenDirExportBtn").classList.toggle("active", SCREEN_DIR === "export");
   $("screenApiWrap").classList.toggle("hidden", SCREEN_DIR === "export");
@@ -7153,12 +7709,19 @@ function addWorksheetMaterialRow(mat = {}) {
   row.className = "ws-mat-row";
   row.innerHTML = `
     <span class="ws-row-idx">#1</span>
-    <input type="text" class="ws-hs" list="allHsList" aria-label="${t("Kode HS bahan non-originating", "Non-originating material HS code")}" placeholder="${t("HS 6/8 digit (mis. 8422.11.00)", "6/8-digit HS (e.g. 8422.11.00)")}" value="${esc(mat.hs_code || "")}" />
+    <div class="ws-hs-mount"></div>
+    <input type="hidden" class="ws-hs" aria-label="${t("Kode HS bahan non-originating", "Non-originating material HS code")}" value="${esc(mat.hs_code || "")}" />
     <input type="number" class="ws-val" min="0.01" step="0.01" aria-label="${t("Biaya bahan non-originating", "Non-originating material cost")}" placeholder="${t("Biaya bahan", "Material cost")}" value="${esc(mat.value ?? "")}" />
     <input type="number" class="ws-wt hidden" min="0.001" step="0.001" style="max-width:94px;" aria-label="${t("Berat bahan (kg)", "Material weight (kg)")}" placeholder="kg" value="${esc(mat.weight_kg ?? "")}" />
-    <button type="button" class="btn btn-secondary btn-sm ws-del" aria-label="${t("Hapus baris bahan", "Remove material row")}" style="padding:4px 8px;">&times;</button>
+    <button type="button" class="btn btn-secondary btn-sm ws-del" aria-label="${t("Hapus baris bahan", "Remove material row")}" style="padding:4px 8px;height:38px;">&times;</button>
   `;
+  buildHsCombobox(row.querySelector(".ws-hs"), row.querySelector(".ws-hs-mount"), {
+    compact: true,
+    allowHs6: true,
+    placeholder: t("HS 6/8 digit bahan...", "6/8-digit material HS..."),
+  });
   row.querySelector(".ws-del").onclick = () => {
+    cleanupInlineHsComboboxes(row);
     row.remove();
     renumberWorksheetRows();
     onTaskEdit();
@@ -7181,9 +7744,11 @@ function applyWorksheetPreset(preset) {
   $("wsValuationClosed").checked = Boolean(p.valuation_closed);
   if ($("wsTotalWeight")) $("wsTotalWeight").value = p.total_weight_kg ?? "";
   if ($("wsWeightClosed")) $("wsWeightClosed").checked = Boolean(p.weight_closed);
+  cleanupInlineHsComboboxes($("wsMaterialsContainer"));
   $("wsMaterialsContainer").innerHTML = "";
   (p.materials || []).forEach(addWorksheetMaterialRow);
   syncWorksheetWeightVisibility();
+  updateRouteVisualizer();
 }
 
 function collectWorksheetMaterials() {
@@ -7590,26 +8155,45 @@ let LAST_ROO_RESULT = null;
 
 function setRooDirection(dir) {
   ROO_DIR = dir === "export" ? "export" : "import";
+  if ($("rooDirTabs")) $("rooDirTabs").dataset.activeIdx = ROO_DIR === "export" ? "1" : "0";
   $("rooDirImportBtn").classList.toggle("active", ROO_DIR === "import");
   $("rooDirExportBtn").classList.toggle("active", ROO_DIR === "export");
   $("lblRooPartner").textContent = ROO_DIR === "export" ? t("Negara Tujuan Ekspor", "Export Destination") : t("Negara Asal Impor", "Import Origin");
   $("rooImportExtra").classList.toggle("hidden", ROO_DIR === "export");
   $("rooExportExtra").classList.toggle("hidden", ROO_DIR !== "export");
+  updateRouteVisualizer();
 }
 
 function addRooMaterialRow(mat = {}) {
   const row = document.createElement("div");
   row.className = "bom-row";
   const countryOpts = (CATALOG?.countries || []).map(c =>
-    `<option value="${esc(c.code)}" ${mat.origin_country === c.code || mat.origin_country === c.slug ? "selected" : ""}>${esc(c.code)}</option>`
+    `<option value="${esc(c.code)}" ${mat.origin_country === c.code || mat.origin_country === c.slug ? "selected" : ""}>${esc(c.code)} — ${esc(c.label)}</option>`
   ).join("");
   row.innerHTML = `
-    <input type="text" class="mat-hs" list="allHsList" aria-label="${t("Kode HS8 bahan baku", "Material HS8 code")}" placeholder="HS Bahan (mis. 8507.90.92)" value="${esc(mat.hs_code || "")}" />
-    <select class="mat-country" aria-label="${t("Negara asal bahan", "Material origin country")}"><option value="">Asal?</option>${countryOpts}</select>
-    <label class="check-chip" style="padding:4px 7px;font-size:11px;"><input type="checkbox" class="mat-nonorig" ${mat.non_originating !== false ? "checked" : ""} /> Non-Orig</label>
-    <label class="check-chip" style="padding:4px 7px;font-size:11px;"><input type="checkbox" class="mat-proof" ${mat.origin_proof_verified ? "checked" : ""} /> Bukti Asal</label>
-    <button type="button" class="btn btn-secondary btn-sm" aria-label="${t("Hapus baris bahan", "Remove material row")}" style="padding:4px 8px;" onclick="this.parentElement.remove();onTaskEdit()">&times;</button>
+    <div class="bom-row-top">
+      <div class="mat-hs-mount"></div>
+      <input type="hidden" class="mat-hs" aria-label="${t("Kode HS8 bahan baku", "Material HS8 code")}" value="${esc(mat.hs_code || "")}" />
+      <button type="button" class="btn btn-danger btn-sm mat-del" aria-label="${t("Hapus baris bahan", "Remove material row")}" style="height:38px;padding:0 11px;">&times;</button>
+    </div>
+    <div class="bom-row-bottom">
+      <select class="mat-country" aria-label="${t("Negara asal bahan", "Material origin country")}"><option value="">${t("Negara asal bahan...", "Material origin...")}</option>${countryOpts}</select>
+      <div class="bom-row-flags">
+        <label class="check-chip" style="padding:5px 8px;font-size:11.5px;margin:0;"><input type="checkbox" class="mat-nonorig" ${mat.non_originating !== false ? "checked" : ""} /> Non-Orig</label>
+        <label class="check-chip" style="padding:5px 8px;font-size:11.5px;margin:0;"><input type="checkbox" class="mat-proof" ${mat.origin_proof_verified ? "checked" : ""} /> ${t("Bukti Asal", "Proof")}</label>
+      </div>
+    </div>
   `;
+  buildHsCombobox(row.querySelector(".mat-hs"), row.querySelector(".mat-hs-mount"), {
+    compact: true,
+    allowHs6: true,
+    placeholder: t("Pilih atau cari HS bahan baku...", "Select or search material HS..."),
+  });
+  row.querySelector(".mat-del").onclick = () => {
+    cleanupInlineHsComboboxes(row);
+    row.remove();
+    onTaskEdit();
+  };
   $("rooBomContainer").appendChild(row);
 }
 
@@ -7633,6 +8217,7 @@ function applyRooPreset(preset) {
   $("rooDmFailed").value = p.de_minimis_fob ? p.de_minimis_fob[1] : "";
   if ($("rooDmWtTotal")) $("rooDmWtTotal").value = p.de_minimis_weight ? p.de_minimis_weight[0] : "";
   if ($("rooDmWtFailed")) $("rooDmWtFailed").value = p.de_minimis_weight ? p.de_minimis_weight[1] : "";
+  cleanupInlineHsComboboxes($("rooBomContainer"));
   $("rooBomContainer").innerHTML = "";
   (p.materials || []).forEach(addRooMaterialRow);
   setCheckedValues("rooMinimalOpsGrid", p.performed_operations || []);
@@ -8356,27 +8941,46 @@ let CF_DIR = "import";
 
 function setCfDirection(dir) {
   CF_DIR = dir === "export" ? "export" : "import";
+  if ($("cfDirTabs")) $("cfDirTabs").dataset.activeIdx = CF_DIR === "export" ? "1" : "0";
   $("cfDirImportBtn").classList.toggle("active", CF_DIR === "import");
   $("cfDirExportBtn").classList.toggle("active", CF_DIR === "export");
   $("lblCfPartner").textContent = CF_DIR === "export" ? t("Negara Tujuan", "Destination") : t("Negara Asal", "Origin");
   $("lblCfValue").textContent = CF_DIR === "export" ? "FOB (USD)" : "CIF (USD)";
   $("cfImportExtra").classList.toggle("hidden", CF_DIR === "export");
   $("cfExportExtra").classList.toggle("hidden", CF_DIR !== "export");
+  updateRouteVisualizer();
 }
 
 function addCfMaterialRow(mat = {}) {
   const row = document.createElement("div");
   row.className = "bom-row";
   const countryOpts = (CATALOG?.countries || []).map(c =>
-    `<option value="${esc(c.code)}" ${mat.origin_country === c.code || mat.origin_country === c.slug ? "selected" : ""}>${esc(c.code)}</option>`
+    `<option value="${esc(c.code)}" ${mat.origin_country === c.code || mat.origin_country === c.slug ? "selected" : ""}>${esc(c.code)} — ${esc(c.label)}</option>`
   ).join("");
   row.innerHTML = `
-    <input type="text" class="mat-hs" list="allHsList" aria-label="${t("Kode HS8 bahan baku", "Material HS8 code")}" placeholder="HS Bahan (mis. 8507.90.92)" value="${esc(mat.hs_code || "")}" />
-    <select class="mat-country" aria-label="${t("Negara asal bahan", "Material origin country")}"><option value="">Asal?</option>${countryOpts}</select>
-    <label class="check-chip" style="padding:4px 7px;font-size:11px;"><input type="checkbox" class="mat-nonorig" ${mat.non_originating !== false ? "checked" : ""} /> Non-Orig</label>
-    <label class="check-chip" style="padding:4px 7px;font-size:11px;"><input type="checkbox" class="mat-proof" ${mat.origin_proof_verified ? "checked" : ""} /> Bukti Asal</label>
-    <button type="button" class="btn btn-secondary btn-sm" aria-label="${t("Hapus baris bahan", "Remove material row")}" style="padding:4px 8px;" onclick="this.parentElement.remove();onTaskEdit()">&times;</button>
+    <div class="bom-row-top">
+      <div class="mat-hs-mount"></div>
+      <input type="hidden" class="mat-hs" aria-label="${t("Kode HS8 bahan baku", "Material HS8 code")}" value="${esc(mat.hs_code || "")}" />
+      <button type="button" class="btn btn-danger btn-sm mat-del" aria-label="${t("Hapus baris bahan", "Remove material row")}" style="height:38px;padding:0 11px;">&times;</button>
+    </div>
+    <div class="bom-row-bottom">
+      <select class="mat-country" aria-label="${t("Negara asal bahan", "Material origin country")}"><option value="">${t("Negara asal bahan...", "Material origin...")}</option>${countryOpts}</select>
+      <div class="bom-row-flags">
+        <label class="check-chip" style="padding:5px 8px;font-size:11.5px;margin:0;"><input type="checkbox" class="mat-nonorig" ${mat.non_originating !== false ? "checked" : ""} /> Non-Orig</label>
+        <label class="check-chip" style="padding:5px 8px;font-size:11.5px;margin:0;"><input type="checkbox" class="mat-proof" ${mat.origin_proof_verified ? "checked" : ""} /> ${t("Bukti Asal", "Proof")}</label>
+      </div>
+    </div>
   `;
+  buildHsCombobox(row.querySelector(".mat-hs"), row.querySelector(".mat-hs-mount"), {
+    compact: true,
+    allowHs6: true,
+    placeholder: t("Pilih atau cari HS bahan baku...", "Select or search material HS..."),
+  });
+  row.querySelector(".mat-del").onclick = () => {
+    cleanupInlineHsComboboxes(row);
+    row.remove();
+    onTaskEdit();
+  };
   $("cfBomContainer").appendChild(row);
 }
 
@@ -8395,6 +8999,7 @@ function applyCounterfactualPreset(preset) {
   $("cfTransitHub").value = p.transshipment_hub || "";
   $("cfBackToBack").checked = Boolean(p.requires_back_to_back);
   $("cfTpiCountry").value = p.third_party_invoice_country || "";
+  cleanupInlineHsComboboxes($("cfBomContainer"));
   $("cfBomContainer").innerHTML = "";
   (p.materials || []).forEach(addCfMaterialRow);
 }
@@ -8874,8 +9479,9 @@ function applyTranslations() {
   $("btnRunScreening").textContent = t("Periksa status & izin", "Check status & permits");
   $("screenImportSummary").textContent = t("Izin impor yang dimiliki (opsional)", "Import permits held (optional)");
   $("screenExportSummary").textContent = t("Izin ekspor yang dimiliki (opsional)", "Export permits held (optional)");
-  $("formTabStep1Btn").textContent = t("1. Barang & Rute", "1. Goods & Route");
-  $("formTabStep2Btn").textContent = t("2. RVC & Dokumen", "2. RVC & Docs");
+  $("formTabStep1Btn").innerHTML = `<span class="step-num-dot">1</span><span>${esc(t("Barang & Rute", "Goods & Route"))}</span>`;
+  $("formTabStep2Btn").innerHTML = `<span class="step-num-dot">2</span><span>${esc(t("RVC & Dokumen", "RVC & Docs"))}</span>`;
+  syncFormStepCompletion();
 
   $("specHeading").textContent = MODE === "export"
     ? t("Spesifikasi Pengiriman Ekspor", "Export Shipment Specification")
@@ -9494,16 +10100,6 @@ async function init() {
   $("kbVersionPill").textContent = `KB v${CATALOG.kb_version}`;
   $("kbShaPill").textContent = `sha256: ${CATALOG.kb_sha256.slice(0, 12)}`;
 
-  const allDl = document.createElement("datalist");
-  allDl.id = "allHsList";
-  [...CATALOG.hs_codes, ...(CATALOG.all_hs_codes_sample || [])].forEach(h => {
-    const opt = document.createElement("option");
-    opt.value = h.code;
-    opt.label = cleanHsDescription(h.code, h.label);
-    allDl.appendChild(opt);
-  });
-  document.body.appendChild(allDl);
-
   const wsAgrs = CATALOG.worksheet_agreements || [{ slug: "atiga", label: "ATIGA", partners: CATALOG.worksheet_partners || [] }];
   for (const selId of ["wsAgreement", "auditAgreement"]) {
     const sel = $(selId);
@@ -9590,7 +10186,9 @@ async function init() {
   $("wsAgreement")?.addEventListener("change", () => {
     populateWorksheetPartners($("wsAgreement").value);
     syncWorksheetWeightVisibility();
+    updateRouteVisualizer();
   });
+  $("wsPartnerCountry")?.addEventListener("change", updateRouteVisualizer);
   $("wsTotalWeight")?.addEventListener("input", syncWorksheetWeightVisibility);
   $("hsCode").addEventListener("input", updateHsPreview);
   $("hsCode").addEventListener("change", updateHsPreview);
@@ -9598,6 +10196,17 @@ async function init() {
   $("dispatchCountry").addEventListener("change", updateRouteVisualizer);
   $("exportDestCountry").addEventListener("change", updateRouteVisualizer);
   $("transshipmentHub").addEventListener("change", updateRouteVisualizer);
+  $("requiresBackToBack")?.addEventListener("change", updateRouteVisualizer);
+  $("rooPartnerCountry")?.addEventListener("change", updateRouteVisualizer);
+  $("rooTransitHub")?.addEventListener("change", updateRouteVisualizer);
+  $("rooBackToBack")?.addEventListener("change", updateRouteVisualizer);
+  $("auditPartnerCountry")?.addEventListener("change", updateRouteVisualizer);
+  $("auditAgreement")?.addEventListener("change", updateRouteVisualizer);
+  $("cfPartnerCountry")?.addEventListener("change", updateRouteVisualizer);
+  $("cfTransitHub")?.addEventListener("change", updateRouteVisualizer);
+  $("cfBackToBack")?.addEventListener("change", updateRouteVisualizer);
+  $("tempDispatchCountry")?.addEventListener("change", updateRouteVisualizer);
+  $("tempProcedure")?.addEventListener("change", updateRouteVisualizer);
 
   $("rvcSlider").addEventListener("input", () => syncRvcControls(true));
   $("rvcPercent").addEventListener("input", () => syncRvcControls(false));
@@ -9642,8 +10251,11 @@ async function init() {
   document.addEventListener("click", (ev) => {
     const wrap = $("taskSwitcherWrap");
     if (wrap && !wrap.contains(ev.target)) closeTaskSwitcher(false);
-    if (ACTIVE_HS_CB && !ACTIVE_HS_CB.wrap.contains(ev.target) && !ACTIVE_HS_CB.panel.contains(ev.target)) {
-      closeHsCombobox(ACTIVE_HS_CB, false);
+    if (ACTIVE_HS_CB) {
+      const path = ev.composedPath ? ev.composedPath() : [];
+      const inWrap = ACTIVE_HS_CB.wrap.contains(ev.target) || path.includes(ACTIVE_HS_CB.wrap);
+      const inPanel = ACTIVE_HS_CB.panel.contains(ev.target) || path.includes(ACTIVE_HS_CB.panel);
+      if (!inWrap && !inPanel) closeHsCombobox(ACTIVE_HS_CB, false);
     }
   });
   window.addEventListener("resize", () => { if (ACTIVE_HS_CB) positionHsComboboxPanel(ACTIVE_HS_CB); });
