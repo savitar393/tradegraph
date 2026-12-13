@@ -98,6 +98,13 @@ def test_workbench_html_health_catalog_and_regulations(client):
     assert "13 fitur kepatuhan terintegrasi" not in home.text
     assert "TradeGraph Maritime Trade Intelligence" not in home.text
     assert "Anda siap menjalankan analisis kepatuhan" not in home.text
+    assert '"Ubah data"' not in home.text
+    assert '"Sedang dianalisis"' not in home.text
+    assert '"Atur ulang"' not in home.text
+    assert "btn-reset" in home.text
+    assert "COUNTRY_FLAG_SVGS" in home.text
+    assert "buildCountryCombobox" in home.text
+    assert "filterProofExplorer" in home.text
 
     health = client.get("/api/v1/health")
     assert health.status_code == 200

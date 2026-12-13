@@ -814,15 +814,50 @@
     border-radius: 10px;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     min-width: 0;
+    min-height: 44px;
     box-shadow: 0 1px 2px rgba(12, 36, 56, 0.05);
+    transition: border-color .2s ease, opacity .2s ease;
+  }
+  .route-node.is-empty {
+    border-style: dashed;
+    background: transparent;
+    box-shadow: none;
+  }
+  .route-node.is-empty .route-node-name {
+    color: var(--muted);
+    font-weight: 500;
   }
   .route-node-dest { justify-content: flex-end; text-align: right; }
+  .flag-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 15px;
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(12, 36, 56, 0.16), 0 1px 2px rgba(12, 36, 56, 0.08);
+    background: var(--panel);
+  }
+  [data-theme="dark"] .flag-ico {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  .flag-ico svg { width: 100%; height: 100%; display: block; }
+  .flag-ico-lg { width: 26px; height: 18px; border-radius: 3.5px; }
+  .flag-ico-sm { width: 19px; height: 13px; border-radius: 2.5px; }
+  .flag-ico.is-empty {
+    background: var(--panel-3);
+    color: var(--muted);
+    box-shadow: none;
+    border: 1px dashed var(--border-strong);
+  }
   .route-iso {
-    font: 800 11px/1 var(--mono);
-    padding: 4px 6px;
-    border-radius: 6px;
+    font: 800 10.5px/1 var(--mono);
+    padding: 3px 5px;
+    border-radius: 5px;
     flex-shrink: 0;
     letter-spacing: 0.04em;
   }
@@ -918,9 +953,16 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
+    min-height: 33px;
     font-size: 11.5px;
     color: var(--route-sub);
     font-weight: 600;
+  }
+  .route-fta-hint {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 22.5px;
   }
   .fta-mini-badge {
     background: var(--fta-badge-bg);
@@ -1277,6 +1319,28 @@
   .btn-secondary:hover { border-color: var(--accent-bright); color: var(--accent-bright); background: var(--accent-soft); }
   .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
   .btn-danger { background: var(--red-soft); color: var(--red-text); border-color: var(--red-border); }
+  .btn-reset {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+    font-weight: 700;
+  }
+  .btn-reset:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+  }
+  [data-theme="dark"] .btn-reset {
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.42);
+  }
+  [data-theme="dark"] .btn-reset:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #ef4444;
+  }
   .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
   .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
@@ -1897,49 +1961,132 @@
     margin-right: 4px;
   }
 
-  /* 2-Layer Proof / Justification Explorer */
-  .proof-card {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px 15px;
-    margin-bottom: 11px;
-    background: var(--panel-2);
-  }
-  .proof-card-head {
+  /* Compact Proof / Justification Explorer */
+  .proof-toolbar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
   }
-  .proof-chain-row {
+  .proof-filters {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 6px;
-    font-size: 11.5px;
-    color: var(--text-secondary);
-    margin: 6px 0 8px;
+  }
+  .proof-filter-btn {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font: 600 11.5px/1.3 var(--font-sans);
+    cursor: pointer;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .proof-filter-btn:hover { color: var(--text); border-color: var(--accent-bright); }
+  .proof-filter-btn.active {
+    background: var(--accent-bright);
+    border-color: var(--accent-bright);
+    color: #ffffff;
+  }
+  .proof-card {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-bottom: 8px;
+    background: var(--panel-2);
+    overflow: hidden;
+    transition: border-color .16s ease;
+  }
+  .proof-card[open] {
+    border-color: var(--border-strong);
+    background: var(--panel);
+  }
+  .proof-card-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .proof-card-summary::-webkit-details-marker { display: none; }
+  .proof-card-summary:hover { background: var(--panel-3); }
+  .proof-card-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+  .proof-scheme-tag {
+    font: 700 10.5px/1 var(--mono);
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
+    flex-shrink: 0;
+  }
+  .proof-card-title {
+    font: 600 13px/1.35 var(--font-sans);
+    color: var(--text);
+  }
+  .proof-card-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .proof-count-chip {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .proof-chevron {
+    color: var(--muted);
+    transition: transform .2s var(--ease-fluid);
+    display: inline-flex;
+  }
+  .proof-card[open] .proof-chevron { transform: rotate(180deg); }
+  .proof-card-body {
+    padding: 0 13px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .proof-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .proof-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 7px 0 0;
   }
   .proof-tree {
-    margin-top: 10px;
-    padding: 10px 12px;
+    margin-top: 9px;
+    padding: 9px 11px;
     border-radius: 9px;
-    background: var(--panel);
+    background: var(--panel-2);
     border: 1px solid var(--border);
     font-size: 12px;
   }
   .proof-node {
-    padding: 5px 8px;
+    padding: 4px 8px;
     border-left: 2px solid var(--border-strong);
     margin: 4px 0;
   }
   .proof-node-kind {
     display: inline-block;
     font-size: 10px;
-    font-weight: 800;
-    font-family: var(--mono);
+    font-weight: 700;
     padding: 1px 6px;
     border-radius: 5px;
     margin-right: 6px;
@@ -1950,12 +2097,26 @@
   [data-theme="dark"] .proof-node-kind.SWRL_RULE { color: #c4b5fd; }
   .proof-node-kind.OWL_AXIOM { background: var(--accent-soft); color: var(--accent-text); }
   .proof-node-kind.ASSERTED_FACT { background: var(--emerald-soft); color: var(--emerald); }
-  .proof-node-kind.VALIDATION { background: rgba(245,158,11,0.16); color: var(--amber-text); }
+  .proof-node-kind.VALIDATION, .proof-node-kind.VALIDATION_REPORT { background: rgba(245,158,11,0.16); color: var(--amber-text); }
   .proof-fact-code {
     font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--text);
+    font-size: 11px;
+    color: var(--text-secondary);
     word-break: break-word;
+  }
+  .proof-facts-list {
+    margin: 5px 0 2px;
+    padding: 6px 10px 6px 22px;
+    border-radius: 7px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    font: 500 11px/1.55 var(--mono);
+    color: var(--text-secondary);
+  }
+  .proof-facts-list li { margin: 1px 0; }
+  .proof-tech-id {
+    font: 500 10.5px/1.2 var(--mono);
+    color: var(--muted);
   }
   .template-picker { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
   .template-picker label { flex: 1 1 310px; min-width: 0; margin: 0; }
@@ -2382,8 +2543,8 @@
   .hs-cb-trigger[aria-expanded="true"] .hs-cb-chevron { transform: rotate(180deg); }
   .hs-cb-panel {
     position: fixed; z-index: 120; margin: 0; padding: 0;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-    box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.22), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    background: #fdfcf9; border: 1px solid var(--border-strong); border-radius: 14px;
+    box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.24), 0 4px 12px -4px rgba(15, 23, 42, 0.1);
     overflow: hidden; opacity: 0; transform: translateY(-4px) scale(0.985);
     transition-property: opacity, transform, display, overlay;
     transition-duration: .2s;
@@ -2391,7 +2552,8 @@
     transition-behavior: allow-discrete;
   }
   [data-theme="dark"] .hs-cb-panel {
-    box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.65);
+    background: #102436;
+    box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.72);
   }
   .hs-cb-panel.is-open { opacity: 1; transform: translateY(0) scale(1); }
   @starting-style {
@@ -2429,6 +2591,37 @@
   .hs-cb-opt-check { color: var(--accent-bright); font-weight: 800; flex-shrink: 0; }
   .hs-cb-empty { padding: 18px 12px; text-align: center; font-size: 12.5px; color: var(--muted); }
   .hs-cb-custom { border-top: 1px dashed var(--border); margin-top: 4px; padding-top: 6px; }
+  /* Searchable Country Combobox with Flag Icons */
+  .ctry-native-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    pointer-events: none !important;
+  }
+  .ctry-cb .hs-cb-trigger { min-height: 41px; padding: 6px 11px; }
+  .ctry-cb.ctry-cb-compact .hs-cb-trigger { min-height: 38px; padding: 5px 10px; font-size: 13px; }
+  .ctry-cb-opt {
+    width: 100%; border: none; background: transparent; color: var(--text);
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px;
+    cursor: pointer; text-align: left; font: 500 13px/1.3 var(--font-sans);
+    transition: background-color .14s ease, color .14s ease;
+  }
+  .ctry-cb-opt:hover, .ctry-cb-opt.is-active { background: var(--panel-2); }
+  .ctry-cb-opt[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; }
+  .ctry-cb-opt-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctry-cb-opt-iso {
+    font: 700 11px/1 var(--mono); color: var(--muted); background: var(--panel-3);
+    padding: 3px 6px; border-radius: 5px; flex-shrink: 0;
+  }
+  .ctry-cb-opt[aria-selected="true"] .ctry-cb-opt-iso {
+    background: rgba(11, 122, 114, 0.14); color: var(--accent-text);
+  }
   .ws-weight-box { margin: 10px 0 12px; padding: 11px 12px; border: 1px dashed var(--border); border-radius: 10px; background: var(--panel-2); }
   .audit-doc-card { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-2); margin-bottom: 10px; }
   .audit-doc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -2629,7 +2822,7 @@
         <label for="presetSelect" id="presetBarLabel">Contoh:</label>
         <select id="presetSelect"></select>
         <button type="button" class="btn btn-secondary btn-sm" id="btnLoadRunPreset" onclick="loadExample()">Pakai</button>
-        <button type="button" id="resetTask" class="btn btn-secondary btn-sm" onclick="startDraft()"></button>
+        <button type="button" id="resetTask" class="btn btn-reset btn-sm" onclick="startDraft()">Reset</button>
         <div class="hidden" id="scenarioCardsGrid"></div>
         <span class="hidden" id="presetSummaryText"></span>
       </div>
@@ -2689,7 +2882,7 @@
             <button type="button" class="form-step-btn active" id="rooDirImportBtn" onclick="setRooDirection('import')">Impor (Masuk ID)</button>
             <button type="button" class="form-step-btn" id="rooDirExportBtn" onclick="setRooDirection('export')">Ekspor (Dari ID)</button>
           </div>
-          <div class="route-visualizer hidden" id="rooRouteVisualizer"></div>
+          <div class="route-visualizer" id="rooRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field">
               <label for="rooHsCode_btn">Kode HS Produk Jadi</label>
@@ -2788,7 +2981,7 @@
             <h2 class="card-title" id="lblWsHeading" style="margin:0;">Lembar Biaya FTA (RVC/QVC &amp; De Minimis)</h2>
           </div>
           <p class="form-intro-note" id="lblWsSub">Hitung RVC/QVC dan batas De Minimis nilai atau berat untuk 6 FTA.</p>
-          <div class="route-visualizer hidden" id="wsRouteVisualizer"></div>
+          <div class="route-visualizer" id="wsRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field">
               <label for="wsAgreement" id="lblWsAgreement">Skema Perjanjian FTA</label>
@@ -2863,7 +3056,7 @@
             <h2 class="card-title" id="lblAuditHeading" style="margin:0;">Audit Bukti &amp; Konflik Dokumen (CQ10)</h2>
           </div>
           <p class="form-intro-note" id="lblAuditSub">Cek konflik angka RVC, SKA kedaluwarsa, dan klaim belum terverifikasi.</p>
-          <div class="route-visualizer hidden" id="auditRouteVisualizer"></div>
+          <div class="route-visualizer" id="auditRouteVisualizer"></div>
           <div class="field">
             <label for="auditHsCode_btn" id="lblAuditHs">Kode HS Produk</label>
             <div class="hs-cb-mount" data-hs-for="auditHsCode" data-show-cats="true"></div>
@@ -2903,7 +3096,7 @@
             <h2 class="card-title" style="margin:0;">Cek Impor Sementara</h2>
           </div>
           <p class="form-intro-note">Uji syarat impor sementara dan tenggat ekspor kembali.</p>
-          <div class="route-visualizer hidden" id="tempRouteVisualizer"></div>
+          <div class="route-visualizer" id="tempRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field">
               <label for="tempProcedure">Tahap Prosedur</label>
@@ -3053,7 +3246,7 @@
             <button type="button" class="form-step-btn active" id="cfDirImportBtn" onclick="setCfDirection('import')">Simulasi Impor</button>
             <button type="button" class="form-step-btn" id="cfDirExportBtn" onclick="setCfDirection('export')">Simulasi Ekspor</button>
           </div>
-          <div class="route-visualizer hidden" id="cfRouteVisualizer"></div>
+          <div class="route-visualizer" id="cfRouteVisualizer"></div>
           <div class="grid-2">
             <div class="field"><label for="cfHsCode_btn">Kode HS8 Produk</label><div class="hs-cb-mount" data-hs-for="cfHsCode"></div><input type="hidden" id="cfHsCode" value="8507.60.33" /></div>
             <div class="field"><label for="cfPartnerCountry" id="lblCfPartner">Negara Mitra</label><select id="cfPartnerCountry"></select></div>
@@ -3164,7 +3357,7 @@
           </div>
 
           <!-- Visual Maritime Trade Corridor Bar (Theme-Adaptive in Light & Dark Mode) -->
-          <div class="route-visualizer hidden" id="mainRouteVisualizer"></div>
+          <div class="route-visualizer" id="mainRouteVisualizer"></div>
 
           <!-- Form Step Sub-Tabs with Gliding Highlight Bar -->
           <div class="form-step-tabs" id="formStepTabs" data-active-idx="0">
@@ -4399,24 +4592,76 @@ const BILATERAL_FTAS = new Set(["IJEPA", "IK-CEPA", "IA-CEPA"]);
 const CORRIDOR_SHIP_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>`;
 const CORRIDOR_TRANSIT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="m13 8 4 4-4 4"/></svg>`;
 
+/* Crisp inline SVG flags (renders identically on Windows, macOS, Linux, and mobile) */
+const UNION_JACK_CANTON = `<rect width="14" height="10" fill="#012169"/><path d="M0 0l14 10M14 0L0 10" stroke="#FFFFFF" stroke-width="2.2"/><path d="M0 0l14 10M14 0L0 10" stroke="#C8102E" stroke-width="1"/><path d="M7 0v10M0 5h14" stroke="#FFFFFF" stroke-width="3.1"/><path d="M7 0v10M0 5h14" stroke="#C8102E" stroke-width="1.6"/>`;
+const COUNTRY_FLAG_SVGS = {
+  ID: `<rect width="28" height="10" fill="#CE1126"/><rect y="10" width="28" height="10" fill="#FFFFFF"/>`,
+  JP: `<rect width="28" height="20" fill="#FFFFFF"/><circle cx="14" cy="10" r="5.5" fill="#BC002D"/>`,
+  CN: `<rect width="28" height="20" fill="#DE2910"/><polygon points="5.5,2.5 6.3,4.9 8.8,4.9 6.8,6.4 7.5,8.8 5.5,7.3 3.5,8.8 4.2,6.4 2.2,4.9 4.7,4.9" fill="#FFDE00"/><circle cx="10.4" cy="2.6" r="0.8" fill="#FFDE00"/><circle cx="12" cy="4.4" r="0.8" fill="#FFDE00"/><circle cx="12" cy="6.9" r="0.8" fill="#FFDE00"/><circle cx="10.4" cy="8.7" r="0.8" fill="#FFDE00"/>`,
+  VN: `<rect width="28" height="20" fill="#DA251D"/><polygon points="14,4.2 15.35,8.5 19.8,8.5 16.2,11.1 17.55,15.4 14,12.8 10.45,15.4 11.8,11.1 8.2,8.5 12.65,8.5" fill="#FFDE00"/>`,
+  TH: `<rect width="28" height="20" fill="#A51931"/><rect y="3.33" width="28" height="13.34" fill="#FFFFFF"/><rect y="6.67" width="28" height="6.66" fill="#2D2A4A"/>`,
+  SG: `<rect width="28" height="10" fill="#EF3340"/><rect y="10" width="28" height="10" fill="#FFFFFF"/><circle cx="7.4" cy="5.2" r="3.4" fill="#FFFFFF"/><circle cx="8.7" cy="5.2" r="2.9" fill="#EF3340"/><circle cx="10.4" cy="3.2" r="0.65" fill="#FFFFFF"/><circle cx="12" cy="4.4" r="0.65" fill="#FFFFFF"/><circle cx="11.4" cy="6.4" r="0.65" fill="#FFFFFF"/><circle cx="9.4" cy="6.4" r="0.65" fill="#FFFFFF"/><circle cx="8.8" cy="4.4" r="0.65" fill="#FFFFFF"/>`,
+  MY: `<rect width="28" height="20" fill="#FFFFFF"/><g fill="#CC0001"><rect y="0" width="28" height="1.43"/><rect y="2.86" width="28" height="1.43"/><rect y="5.71" width="28" height="1.43"/><rect y="8.57" width="28" height="1.43"/><rect y="11.43" width="28" height="1.43"/><rect y="14.29" width="28" height="1.43"/><rect y="17.14" width="28" height="1.43"/></g><rect width="14" height="11.43" fill="#010066"/><circle cx="5.7" cy="5.7" r="3.3" fill="#FFCC00"/><circle cx="6.8" cy="5.7" r="2.75" fill="#010066"/><polygon points="9.9,3.4 10.4,4.8 11.8,4.6 10.8,5.7 11.8,6.8 10.4,6.6 9.9,8.0 9.4,6.6 8.0,6.8 9.0,5.7 8.0,4.6 9.4,4.8" fill="#FFCC00"/>`,
+  LA: `<rect width="28" height="20" fill="#CE1126"/><rect y="5" width="28" height="10" fill="#002868"/><circle cx="14" cy="10" r="3.7" fill="#FFFFFF"/>`,
+  MM: `<rect width="28" height="6.67" fill="#FECB00"/><rect y="6.67" width="28" height="6.67" fill="#34B233"/><rect y="13.33" width="28" height="6.67" fill="#EA2839"/><polygon points="14,4.2 15.4,8.6 20,8.6 16.3,11.3 17.7,15.7 14,13 10.3,15.7 11.7,11.3 8,8.6 12.6,8.6" fill="#FFFFFF"/>`,
+  PH: `<rect width="28" height="10" fill="#0038A8"/><rect y="10" width="28" height="10" fill="#CE1126"/><polygon points="0,0 13,10 0,20" fill="#FFFFFF"/><circle cx="4.7" cy="10" r="2.2" fill="#FCD116"/><circle cx="1.9" cy="3.2" r="0.75" fill="#FCD116"/><circle cx="1.9" cy="16.8" r="0.75" fill="#FCD116"/><circle cx="10" cy="10" r="0.75" fill="#FCD116"/>`,
+  BN: `<rect width="28" height="20" fill="#F7E017"/><polygon points="0,3.2 28,11.2 28,15.2 0,7.2" fill="#FFFFFF"/><polygon points="0,7.2 28,15.2 28,18.4 0,10.4" fill="#18181B"/><path d="M10.4 10.3a3.6 3.6 0 0 0 7.2 0 2.7 2.7 0 0 1-7.2 0Z" fill="#CF1126"/><rect x="13.4" y="6.3" width="1.2" height="5.3" rx="0.5" fill="#CF1126"/><path d="M11 7.6h6" stroke="#CF1126" stroke-width="1.15" stroke-linecap="round"/>`,
+  KH: `<rect width="28" height="20" fill="#032EA1"/><rect y="5" width="28" height="10" fill="#E00025"/><path d="M9.4 13.6h9.2v-1h-.8v-2h-.9V9.1l-.7-1-.7 1v1.5h-.9V7.8l-.6-1.4-.6 1.4v2.8h-.9V9.1l-.7-1-.7 1v1.5h-.9v2h-.8z" fill="#FFFFFF"/>`,
+  KR: `<rect width="28" height="20" fill="#FFFFFF"/><circle cx="14" cy="10" r="4.6" fill="#CD2E3A"/><path d="M9.4 10a4.6 4.6 0 0 0 9.2 0 2.3 2.3 0 0 1-4.6 0 2.3 2.3 0 0 0-4.6 0Z" fill="#0047A0"/><g stroke="#111827" stroke-width="1.05" stroke-linecap="butt"><path d="M5.1 6.7l3-3.5M6.4 7.7l3-3.5M7.7 8.7l3-3.5"/><path d="M19.9 3.2l3 3.5M18.6 4.2l3 3.5M17.3 5.2l3 3.5"/><path d="M5.1 13.3l3 3.5M6.4 12.3l3 3.5M7.7 11.3l3 3.5"/><path d="M19.9 16.8l3-3.5M18.6 15.8l3-3.5M17.3 14.8l3-3.5"/></g>`,
+  AU: `<rect width="28" height="20" fill="#012169"/>${UNION_JACK_CANTON}<g fill="#FFFFFF"><circle cx="7" cy="15.2" r="1.75"/><circle cx="21.2" cy="4.4" r="1.05"/><circle cx="18.3" cy="8.5" r="1.05"/><circle cx="24" cy="7.8" r="1.05"/><circle cx="21.2" cy="15.3" r="1.15"/><circle cx="22.5" cy="11.3" r="0.65"/></g>`,
+  NZ: `<rect width="28" height="20" fill="#012169"/>${UNION_JACK_CANTON}<g fill="#C8102E" stroke="#FFFFFF" stroke-width="0.55"><circle cx="21.2" cy="4.6" r="1.15"/><circle cx="18.3" cy="8.6" r="1.05"/><circle cx="23.8" cy="8.0" r="1.05"/><circle cx="21.2" cy="15.4" r="1.25"/></g>`,
+  HK: `<rect width="28" height="20" fill="#DE2910"/><circle cx="14" cy="10" r="3.6" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="2.4 1.6"/>`,
+  US: `<rect width="28" height="20" fill="#FFFFFF"/><g fill="#B22234"><rect y="0" width="28" height="1.54"/><rect y="3.08" width="28" height="1.54"/><rect y="6.15" width="28" height="1.54"/><rect y="9.23" width="28" height="1.54"/><rect y="12.31" width="28" height="1.54"/><rect y="15.38" width="28" height="1.54"/><rect y="18.46" width="28" height="1.54"/></g><rect width="12" height="10.77" fill="#3C3B6E"/>`,
+  GB: `<rect width="28" height="20" fill="#012169"/><path d="M0 0l28 20M28 0L0 20" stroke="#FFFFFF" stroke-width="4"/><path d="M0 0l28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.8"/><path d="M14 0v20M0 10h28" stroke="#FFFFFF" stroke-width="5.5"/><path d="M14 0v20M0 10h28" stroke="#C8102E" stroke-width="3"/>`,
+  CH: `<rect width="28" height="20" fill="#D52B1E"/><rect x="11.6" y="4.5" width="4.8" height="11" fill="#FFFFFF"/><rect x="8.5" y="7.6" width="11" height="4.8" fill="#FFFFFF"/>`,
+  DE: `<rect width="28" height="6.67" fill="#111111"/><rect y="6.67" width="28" height="6.67" fill="#DD0000"/><rect y="13.33" width="28" height="6.67" fill="#FFCE00"/>`,
+};
+
+function resolveCountryCode(raw) {
+  const val = String(raw || "").trim();
+  if (!val) return "";
+  const up = val.toUpperCase();
+  if (COUNTRY_FLAG_SVGS[up]) return up;
+  const low = val.toLowerCase();
+  const hit = (CATALOG?.countries || []).find(c =>
+    c.code.toUpperCase() === up || (c.slug && c.slug.toLowerCase() === low)
+  );
+  return hit ? hit.code.toUpperCase() : up.slice(0, 2);
+}
+
+function countryFlagHtml(rawCode, size = "md") {
+  const code = resolveCountryCode(rawCode);
+  const sizeCls = size === "lg" ? " flag-ico-lg" : size === "sm" ? " flag-ico-sm" : "";
+  const inner = code && COUNTRY_FLAG_SVGS[code];
+  if (!inner) {
+    return `<span class="flag-ico${sizeCls} is-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg></span>`;
+  }
+  return `<span class="flag-ico${sizeCls}" aria-hidden="true"><svg viewBox="0 0 28 20" preserveAspectRatio="xMidYMid slice">${inner}</svg></span>`;
+}
+
 function countryDisplayParts(code) {
   if (!code) return { code: "", name: "" };
-  if (code === "ID") return { code: "ID", name: "Indonesia" };
-  const obj = (CATALOG?.countries || []).find(c => c.code === code);
-  return { code, name: obj ? obj.label : code };
+  const resolved = resolveCountryCode(code);
+  if (resolved === "ID") return { code: "ID", name: "Indonesia" };
+  const obj = (CATALOG?.countries || []).find(c => c.code === resolved);
+  return { code: resolved, name: obj ? obj.label : resolved };
 }
 
 function renderCorridorCard(el, { direction = "import", partnerCode = "", hubCode = "", backToBack = false, activeAgreement = "", extraLabel = "" }) {
   if (!el) return;
-  if (!partnerCode) {
-    el.classList.add("hidden");
-    return;
-  }
   el.classList.remove("hidden");
   const isExport = direction === "export";
-  const origin = isExport ? countryDisplayParts("ID") : countryDisplayParts(partnerCode);
-  const dest = isExport ? countryDisplayParts(partnerCode) : countryDisplayParts("ID");
-  const ftas = COUNTRY_FTA_MAP[partnerCode] || ["MFN"];
+  const hasPartner = Boolean(partnerCode);
+  const emptyName = t("Pilih negara", "Select country");
+  const origin = isExport
+    ? countryDisplayParts("ID")
+    : (hasPartner ? countryDisplayParts(partnerCode) : { code: "", name: emptyName });
+  const dest = isExport
+    ? (hasPartner ? countryDisplayParts(partnerCode) : { code: "", name: emptyName })
+    : countryDisplayParts("ID");
+  const originEmpty = !origin.code;
+  const destEmpty = !dest.code;
+  const ftas = hasPartner ? (COUNTRY_FTA_MAP[partnerCode] || ["MFN"]) : [];
   const agrNorm = String(activeAgreement || "").toUpperCase().replace("IKCEPA", "IK-CEPA").replace("IACEPA", "IA-CEPA");
   const hasTransit = Boolean(hubCode && isExport);
   const laneLabel = hasTransit
@@ -4432,10 +4677,14 @@ function renderCorridorCard(el, { direction = "import", partnerCode = "", hubCod
     return `<span class="fta-mini-badge ${cls}"${titleAttr}>${esc(f)}</span>`;
   }).join("");
 
+  const ftaRowHtml = hasPartner
+    ? `<span>${esc(t("Skema FTA di koridor ini:", "Active FTAs on this corridor:"))}</span>${badgesHtml}`
+    : `<span class="route-fta-hint">${esc(t("Pilih negara mitra untuk melihat skema FTA aktif.", "Select a partner country to view active FTA schemes."))}</span>`;
+
   el.innerHTML = `
     <div class="route-nodes">
-      <div class="route-node">
-        <span class="route-iso origin">${esc(origin.code)}</span>
+      <div class="route-node${originEmpty ? " is-empty" : ""}">
+        ${countryFlagHtml(origin.code, "lg")}
         <div class="route-node-copy">
           <span class="route-node-role">${esc(t("Asal", "Origin"))}</span>
           <span class="route-node-name" title="${esc(origin.name)}">${esc(origin.name)}</span>
@@ -4450,18 +4699,15 @@ function renderCorridorCard(el, { direction = "import", partnerCode = "", hubCod
         </div>
         ${hasTransit && backToBack ? `<span class="route-b2b-note">Back-to-Back CO</span>` : ""}
       </div>
-      <div class="route-node route-node-dest">
+      <div class="route-node route-node-dest${destEmpty ? " is-empty" : ""}">
         <div class="route-node-copy">
           <span class="route-node-role">${esc(t("Tujuan", "Destination"))}</span>
           <span class="route-node-name" title="${esc(dest.name)}">${esc(dest.name)}</span>
         </div>
-        <span class="route-iso dest">${esc(dest.code)}</span>
+        ${countryFlagHtml(dest.code, "lg")}
       </div>
     </div>
-    <div class="route-ftas">
-      <span>${esc(t("Skema FTA di koridor ini:", "Active FTAs on this corridor:"))}</span>
-      ${badgesHtml}
-    </div>
+    <div class="route-ftas">${ftaRowHtml}</div>
   `;
 }
 
@@ -4503,6 +4749,7 @@ function updateRouteVisualizer() {
     partnerCode: $("tempDispatchCountry")?.value || "",
     extraLabel: tempProc === "reExportTemporaryImport" ? t("Ekspor Kembali", "Re-Export") : t("Impor Sementara", "Temp. Import"),
   });
+  syncAllCountryComboboxes();
   syncFormStepCompletion();
 }
 
@@ -4715,6 +4962,7 @@ function syncAllHsComboboxes() {
 }
 
 function openHsCombobox(cb) {
+  if (ACTIVE_CTRY_CB) closeCountryCombobox(ACTIVE_CTRY_CB, false);
   if (ACTIVE_HS_CB && ACTIVE_HS_CB !== cb) closeHsCombobox(ACTIVE_HS_CB, false);
   ACTIVE_HS_CB = cb;
   cb.activeIdx = 0;
@@ -4845,6 +5093,7 @@ function cleanupInlineHsComboboxes(rootEl) {
     if (ACTIVE_HS_CB === cb) ACTIVE_HS_CB = null;
     cb.panel?.remove();
   });
+  cleanupInlineCountryComboboxes(rootEl);
 }
 
 function mountAllHsComboboxes() {
@@ -4854,6 +5103,281 @@ function mountAllHsComboboxes() {
     if (!input || HS_COMBOBOXES.has(inputId)) return;
     buildHsCombobox(input, mount, { showCats: mount.dataset.showCats === "true" });
   });
+}
+
+/* ==========================================================================
+   SEARCHABLE COUNTRY COMBOBOX WITH CRISP SVG FLAGS
+   ========================================================================== */
+const COUNTRY_COMBOBOXES = new Map();
+let ACTIVE_CTRY_CB = null;
+let INLINE_CTRY_CB_SEQ = 0;
+
+function extractCountryOptionMeta(opt) {
+  const val = opt.value || "";
+  const raw = (opt.textContent || "").trim();
+  if (!val) return { value: "", code: "", label: raw && raw !== "—" ? raw : "", isBlank: true };
+  const code = resolveCountryCode(val);
+  const label = raw.replace(/^[A-Z]{2}\s*[—-]\s*/, "").trim() || countryDisplayParts(code).name || val;
+  return { value: val, code, label, isBlank: false };
+}
+
+function positionCountryComboboxPanel(cb) {
+  const rect = cb.trigger.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth || window.innerWidth;
+  const vh = window.innerHeight;
+  const panelW = Math.min(Math.max(rect.width, 248), vw - 24);
+  const left = Math.max(12, Math.min(rect.left, vw - panelW - 12));
+  const spaceBelow = vh - rect.bottom - 12;
+  const spaceAbove = rect.top - 12;
+  cb.panel.style.width = `${panelW}px`;
+  cb.panel.style.left = `${left}px`;
+  if (spaceBelow < 240 && spaceAbove > spaceBelow) {
+    cb.panel.style.top = "auto";
+    cb.panel.style.bottom = `${vh - rect.top + 6}px`;
+    cb.list.style.maxHeight = `${Math.min(264, Math.max(140, spaceAbove - 74))}px`;
+  } else {
+    cb.panel.style.bottom = "auto";
+    cb.panel.style.top = `${rect.bottom + 6}px`;
+    cb.list.style.maxHeight = `${Math.min(264, Math.max(140, spaceBelow - 74))}px`;
+  }
+}
+
+function renderCountryComboboxOptions(cb) {
+  const q = cb.search.value.trim().toLowerCase();
+  const curVal = cb.select.value || "";
+  const all = Array.from(cb.select.options).map(extractCountryOptionMeta);
+  const blankOpt = all.find(o => o.isBlank);
+  const countries = all.filter(o => !o.isBlank).filter(o => {
+    if (!q) return true;
+    const catObj = (CATALOG?.countries || []).find(c => c.code === o.code);
+    return o.label.toLowerCase().includes(q)
+      || o.code.toLowerCase().includes(q)
+      || o.value.toLowerCase().includes(q)
+      || (catObj?.slug || "").toLowerCase().includes(q);
+  });
+
+  const rows = [];
+  if (!q && blankOpt && blankOpt.label && cb.showBlankRow) {
+    rows.push(blankOpt);
+  }
+  rows.push(...countries);
+
+  if (!rows.length) {
+    cb.list.innerHTML = `<div class="hs-cb-empty">${esc(t("Negara tidak ditemukan.", "No matching country."))}</div>`;
+    cb.activeIdx = -1;
+    return;
+  }
+  if (cb.activeIdx >= rows.length || cb.activeIdx < 0) cb.activeIdx = 0;
+
+  cb.list.innerHTML = rows.map((o, idx) => {
+    const selected = o.value === curVal;
+    const flag = o.isBlank ? countryFlagHtml("", "sm") : countryFlagHtml(o.code, "sm");
+    return `<button type="button" role="option" class="ctry-cb-opt${idx === cb.activeIdx ? " is-active" : ""}" data-val="${esc(o.value)}" aria-selected="${selected ? "true" : "false"}">
+      ${flag}
+      <span class="ctry-cb-opt-name">${esc(o.label)}</span>
+      ${o.code ? `<span class="ctry-cb-opt-iso">${esc(o.code)}</span>` : ""}
+      ${selected ? `<span class="hs-cb-opt-check" aria-hidden="true">✓</span>` : ""}
+    </button>`;
+  }).join("");
+
+  cb.list.querySelectorAll(".ctry-cb-opt").forEach(btn => {
+    btn.addEventListener("click", ev => {
+      ev.stopPropagation();
+      selectCountryComboboxValue(cb, btn.dataset.val);
+    });
+  });
+}
+
+function selectCountryComboboxValue(cb, val) {
+  cb.select.value = val;
+  syncCountryComboboxInstance(cb);
+  closeCountryCombobox(cb, true);
+  cb.select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function syncCountryComboboxInstance(cb) {
+  if (!cb || !cb.select) return;
+  const curVal = cb.select.value || "";
+  const opt = Array.from(cb.select.options).find(o => o.value === curVal);
+  const meta = opt ? extractCountryOptionMeta(opt) : { value: "", code: "", label: "", isBlank: true };
+  if (curVal && !meta.isBlank) {
+    cb.valEl.innerHTML = `${countryFlagHtml(meta.code, "sm")}<span class="hs-cb-name">${esc(meta.label)}</span>`;
+    cb.clearBtn.classList.toggle("hidden", !cb.allowClear);
+  } else {
+    const ph = meta.label || cb.placeholder || t("Pilih negara...", "Select country...");
+    cb.valEl.innerHTML = `<span class="hs-cb-placeholder">${esc(ph)}</span>`;
+    cb.clearBtn.classList.add("hidden");
+  }
+  cb.search.placeholder = t("Cari negara...", "Search country...");
+  cb.clearBtn.setAttribute("aria-label", t("Hapus pilihan negara", "Clear country"));
+}
+
+function syncAllCountryComboboxes() {
+  for (const cb of COUNTRY_COMBOBOXES.values()) syncCountryComboboxInstance(cb);
+  document.querySelectorAll(".ctry-cb[data-inline-cb]").forEach(el => {
+    if (el._ctryCb) syncCountryComboboxInstance(el._ctryCb);
+  });
+}
+
+function openCountryCombobox(cb) {
+  if (ACTIVE_HS_CB) closeHsCombobox(ACTIVE_HS_CB, false);
+  if (ACTIVE_CTRY_CB && ACTIVE_CTRY_CB !== cb) closeCountryCombobox(ACTIVE_CTRY_CB, false);
+  ACTIVE_CTRY_CB = cb;
+  cb.activeIdx = 0;
+  cb.search.value = "";
+  syncCountryComboboxInstance(cb);
+  renderCountryComboboxOptions(cb);
+  cb.panel.classList.remove("hidden");
+  positionCountryComboboxPanel(cb);
+  requestAnimationFrame(() => cb.panel.classList.add("is-open"));
+  cb.trigger.setAttribute("aria-expanded", "true");
+  requestAnimationFrame(() => cb.search.focus());
+}
+
+function closeCountryCombobox(cb, restoreFocus = false) {
+  if (!cb) return;
+  cb.panel.classList.remove("is-open");
+  cb.panel.classList.add("hidden");
+  cb.trigger.setAttribute("aria-expanded", "false");
+  if (ACTIVE_CTRY_CB === cb) ACTIVE_CTRY_CB = null;
+  if (restoreFocus && cb.trigger.isConnected) cb.trigger.focus();
+}
+
+function buildCountryCombobox(selectEl, { compact = false, allowClear = false, showBlankRow = false, placeholder = "" } = {}) {
+  if (!selectEl || selectEl._ctryCb) return selectEl?._ctryCb || null;
+  const uid = selectEl.id || `inlineCtry_${++INLINE_CTRY_CB_SEQ}`;
+  selectEl.classList.add("ctry-native-hidden");
+  selectEl.tabIndex = -1;
+  selectEl.setAttribute("aria-hidden", "true");
+
+  const wrap = document.createElement("div");
+  wrap.className = `hs-cb ctry-cb${compact ? " ctry-cb-compact" : ""}`;
+  if (!selectEl.id) wrap.dataset.inlineCb = "1";
+  const lbl = selectEl.id ? document.querySelector(`label[for="${selectEl.id}"]`) : null;
+  const ariaLabel = lbl ? lbl.textContent.trim() : (selectEl.getAttribute("aria-label") || t("Pilih negara", "Select country"));
+  const btnId = selectEl.id ? `${selectEl.id}_btn` : "";
+  if (lbl && btnId) lbl.setAttribute("for", btnId);
+
+  wrap.innerHTML = `
+    <button type="button" class="hs-cb-trigger" ${btnId ? `id="${btnId}"` : ""} role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${uid}_ctry_list" aria-label="${esc(ariaLabel)}">
+      <span class="hs-cb-value"></span>
+      <span class="hs-cb-end">
+        <span class="hs-cb-clear hidden" role="button" tabindex="-1" title="Clear">&times;</span>
+        <span class="hs-cb-chevron" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </span>
+    </button>
+  `;
+  selectEl.insertAdjacentElement("afterend", wrap);
+
+  const panel = document.createElement("div");
+  panel.className = "hs-cb-panel hidden";
+  panel.innerHTML = `
+    <div class="hs-cb-head">
+      <div class="hs-cb-search-wrap">
+        ${UI_ICONS.search}
+        <input type="search" class="hs-cb-search" autocomplete="off" spellcheck="false" aria-label="${esc(t("Cari negara", "Search country"))}" />
+      </div>
+    </div>
+    <div class="hs-cb-list" id="${uid}_ctry_list" role="listbox"></div>
+  `;
+  panel.addEventListener("click", ev => ev.stopPropagation());
+  document.body.appendChild(panel);
+
+  const cb = {
+    select: selectEl,
+    wrap,
+    trigger: wrap.querySelector(".hs-cb-trigger"),
+    valEl: wrap.querySelector(".hs-cb-value"),
+    clearBtn: wrap.querySelector(".hs-cb-clear"),
+    panel,
+    search: panel.querySelector(".hs-cb-search"),
+    list: panel.querySelector(".hs-cb-list"),
+    compact,
+    allowClear,
+    showBlankRow,
+    placeholder,
+    activeIdx: 0,
+  };
+  wrap._ctryCb = cb;
+  selectEl._ctryCb = cb;
+  if (selectEl.id) COUNTRY_COMBOBOXES.set(selectEl.id, cb);
+
+  cb.trigger.addEventListener("click", ev => {
+    ev.stopPropagation();
+    if (ev.target.closest(".hs-cb-clear")) {
+      selectCountryComboboxValue(cb, "");
+      return;
+    }
+    if (ACTIVE_CTRY_CB === cb) closeCountryCombobox(cb, false);
+    else openCountryCombobox(cb);
+  });
+  cb.trigger.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowDown" || ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      openCountryCombobox(cb);
+    }
+  });
+  cb.search.addEventListener("input", () => {
+    cb.activeIdx = 0;
+    renderCountryComboboxOptions(cb);
+  });
+  cb.search.addEventListener("keydown", ev => {
+    const opts = Array.from(cb.list.querySelectorAll(".ctry-cb-opt"));
+    if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      if (!opts.length) return;
+      cb.activeIdx = (cb.activeIdx + 1) % opts.length;
+      opts.forEach((o, i) => o.classList.toggle("is-active", i === cb.activeIdx));
+      opts[cb.activeIdx].scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      if (!opts.length) return;
+      cb.activeIdx = (cb.activeIdx - 1 + opts.length) % opts.length;
+      opts.forEach((o, i) => o.classList.toggle("is-active", i === cb.activeIdx));
+      opts[cb.activeIdx].scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "Enter") {
+      ev.preventDefault();
+      if (opts[cb.activeIdx]) opts[cb.activeIdx].click();
+    } else if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeCountryCombobox(cb, true);
+    }
+  });
+  selectEl.addEventListener("change", () => syncCountryComboboxInstance(cb));
+  syncCountryComboboxInstance(cb);
+  return cb;
+}
+
+function cleanupInlineCountryComboboxes(rootEl) {
+  if (!rootEl) return;
+  rootEl.querySelectorAll(".ctry-cb[data-inline-cb]").forEach(wrap => {
+    const cb = wrap._ctryCb;
+    if (!cb) return;
+    if (ACTIVE_CTRY_CB === cb) ACTIVE_CTRY_CB = null;
+    cb.panel?.remove();
+  });
+}
+
+function mountAllCountryComboboxes() {
+  const configs = [
+    ["dispatchCountry", { allowClear: false }],
+    ["exportDestCountry", { allowClear: false }],
+    ["transshipmentHub", { allowClear: true, showBlankRow: true }],
+    ["highestContrib", { allowClear: true, showBlankRow: true }],
+    ["rooPartnerCountry", { allowClear: false }],
+    ["rooTransitHub", { allowClear: true, showBlankRow: true }],
+    ["rooHighestContrib", { allowClear: true, showBlankRow: true }],
+    ["wsPartnerCountry", { allowClear: false }],
+    ["auditPartnerCountry", { allowClear: false }],
+    ["tempDispatchCountry", { allowClear: false }],
+    ["cfPartnerCountry", { allowClear: false }],
+    ["cfTransitHub", { allowClear: true, showBlankRow: true }],
+    ["cfHighestContrib", { allowClear: true, showBlankRow: true }],
+  ];
+  for (const [id, opts] of configs) {
+    const el = $(id);
+    if (el && !COUNTRY_COMBOBOXES.has(id)) buildCountryCombobox(el, opts);
+  }
 }
 
 function populateHsSelectDropdown() {
@@ -5064,6 +5588,12 @@ function addMaterialRow(mat = {}) {
       }
     }
   }
+  buildCountryCombobox(row.querySelector(".mat-country"), {
+    compact: true,
+    allowClear: true,
+    showBlankRow: true,
+    placeholder: t("Negara asal bahan...", "Material origin..."),
+  });
   row.querySelector(".mat-del").onclick = () => {
     cleanupInlineHsComboboxes(row);
     row.remove();
@@ -5233,10 +5763,12 @@ function reviewRows() {
     rows.push([t("Kode HS", "HS code"), code], [t("Komoditas", "Commodity"), item ? cleanHsDescription(code, item.label) : ""]);
   }
   if (partner) {
-    const country = $(partner).value ? $(partner).selectedOptions[0]?.textContent : "";
+    const partnerCode = $(partner).value;
+    const country = partnerCode ? countryDisplayParts(partnerCode).name : "";
     const transit = { export:"transshipmentHub", roo:"rooTransitHub", counterfactual:"cfTransitHub" }[MODE];
     const hub = transit && dir === "export" ? $(transit).value : "";
-    rows.push([t("Rute", "Route"), country && (dir === "export" ? ["ID", hub, country].filter(Boolean).join(" → ") : country + " → ID")]);
+    const hubName = hub ? countryDisplayParts(hub).name : "";
+    rows.push([t("Rute", "Route"), country && (dir === "export" ? ["Indonesia", hubName, country].filter(Boolean).join(" → ") : country + " → Indonesia")]);
   } else if (hs) {
     rows.push([t("Arah", "Direction"), dir === "export" ? t("Ekspor", "Export") : t("Impor", "Import")]);
   }
@@ -5436,6 +5968,7 @@ function refreshDraft() {
   delete RESULTS_CACHE[MODE];
   clearFieldError();
   syncAllHsComboboxes();
+  syncAllCountryComboboxes();
   $("taskInputs").querySelectorAll(".form-step-btn").forEach(el =>
     el.setAttribute("aria-pressed", el.classList.contains("active")));
   updateRouteVisualizer();
@@ -5448,7 +5981,7 @@ function onTaskEdit() {
 }
 
 function showFieldError(el, message) {
-  const cb = el?._hsCb || (el?.id ? HS_COMBOBOXES.get(el.id) : null);
+  const cb = el?._hsCb || el?._ctryCb || (el?.id ? (HS_COMBOBOXES.get(el.id) || COUNTRY_COMBOBOXES.get(el.id)) : null);
   const targetEl = cb ? cb.trigger : el;
   if (targetEl.closest("#formStep1Pane")) switchFormStep(1);
   if (targetEl.closest("#formStep2Pane")) switchFormStep(2);
@@ -5566,11 +6099,13 @@ function focusPanel(panel) {
 function showAssessmentBar(stage) {
   $("assessment").dataset.stage = stage;
   $("taskInputs").querySelectorAll(".actions-row button").forEach(button => button.disabled = stage === "busy");
-  const title = stage === "busy" ? t("Sedang dianalisis", "Analyzing")
-    : stage === "error" ? t("Periksa kembali", "Review inputs") : t("Hasil analisis", "Analysis results");
+  if (stage === "busy") {
+    $("assessmentBar").innerHTML = "";
+    return;
+  }
+  const title = stage === "error" ? t("Periksa kembali", "Review inputs") : t("Hasil analisis", "Analysis results");
   $("assessmentBar").innerHTML = `<div class="result-nav">
     <h2 id="assessmentTitle"><span role="status">${title}${draftSource.startsWith("example") ? t(" · Contoh", " · Example") : ""}</span></h2>
-    <button type="button" class="btn btn-secondary btn-sm" onclick="focusPanel($('taskInputs'))">${t("Ubah data", "Edit inputs")}</button>
   </div>`;
 }
 
@@ -6201,7 +6736,7 @@ function renderOptimizationResult(res) {
         </table>
       </div>
     </div>
-    <div class="report-tab-panel hidden" data-panel="proof">${renderProofExplorer((res.schemes || []).flatMap(s => (s.explanations || []).map(e => ({ ...e, _scheme: s.agreement_label }))), t("Bukti penalaran OWL 2 DL + HermiT + SWRL untuk evaluasi FTA impor ini.", "OWL 2 DL + HermiT + SWRL proof trace for this import FTA optimization."))}</div>
+    <div class="report-tab-panel hidden" data-panel="proof">${renderProofExplorer((res.schemes || []).flatMap(s => (s.explanations || []).map(e => ({ ...e, _scheme: s.agreement_label }))), t("Ringkasan bukti aturan FTA untuk impor ini.", "FTA rule evidence summary for this import."))}</div>
     <div class="report-tab-panel hidden" data-panel="legal">
       <div class="card" style="margin-bottom:0;">
         <h2>${t("Dasar Hukum & Peraturan Resmi yang Berlaku", "Applicable Official Regulations")}</h2>
@@ -6597,7 +7132,7 @@ function renderExportResult(res) {
         </table>
       </div>
     </div>
-    <div class="report-tab-panel hidden" data-panel="proof">${renderProofExplorer((res.schemes || []).flatMap(s => (s.explanations || []).map(e => ({ ...e, _scheme: s.agreement_label }))), t("Bukti penalaran OWL 2 DL + HermiT + SWRL untuk evaluasi ekspor & SKA FTA ini.", "OWL 2 DL + HermiT + SWRL proof trace for this export FTA evaluation."))}</div>
+    <div class="report-tab-panel hidden" data-panel="proof">${renderProofExplorer((res.schemes || []).flatMap(s => (s.explanations || []).map(e => ({ ...e, _scheme: s.agreement_label }))), t("Ringkasan bukti aturan FTA & SKA untuk ekspor ini.", "FTA & COO rule evidence summary for this export."))}</div>
     <div class="report-tab-panel hidden" data-panel="legal">
       <div class="card" style="margin-bottom:0;">
         <h2>${t("Dasar Hukum & Peraturan Resmi yang Berlaku", "Applicable Official Regulations")}</h2>
@@ -6989,11 +7524,82 @@ async function downloadImpactReport(fmt) {
 }
 
 /* ==========================================================================
-   UNIVERSAL 2-LAYER PROOF / JUSTIFICATION EXPLORER (VISIBLE TO ALL USERS)
+   CONCISE HUMANIZED PROOF / JUSTIFICATION EXPLORER
    ========================================================================== */
+function shortenProofUri(str) {
+  return String(str || "")
+    .replace(/https?:\/\/www\.semanticweb\.org\/tradegraph\/optimize#/g, "opt:")
+    .replace(/https?:\/\/www\.semanticweb\.org\/tradegraph\/customs-document#/g, "cd:")
+    .replace(/https?:\/\/www\.semanticweb\.org\/tradegraph#/g, "tg:")
+    .replace(/https?:\/\/www\.w3\.org\/1999\/02\/22-rdf-syntax-ns#/g, "rdf:")
+    .replace(/https?:\/\/www\.w3\.org\/2000\/01\/rdf-schema#/g, "rdfs:")
+    .replace(/https?:\/\/www\.w3\.org\/2001\/XMLSchema#/g, "xsd:")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function shortSchemeCode(label) {
+  const s = String(label || "").trim();
+  const paren = s.match(/\(([^()]{2,14})\)\s*$/);
+  return paren ? paren[1] : s;
+}
+
+function proofKindLabel(kind) {
+  const map = {
+    CRITERION: t("Kriteria", "Criterion"),
+    VALIDATION: t("Validasi", "Validation"),
+    VALIDATION_REPORT: t("Hasil SHACL", "SHACL Check"),
+    ASSERTED_FACT: t("Fakta Kasus", "Case Fact"),
+    DECISION_QUERY: t("Keputusan", "Decision"),
+    SWRL_RULE: t("Aturan SWRL", "SWRL Rule"),
+    OWL_AXIOM: t("Aksioma OWL", "OWL Axiom"),
+  };
+  return map[kind] || kind || "Node";
+}
+
+function humanizeProofDiagnostic(msg) {
+  const s = String(msg || "").trim();
+  if (!s) return "";
+  if (/query witness identifies selected supports/i.test(s)) {
+    return t("Didukung fakta kasus terpilih.", "Supported by selected case facts.");
+  }
+  if (/no decision query returned a witness/i.test(s)) {
+    return t("Belum ada fakta pendukung untuk kriteria ini.", "No supporting case facts matched this criterion.");
+  }
+  return s;
+}
+
+function formatProofRef(node) {
+  const ref = String(node.reference_id || "").trim();
+  if (!ref) return "";
+  if (node.kind === "VALIDATION_REPORT" && /^[0-9a-f-]{16,}:/i.test(ref)) {
+    return "";
+  }
+  return shortenProofUri(ref);
+}
+
+function filterProofExplorer(btn, mode) {
+  const card = btn.closest(".proof-explorer-card");
+  if (!card) return;
+  card.querySelectorAll(".proof-filter-btn").forEach(b => {
+    const active = b === btn;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  let shown = 0;
+  card.querySelectorAll(".proof-card").forEach(item => {
+    const grounded = item.dataset.grounded === "1";
+    const visible = mode === "all" || (mode === "grounded" ? grounded : !grounded);
+    item.classList.toggle("hidden", !visible);
+    if (visible) shown++;
+  });
+  const emptyEl = card.querySelector(".proof-filter-empty");
+  if (emptyEl) emptyEl.classList.toggle("hidden", shown > 0);
+}
+
 function renderProofTreeHtml(nodes, edges) {
   if (!nodes || !nodes.length) {
-    return `<div style="color:var(--muted);font-size:12px;">${t("Tidak ada graf dukungan rinci untuk temuan ini.", "No detailed support graph nodes recorded.")}</div>`;
+    return `<div style="color:var(--muted);font-size:12px;">${t("Belum ada rincian bukti untuk kriteria ini.", "No detailed proof nodes recorded.")}</div>`;
   }
   const byId = new Map(nodes.map(n => [n.id, n]));
   const childrenMap = new Map();
@@ -7013,17 +7619,42 @@ function renderProofTreeHtml(nodes, edges) {
     if (!n) return "";
     visited.add(nodeId);
     const kindCls = esc(n.kind || "NODE");
-    const refHtml = n.reference_id ? `<strong>${esc(n.reference_id)}</strong> ` : "";
-    const factHtml = n.fact ? `<span class="proof-fact-code">${esc(n.fact)}</span>` : "";
-    const rendHtml = n.rendering ? `<div class="proof-fact-code" style="color:var(--muted);margin-top:2px;">${esc(n.rendering)}</div>` : "";
-    const shapeHtml = n.shape_id ? `<span class="pill" style="margin-left:4px;">SHACL: ${esc(n.shape_id)}</span>` : "";
+    const kindTxt = proofKindLabel(n.kind);
+    const refClean = formatProofRef(n);
+    const refHtml = refClean ? `<strong style="font-size:11.5px;">${esc(refClean)}</strong> ` : "";
+    const factClean = n.fact ? shortenProofUri(n.fact) : "";
+    const factHtml = factClean ? `<span class="proof-fact-code">${esc(factClean)}</span>` : "";
+    const rendClean = n.rendering ? shortenProofUri(n.rendering) : "";
+    const rendHtml = rendClean && rendClean !== factClean
+      ? `<div class="proof-fact-code" style="color:var(--muted);margin-top:2px;">${esc(rendClean)}</div>` : "";
+    const shapeHtml = n.shape_id ? `<span class="pill" style="margin-left:4px;font-size:10.5px;">${esc(shortenProofUri(n.shape_id))}</span>` : "";
     const bindHtml = (n.bindings || []).length
-      ? `<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px;">${n.bindings.map(([k, v]) => `<span class="pill mono" style="font-size:10.5px;">?${esc(k)}=${esc(v)}</span>`).join("")}</div>`
+      ? `<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px;">${n.bindings.map(([k, v]) => `<span class="pill mono" style="font-size:10.5px;">${esc(k)}=${esc(shortenProofUri(v))}</span>`).join("")}</div>`
       : "";
-    const kids = (childrenMap.get(nodeId) || []).map(cid => renderNode(cid, depth + 1)).join("");
-    return `<div class="proof-node" style="margin-left:${depth * 14}px;">
-      <div><span class="proof-node-kind ${kindCls}">${kindCls}</span>${refHtml}${factHtml}${shapeHtml}</div>
-      ${rendHtml}${bindHtml}${kids}
+
+    const rawKids = (childrenMap.get(nodeId) || []).filter(cid => !visited.has(cid));
+    const factKids = [];
+    const otherKids = [];
+    for (const cid of rawKids) {
+      const child = byId.get(cid);
+      if (child && child.kind === "ASSERTED_FACT" && !(childrenMap.get(cid) || []).length) {
+        factKids.push(child);
+      } else {
+        otherKids.push(cid);
+      }
+    }
+    let factsListHtml = "";
+    if (factKids.length) {
+      factKids.forEach(fk => visited.add(fk.id));
+      factsListHtml = `<ul class="proof-facts-list">${factKids.map(fk => {
+        const line = shortenProofUri(fk.fact || fk.rendering || fk.reference_id || "");
+        return `<li>${esc(line)}</li>`;
+      }).join("")}</ul>`;
+    }
+    const kidsHtml = otherKids.map(cid => renderNode(cid, depth + 1)).join("");
+    return `<div class="proof-node" style="margin-left:${Math.min(depth, 4) * 12}px;">
+      <div><span class="proof-node-kind ${kindCls}">${esc(kindTxt)}</span>${refHtml}${factHtml}${shapeHtml}</div>
+      ${rendHtml}${bindHtml}${factsListHtml}${kidsHtml}
     </div>`;
   }
 
@@ -7034,67 +7665,74 @@ function renderProofExplorer(explanations, subtitle = "") {
   const list = explanations || [];
   if (!list.length) {
     return `<div class="card" style="margin-bottom:0;">
-      <h2>🧠 ${t("Jejak Penalaran Semantik (OWL 2 DL + HermiT + SWRL)", "Semantic Proof & Justification Explorer")}</h2>
-      <p style="margin:0;color:var(--muted);">${t("Belum ada jejak penalaran pada hasil ini (pastikan opsi sitasi/penjelasan aktif dan skema termasuk dalam cakupan penalaran).", "No proof traces available for this result.")}</p>
+      <h2 style="margin:0 0 6px;">${t("Jejak Penalaran", "Reasoning Trace")}</h2>
+      <p style="margin:0;color:var(--muted);">${t("Belum ada jejak penalaran pada hasil ini.", "No reasoning trace available for this result.")}</p>
     </div>`;
   }
   const groundedCount = list.filter(e => e.reaches_asserted_facts).length;
-  const allKinds = Array.from(new Set(list.flatMap(e => e.node_kinds || [])));
+  const ungroundedCount = list.length - groundedCount;
+  const defaultMode = (groundedCount > 0 && ungroundedCount > 0) ? "grounded" : "all";
+  const chevronSvg = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 
-  const cardsHtml = list.map((exp, idx) => {
-    const schemeTag = exp._scheme ? `<span class="pill accent">${esc(exp._scheme)}</span>` : "";
+  const cardsHtml = list.map((exp) => {
+    const isGrounded = Boolean(exp.reaches_asserted_facts);
+    const hiddenByDefault = defaultMode === "grounded" && !isGrounded;
+    const schemeShort = exp._scheme ? shortSchemeCode(exp._scheme) : "";
+    const schemeTag = schemeShort ? `<span class="proof-scheme-tag">${esc(schemeShort)}</span>` : "";
     const title = exp.policy_label || exp.policy_id;
-    const groundedPill = exp.reaches_asserted_facts
-      ? `<span class="pill ok">✓ ${t("Terbukti sampai Fakta Kasus", "Grounded in Asserted Facts")}</span>`
-      : `<span class="pill warn">${t("Bukti Parsial / Belum Lengkap", "Partial Support")}</span>`;
-    const kindsHtml = (exp.node_kinds || []).map(k => `<span class="proof-node-kind ${esc(k)}">${esc(k)}</span>`).join(" ");
-    const citsHtml = (exp.source_citations || []).map(c =>
-      c.url
-        ? `<a class="pill" href="${esc(c.url)}" target="_blank" rel="noopener">⚖️ ${esc(c.regulation_number || c.clause_id)} (${esc(c.clause_locator || "")}) &nearr;</a>`
-        : `<span class="pill">⚖️ ${esc(c.regulation_number || c.clause_id)}</span>`
-    ).join(" ");
-    const diagsHtml = (exp.diagnostics || []).length
-      ? `<div style="font-size:11.5px;color:var(--amber-text);margin-top:4px;">${exp.diagnostics.map(esc).join(" &middot; ")}</div>` : "";
+    const tone = statusTone(exp.status);
+    const badgeLabel = isGrounded && tone === "ok"
+      ? `✓ ${t("Terbukti", "Proven")}`
+      : isGrounded ? esc(statusLabel(exp.status)) : t("Perlu bukti", "Needs proof");
+    const badgeTone = isGrounded ? tone : "warn";
+    const citsHtml = (exp.source_citations || []).map(c => {
+      const reg = c.regulation_number || c.clause_id || "";
+      const locRaw = String(c.clause_locator || "").replace(/\s*\([^)]{22,}\)/g, "").trim();
+      const loc = locRaw.length > 36 ? locRaw.slice(0, 34) + "…" : locRaw;
+      const text = loc ? `${reg} · ${loc}` : reg;
+      return c.url
+        ? `<a class="pill" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(text)} &nearr;</a>`
+        : `<span class="pill">${esc(text)}</span>`;
+    }).join(" ");
+    const diagNotes = (exp.diagnostics || []).map(humanizeProofDiagnostic).filter(Boolean);
     const nodeCount = (exp.support_nodes || []).length;
-    const edgeCount = (exp.support_edges || []).length;
 
-    return `<div class="proof-card">
-      <div class="proof-card-head">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+    return `<details class="proof-card${hiddenByDefault ? " hidden" : ""}" data-grounded="${isGrounded ? "1" : "0"}">
+      <summary class="proof-card-summary">
+        <span class="proof-card-main">
           ${schemeTag}
-          <strong style="font-size:13.5px;color:var(--text);">${idx + 1}. ${esc(title)}</strong>
-          <span class="mono" style="font-size:11px;color:var(--muted);">(${esc(exp.policy_id)})</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span class="pill ${statusTone(exp.status)}">${esc(statusLabel(exp.status))}</span>
-          ${groundedPill}
-        </div>
-      </div>
-      <div class="proof-chain-row">
-        <strong>${t("Rantai Inferensi", "Inference Chain")}:</strong>
-        ${kindsHtml || `<span style="color:var(--muted);">—</span>`}
-      </div>
-      ${citsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">${citsHtml}</div>` : ""}
-      ${diagsHtml}
-      <details class="clean-accordion" style="margin-top:8px;">
-        <summary>🔍 ${t("Lihat Graf Bukti Teknis (SupportGraph OWL/SWRL/Fact)", "Inspect Technical SupportGraph (OWL/SWRL/Fact)")} — ${nodeCount} ${t("node", "nodes")}, ${edgeCount} ${t("edge", "edges")}</summary>
+          <span class="proof-card-title">${esc(title)}</span>
+        </span>
+        <span class="proof-card-right">
+          <span class="pill ${badgeTone}">${badgeLabel}</span>
+          <span class="proof-count-chip">${nodeCount} ${t("node", "nodes")}</span>
+          <span class="proof-chevron">${chevronSvg}</span>
+        </span>
+      </summary>
+      <div class="proof-card-body">
+        ${citsHtml ? `<div class="proof-meta-row"><div style="display:flex;flex-wrap:wrap;gap:5px;">${citsHtml}</div><span class="proof-tech-id">${esc(exp.policy_id || "")}</span></div>` : `<div class="proof-meta-row"><span class="proof-tech-id">${esc(exp.policy_id || "")}</span></div>`}
+        ${diagNotes.length ? `<p class="proof-note">${diagNotes.map(esc).join(" · ")}</p>` : ""}
         ${renderProofTreeHtml(exp.support_nodes || [], exp.support_edges || [])}
-      </details>
-    </div>`;
+      </div>
+    </details>`;
   }).join("");
 
-  return `<div class="card" style="margin-bottom:0;">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+  const filterBar = ungroundedCount > 0 ? `<div class="proof-filters" role="group" aria-label="${t("Filter bukti", "Filter proofs")}">
+    <button type="button" class="proof-filter-btn${defaultMode === "grounded" ? " active" : ""}" aria-pressed="${defaultMode === "grounded"}" onclick="filterProofExplorer(this,'grounded')">${t("Terbukti", "Proven")} (${groundedCount})</button>
+    <button type="button" class="proof-filter-btn" aria-pressed="false" onclick="filterProofExplorer(this,'partial')">${t("Perlu bukti", "Needs proof")} (${ungroundedCount})</button>
+    <button type="button" class="proof-filter-btn${defaultMode === "all" ? " active" : ""}" aria-pressed="${defaultMode === "all"}" onclick="filterProofExplorer(this,'all')">${t("Semua", "All")} (${list.length})</button>
+  </div>` : `<span class="pill ok">${groundedCount}/${list.length} ${t("Terbukti", "Proven")}</span>`;
+
+  return `<div class="card proof-explorer-card" style="margin-bottom:0;">
+    <div class="proof-toolbar">
       <div>
-        <h2 style="margin:0;">🧠 ${t("Jejak Penalaran & Bukti Keputusan (Proof Explorer)", "Semantic Proof & Justification Explorer")}</h2>
-        <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(subtitle || t("Setiap kesimpulan ditelusuri secara deterministik dari fakta input → aksioma OWL 2 DL / aturan SWRL → kebijakan → pasal PDF resmi.", "Every verdict is traced deterministically from input facts through OWL 2 DL / SWRL rules to official legal clauses."))}</div>
+        <h2 style="margin:0;">${t("Jejak Penalaran", "Reasoning Trace")}</h2>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(subtitle || t("Klik kriteria untuk melihat dasar hukum dan rincian bukti.", "Click any criterion to inspect its legal basis and evidence."))}</div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <span class="pill ok">${groundedCount}/${list.length} ${t("Terbukti", "Grounded")}</span>
-        <span class="pill info">${allKinds.length} ${t("Jenis Node", "Node Kinds")}</span>
-      </div>
+      ${filterBar}
     </div>
     ${cardsHtml}
+    <p class="proof-filter-empty hidden" style="margin:8px 0 0;color:var(--muted);font-size:12.5px;">${t("Tidak ada kriteria pada filter ini.", "No criteria in this filter.")}</p>
   </div>`;
 }
 
@@ -7652,6 +8290,7 @@ function populateWorksheetPartners(agrSlug, preferredPartner = null) {
   if (prev && allowed.has(prev)) sel.value = prev;
   else if (allowed.size === 1) sel.value = Array.from(allowed)[0];
   else sel.value = "";
+  if (sel._ctryCb) syncCountryComboboxInstance(sel._ctryCb);
 }
 
 function syncWorksheetWeightVisibility() {
@@ -8160,6 +8799,12 @@ function addRooMaterialRow(mat = {}) {
     allowHs6: true,
     placeholder: t("Pilih atau cari HS bahan baku...", "Select or search material HS..."),
   });
+  buildCountryCombobox(row.querySelector(".mat-country"), {
+    compact: true,
+    allowClear: true,
+    showBlankRow: true,
+    placeholder: t("Negara asal bahan...", "Material origin..."),
+  });
   row.querySelector(".mat-del").onclick = () => {
     cleanupInlineHsComboboxes(row);
     row.remove();
@@ -8326,7 +8971,7 @@ function renderRooResult(res) {
     <div class="report-tabs">
       <button type="button" class="report-tab-btn active" data-tab="roo_matrix" onclick="switchReportTab('roo_matrix')">${t("Hasil Uji RoO per FTA", "RoO Verdict Matrix")} (${schemes.length})</button>
       <button type="button" class="report-tab-btn" data-tab="roo_repairs" onclick="switchReportTab('roo_repairs')">${t("Diagnostik & Saran Perbaikan", "Repair Suggestions")} (${repairs.length})</button>
-      <button type="button" class="report-tab-btn" data-tab="roo_proof" onclick="switchReportTab('roo_proof')">${t("Jejak Penalaran (Proof)", "Proof Trace")} (${allExps.length})</button>
+      <button type="button" class="report-tab-btn" data-tab="roo_proof" onclick="switchReportTab('roo_proof')">${t("Jejak Penalaran", "Reasoning Trace")} (${allExps.length})</button>
       <button type="button" class="report-tab-btn" data-tab="roo_legal" onclick="switchReportTab('roo_legal')">${t("Dasar Hukum", "Legal Citations")} (${allCits.length})</button>
     </div>
 
@@ -8340,7 +8985,7 @@ function renderRooResult(res) {
       </div>
     </div>
     <div class="report-tab-panel hidden" data-panel="roo_repairs">${repairsHtml}</div>
-    <div class="report-tab-panel hidden" data-panel="roo_proof">${renderProofExplorer(allExps, t("Jejak pembuktian HermiT & SWRL untuk tiap kriteria WO/RVC/CTC/De Minimis/DV20.", "HermiT & SWRL proof trace for each origin criterion."))}</div>
+    <div class="report-tab-panel hidden" data-panel="roo_proof">${renderProofExplorer(allExps, t("Ringkasan bukti kriteria asal barang (WO, RVC, CTC, De Minimis).", "Rule evidence summary for origin criteria (WO, RVC, CTC, De Minimis)."))}</div>
     <div class="report-tab-panel hidden" data-panel="roo_legal">
       <div class="card" style="margin-bottom:0;">
         <h2>${t("Dasar Hukum Rules of Origin", "Rules of Origin Legal Citations")}</h2>
@@ -8495,7 +9140,7 @@ function renderTempImportResult(res) {
     <div class="report-tabs">
       <button type="button" class="report-tab-btn active" data-tab="temp_policies" onclick="switchReportTab('temp_policies')">${t("Evaluasi Kebijakan", "Policy Findings")} (${policies.length})</button>
       <button type="button" class="report-tab-btn" data-tab="temp_plan" onclick="switchReportTab('temp_plan')">${t("Rencana Ekspor Kembali", "Re-Export Plan")} (${planSteps.length})</button>
-      <button type="button" class="report-tab-btn" data-tab="temp_proof" onclick="switchReportTab('temp_proof')">${t("Jejak Penalaran (Proof)", "Proof Trace")} (${exps.length})</button>
+      <button type="button" class="report-tab-btn" data-tab="temp_proof" onclick="switchReportTab('temp_proof')">${t("Jejak Penalaran", "Reasoning Trace")} (${exps.length})</button>
       <button type="button" class="report-tab-btn" data-tab="temp_legal" onclick="switchReportTab('temp_legal')">${t("Dasar Hukum", "Legal Citations")} (${cits.length})</button>
     </div>
 
@@ -8509,7 +9154,7 @@ function renderTempImportResult(res) {
       </div>
     </div>
     <div class="report-tab-panel hidden" data-panel="temp_plan">${planHtml}</div>
-    <div class="report-tab-panel hidden" data-panel="temp_proof">${renderProofExplorer(exps, t("Jejak pembuktian SHACL + SPARQL + OWL atas 8 kebijakan Impor Sementara.", "SHACL + SPARQL + OWL proof trace across the 8 Temporary Import policies."))}</div>
+    <div class="report-tab-panel hidden" data-panel="temp_proof">${renderProofExplorer(exps, t("Ringkasan bukti kebijakan Impor Sementara.", "Rule evidence summary for Temporary Import policies."))}</div>
     <div class="report-tab-panel hidden" data-panel="temp_legal">
       <div class="card" style="margin-bottom:0;">
         <h2>${t("Peraturan Resmi Impor Sementara", "Temporary Import Official Regulations")}</h2>
@@ -8946,6 +9591,12 @@ function addCfMaterialRow(mat = {}) {
     compact: true,
     allowHs6: true,
     placeholder: t("Pilih atau cari HS bahan baku...", "Select or search material HS..."),
+  });
+  buildCountryCombobox(row.querySelector(".mat-country"), {
+    compact: true,
+    allowClear: true,
+    showBlankRow: true,
+    placeholder: t("Negara asal bahan...", "Material origin..."),
   });
   row.querySelector(".mat-del").onclick = () => {
     cleanupInlineHsComboboxes(row);
@@ -9427,7 +10078,7 @@ function applyTranslations() {
   $("btnLoadRunPreset").textContent = t("Isi contoh", "Load example");
   if ($("lblScrollTop")) $("lblScrollTop").textContent = t("Ke Atas", "Top");
 
-  $("resetTask").textContent = t("Atur ulang", "Reset");
+  $("resetTask").textContent = "Reset";
   $("reviewOrigin").textContent = t("Tinjau RVC & dokumen →", "Review RVC & documents →");
   $("lblScreenHeading").textContent = t("Cek Boleh Kirim & Izin", "Eligibility & permits");
   $("lblScreenSub").textContent = t("Pilih arah kirim dan kode HS untuk cek larangan dan izin.", "Pick direction and HS code to check bans and permits.");
@@ -9506,6 +10157,7 @@ function applyTranslations() {
 
   setMotion(MOTION);
   syncAllHsComboboxes();
+  syncAllCountryComboboxes();
   renderCheckboxGrids();
   renderTaskHub();
   updateTaskContextBar();
@@ -10134,6 +10786,7 @@ async function init() {
     if (partner && partner !== "wsPartnerCountry") $(partner).prepend(new Option("—", ""));
   }
   mountAllHsComboboxes();
+  mountAllCountryComboboxes();
   for (const id of new Set(Object.values(TASK_FIELDS).map(f => f.hs).filter(Boolean))) {
     $(id).addEventListener("input", ev => {
       const code = ev.target.value.trim();
@@ -10228,9 +10881,21 @@ async function init() {
       const inPanel = ACTIVE_HS_CB.panel.contains(ev.target) || path.includes(ACTIVE_HS_CB.panel);
       if (!inWrap && !inPanel) closeHsCombobox(ACTIVE_HS_CB, false);
     }
+    if (ACTIVE_CTRY_CB) {
+      const path = ev.composedPath ? ev.composedPath() : [];
+      const inWrap = ACTIVE_CTRY_CB.wrap.contains(ev.target) || path.includes(ACTIVE_CTRY_CB.wrap);
+      const inPanel = ACTIVE_CTRY_CB.panel.contains(ev.target) || path.includes(ACTIVE_CTRY_CB.panel);
+      if (!inWrap && !inPanel) closeCountryCombobox(ACTIVE_CTRY_CB, false);
+    }
   });
-  window.addEventListener("resize", () => { if (ACTIVE_HS_CB) positionHsComboboxPanel(ACTIVE_HS_CB); });
-  window.addEventListener("scroll", () => { if (ACTIVE_HS_CB) positionHsComboboxPanel(ACTIVE_HS_CB); }, true);
+  window.addEventListener("resize", () => {
+    if (ACTIVE_HS_CB) positionHsComboboxPanel(ACTIVE_HS_CB);
+    if (ACTIVE_CTRY_CB) positionCountryComboboxPanel(ACTIVE_CTRY_CB);
+  });
+  window.addEventListener("scroll", () => {
+    if (ACTIVE_HS_CB) positionHsComboboxPanel(ACTIVE_HS_CB);
+    if (ACTIVE_CTRY_CB) positionCountryComboboxPanel(ACTIVE_CTRY_CB);
+  }, true);
   document.addEventListener("keydown", (ev) => {
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
       ev.preventDefault();
@@ -10238,7 +10903,10 @@ async function init() {
       return;
     }
     if (ev.key === "Escape") {
-      if (ACTIVE_HS_CB) {
+      if (ACTIVE_CTRY_CB) {
+        ev.preventDefault();
+        closeCountryCombobox(ACTIVE_CTRY_CB, true);
+      } else if (ACTIVE_HS_CB) {
         ev.preventDefault();
         closeHsCombobox(ACTIVE_HS_CB, true);
       } else if ($("docPreviewModal")?.classList.contains("open")) {
