@@ -117,6 +117,19 @@ def test_workbench_html_health_catalog_and_regulations(client):
     assert "KB PlanningEngine" not in home.text
     assert "Simulasi Counterfactual Diblokir" not in home.text
     assert "Hasil SHACL" not in home.text
+    assert "pill-cite" in home.text
+    assert "req-star" in home.text
+    assert "formatCitationRegulation" in home.text
+    assert "getCriterionActionGuidance" in home.text
+    assert "openDocTemplateFromBasis" in home.text
+    assert "pill-wrap" in home.text
+    assert "pill-stack" in home.text
+    assert "hub-recent-verdict" in home.text
+    assert "hdr-btn danger" in home.text
+    assert "logoutConfirmModal" in home.text
+    assert "openLogoutConfirmModal" in home.text
+    assert 'id="wsCurrencyList"' not in home.text
+    assert "tg-currency-select" in home.text
 
     health = client.get("/api/v1/health")
     assert health.status_code == 200

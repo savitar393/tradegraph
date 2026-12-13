@@ -285,31 +285,30 @@
     align-items: center;
     flex-shrink: 0;
     cursor: pointer;
-    border-radius: 10px;
-    padding-right: 4px;
-    transition: opacity .2s ease;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 0 4px 0 0;
+    transition: opacity .18s ease;
   }
-  .brand:hover { opacity: 0.92; }
+  .brand:hover { opacity: 0.88; }
   .brand-name {
     margin: 0;
-    width: 164px;
-    height: 52px;
-    position: relative;
-    overflow: hidden;
-    display: block;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
   }
   .brand-logo-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transform: scale(1.12);
+    height: 40px;
+    width: auto;
+    display: block;
+    object-fit: contain;
     pointer-events: none;
     user-select: none;
   }
-  .brand-logo-light { display: block; mix-blend-mode: multiply; }
+  .brand-logo-light { display: block; }
   .brand-logo-dark { display: none; }
   [data-theme="dark"] .brand-logo-light { display: none; }
   [data-theme="dark"] .brand-logo-dark { display: block; }
@@ -568,6 +567,26 @@
     border-color: transparent;
     color: #fff;
   }
+  .hdr-btn.danger {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+  }
+  .hdr-btn.danger:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+  }
+  [data-theme="dark"] .hdr-btn.danger {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(248, 113, 113, 0.42);
+    color: #fca5a5;
+  }
+  [data-theme="dark"] .hdr-btn.danger:hover {
+    background: #dc2626;
+    border-color: #ef4444;
+    color: #ffffff;
+  }
 
   .lang-group {
     display: inline-flex;
@@ -592,8 +611,8 @@
   }
 
   @media (max-width: 420px) {
-    .brand-name { width: 42px; height: 42px; }
-    .brand-logo-img { object-position: left center; transform: scale(1.25); }
+    .brand-name { width: 38px; height: 38px; overflow: hidden; }
+    .brand-logo-img { height: 38px; width: auto; max-width: none; }
   }
   @media (max-width: 780px) {
     .topbar-inner { flex-wrap: wrap; padding: 8px 14px; gap: 8px 10px; }
@@ -1134,6 +1153,141 @@
     box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
   }
 
+  /* Branded Currency Picker (Customizable Select with graceful native fallback) */
+  select.tg-currency-select {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  @supports (appearance: base-select) {
+    select.tg-currency-select,
+    select.tg-currency-select::picker(select) {
+      appearance: base-select;
+    }
+    select.tg-currency-select {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      height: 39px;
+      padding: 0 10px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      color: var(--text);
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    select.tg-currency-select:hover {
+      border-color: var(--accent-bright);
+    }
+    select.tg-currency-select::picker-icon {
+      color: var(--muted);
+      font-size: 11px;
+      transition: transform .18s ease, color .15s ease;
+    }
+    select.tg-currency-select:open::picker-icon {
+      transform: rotate(180deg);
+      color: var(--accent-bright);
+    }
+    select.tg-currency-select selectedcontent {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    select.tg-currency-select selectedcontent .ccy-sep,
+    select.tg-currency-select selectedcontent .ccy-name {
+      display: none;
+    }
+    select.tg-currency-select::picker(select) {
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 6px;
+      margin-top: 6px;
+      min-width: max(anchor-size(width), 232px);
+      max-height: 280px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      box-shadow: var(--shadow-lg);
+      color: var(--text);
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .16s ease, transform .18s var(--ease-fluid), overlay .16s allow-discrete, display .16s allow-discrete;
+    }
+    select.tg-currency-select option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color .12s ease;
+    }
+    select.tg-currency-select option .ccy-sep {
+      display: none;
+    }
+    select.tg-currency-select option:hover,
+    select.tg-currency-select option:focus-visible {
+      background: var(--panel-2);
+    }
+    select.tg-currency-select option:checked {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+    select.tg-currency-select option::checkmark {
+      color: var(--accent-bright);
+      font-size: 12px;
+      margin-right: 2px;
+    }
+    .ccy-sym {
+      min-width: 26px;
+      height: 21px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font: 700 10.5px/1 var(--mono);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    select.tg-currency-select option:checked .ccy-sym {
+      background: var(--panel);
+      border-color: var(--accent-border);
+    }
+    .ccy-code {
+      font: 700 12.5px/1 var(--mono);
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    select.tg-currency-select option:checked .ccy-code {
+      color: var(--accent-text);
+    }
+    .ccy-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: auto;
+      padding-left: 10px;
+      white-space: nowrap;
+    }
+    :root[data-motion="reduced"] select.tg-currency-select::picker(select),
+    :root[data-motion="reduced"] select.tg-currency-select::picker-icon {
+      transition: none !important;
+    }
+  }
+  @starting-style {
+    select.tg-currency-select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
   /* Status Pills */
   .pill {
     display: inline-flex;
@@ -1154,6 +1308,22 @@
   .pill.danger { background: var(--red-soft); border-color: var(--red-border); color: var(--red-text); }
   .pill.info { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
   .pill.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+  .pill.pill-wrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    height: auto;
+    line-height: 1.35;
+    padding: 4px 10px;
+    border-radius: 10px;
+    text-align: left;
+  }
+  .pill-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
 
   /* Checkboxes */
   .check-grid {
@@ -1585,9 +1755,76 @@
     font-weight: 700;
     color: var(--text);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 4px 8px;
+    line-height: 1.35;
+  }
+  .doc-field-label-text {
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+  .doc-field-tags {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .req-star {
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .doc-cits-wrap {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
     gap: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .doc-cits-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .pill-cite {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    height: auto;
+    line-height: 1.4;
+    padding: 5px 11px;
+    border-radius: 10px;
+    text-align: left;
+  }
+  .proof-guidance-box {
+    margin-top: 9px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .proof-guidance-need {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--text);
+  }
+  .proof-guidance-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .proof-guidance-note {
+    font-size: 11.5px;
+    color: var(--muted);
   }
   .doc-kb-tag {
     font-size: 10px;
@@ -2186,13 +2423,70 @@
   .auth-brand-logo {
     display: inline-flex;
     align-items: center;
-    padding: 3px 10px 3px 4px;
-    border-radius: 11px;
-    background: #152535;
-    border: 1px solid rgba(148, 185, 210, 0.2);
     width: fit-content;
+    background: transparent;
   }
-  .auth-brand-logo img { height: 42px; width: auto; display: block; }
+  .auth-brand-logo img { height: 42px; width: auto; display: block; object-fit: contain; }
+  .confirm-modal {
+    width: min(410px, 100%);
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(10px) scale(0.985);
+    transition: transform .22s var(--ease-fluid);
+  }
+  .modal-backdrop.open .confirm-modal { transform: translateY(0) scale(1); }
+  .confirm-modal-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .confirm-modal-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--red-soft);
+    border: 1px solid var(--red-border);
+    color: var(--red-text);
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .confirm-modal-ico svg { width: 18px; height: 18px; }
+  .confirm-modal-title {
+    margin: 0;
+    font: 700 16px/1.3 var(--font-display);
+    color: var(--text);
+  }
+  .confirm-modal-body {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .confirm-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-danger-solid {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .btn-danger-solid:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+  }
   .auth-brand-copy h3 {
     margin: 16px 0 6px;
     font: 700 19px/1.25 var(--font-display);
@@ -2259,7 +2553,7 @@
     margin-bottom: 16px;
   }
   .auth-mobile-brand { display: none; margin-bottom: 10px; }
-  .auth-mobile-brand img { height: 24px; width: auto; }
+  .auth-mobile-brand img { height: 32px; width: auto; object-fit: contain; }
   .auth-form-head h2 {
     margin: 0;
     font: 700 20px/1.25 var(--font-display);
@@ -2479,6 +2773,8 @@
     border-radius: 13px;
     padding: 12px 13px;
     background: var(--panel);
+    min-width: 0;
+    overflow: hidden;
     transition: border-color .16s ease, box-shadow .16s ease;
   }
   .history-card:hover {
@@ -2641,8 +2937,24 @@
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    height: 100%;
     transition: border-color .18s ease, transform .18s var(--ease-fluid), box-shadow .18s ease;
+  }
+  .hub-recent-title {
+    font: 700 13px/1.35 var(--font-display);
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .hub-recent-verdict {
+    margin-top: auto;
+    align-self: flex-start;
   }
   .hub-recent-card:hover {
     border-color: var(--accent-bright);
@@ -3269,7 +3581,7 @@
           <span class="role-badge user hidden" id="userRoleBadge">ADMIN</span>
         </div>
         <button type="button" class="hidden" id="btnSwitchAccount" aria-hidden="true"></button>
-        <button type="button" class="hdr-btn" id="btnLogout" title="Keluar">Keluar</button>
+        <button type="button" class="hdr-btn danger" id="btnLogout" title="Keluar">Keluar</button>
       </div>
 
       <div class="lang-group" role="group" aria-label="Language">
@@ -3493,16 +3805,21 @@
             </div>
             <div class="field">
               <label for="wsCurrency" id="lblWsCurrency">Mata Uang</label>
-              <input type="text" id="wsCurrency" list="wsCurrencyList" maxlength="3" value="USD" placeholder="USD" style="text-transform:uppercase;" />
-              <datalist id="wsCurrencyList">
-                <option value="USD">USD</option>
-                <option value="SGD">SGD</option>
-                <option value="MYR">MYR</option>
-                <option value="THB">THB</option>
-                <option value="IDR">IDR</option>
-                <option value="EUR">EUR</option>
-                <option value="JPY">JPY</option>
-              </datalist>
+              <select id="wsCurrency" name="currency" class="tg-currency-select">
+                <button type="button"><selectedcontent></selectedcontent></button>
+                <option value="USD" selected><span class="ccy-sym" aria-hidden="true">$</span> <span class="ccy-code">USD</span><span class="ccy-sep"> · </span><span class="ccy-name">Dolar AS</span></option>
+                <option value="IDR"><span class="ccy-sym" aria-hidden="true">Rp</span> <span class="ccy-code">IDR</span><span class="ccy-sep"> · </span><span class="ccy-name">Rupiah Indonesia</span></option>
+                <option value="SGD"><span class="ccy-sym" aria-hidden="true">S$</span> <span class="ccy-code">SGD</span><span class="ccy-sep"> · </span><span class="ccy-name">Dolar Singapura</span></option>
+                <option value="MYR"><span class="ccy-sym" aria-hidden="true">RM</span> <span class="ccy-code">MYR</span><span class="ccy-sep"> · </span><span class="ccy-name">Ringgit Malaysia</span></option>
+                <option value="THB"><span class="ccy-sym" aria-hidden="true">฿</span> <span class="ccy-code">THB</span><span class="ccy-sep"> · </span><span class="ccy-name">Baht Thailand</span></option>
+                <option value="JPY"><span class="ccy-sym" aria-hidden="true">¥</span> <span class="ccy-code">JPY</span><span class="ccy-sep"> · </span><span class="ccy-name">Yen Jepang</span></option>
+                <option value="CNY"><span class="ccy-sym" aria-hidden="true">CN¥</span> <span class="ccy-code">CNY</span><span class="ccy-sep"> · </span><span class="ccy-name">Yuan Tiongkok</span></option>
+                <option value="KRW"><span class="ccy-sym" aria-hidden="true">₩</span> <span class="ccy-code">KRW</span><span class="ccy-sep"> · </span><span class="ccy-name">Won Korea</span></option>
+                <option value="AUD"><span class="ccy-sym" aria-hidden="true">A$</span> <span class="ccy-code">AUD</span><span class="ccy-sep"> · </span><span class="ccy-name">Dolar Australia</span></option>
+                <option value="EUR"><span class="ccy-sym" aria-hidden="true">€</span> <span class="ccy-code">EUR</span><span class="ccy-sep"> · </span><span class="ccy-name">Euro</span></option>
+                <option value="GBP"><span class="ccy-sym" aria-hidden="true">£</span> <span class="ccy-code">GBP</span><span class="ccy-sep"> · </span><span class="ccy-name">Poundsterling</span></option>
+                <option value="HKD"><span class="ccy-sym" aria-hidden="true">HK$</span> <span class="ccy-code">HKD</span><span class="ccy-sep"> · </span><span class="ccy-name">Dolar Hong Kong</span></option>
+              </select>
             </div>
             <div class="field">
               <label for="wsFob" id="lblWsFob">Nilai FOB Batch</label>
@@ -4285,6 +4602,25 @@
       </div>
     </div>
   </section>
+</div>
+
+<!-- LOGOUT CONFIRMATION DIALOG -->
+<div class="modal-backdrop" id="logoutConfirmModal" role="alertdialog" aria-modal="true" aria-labelledby="logoutConfirmTitle" aria-describedby="logoutConfirmDesc" onclick="if(event.target===this) closeLogoutConfirmModal()">
+  <div class="confirm-modal">
+    <div class="confirm-modal-head">
+      <span class="confirm-modal-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </span>
+      <div style="min-width:0;">
+        <h3 class="confirm-modal-title" id="logoutConfirmTitle">Keluar dari akun?</h3>
+        <p class="confirm-modal-body" id="logoutConfirmDesc">Sesi Anda akan diakhiri. Riwayat analisis dan kasus tersimpan tetap aman di akun Anda.</p>
+      </div>
+    </div>
+    <div class="confirm-modal-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="btnCancelLogout">Batal</button>
+      <button type="button" class="btn btn-danger-solid btn-sm" id="btnConfirmLogout">Ya, Keluar</button>
+    </div>
+  </div>
 </div>
 
 <!-- EDITORIAL SPLIT-PANEL LOGIN & REGISTER MODAL -->
@@ -5237,6 +5573,39 @@ async function submitRegister(ev) {
   }
 }
 
+function openLogoutConfirmModal() {
+  const modal = $("logoutConfirmModal");
+  if (!modal) { logoutUser(); return; }
+  const userLabel = CURRENT_USER?.name || CURRENT_USER?.email || "";
+  if ($("logoutConfirmTitle")) {
+    $("logoutConfirmTitle").textContent = t("Keluar dari akun?", "Sign out of your account?");
+  }
+  if ($("logoutConfirmDesc")) {
+    $("logoutConfirmDesc").textContent = userLabel
+      ? t(`Sesi untuk ${userLabel} akan diakhiri. Riwayat analisis dan kasus tersimpan tetap aman di akun Anda.`, `Your session for ${userLabel} will end. Saved cases and analysis history remain safely stored in your account.`)
+      : t("Sesi Anda akan diakhiri. Riwayat analisis dan kasus tersimpan tetap aman di akun Anda.", "Your session will end. Saved cases and analysis history remain safely stored in your account.");
+  }
+  if ($("btnCancelLogout")) $("btnCancelLogout").textContent = t("Batal", "Cancel");
+  if ($("btnConfirmLogout")) $("btnConfirmLogout").textContent = t("Ya, Keluar", "Yes, Sign Out");
+  modal.classList.add("open");
+  requestAnimationFrame(() => $("btnCancelLogout")?.focus());
+}
+
+function closeLogoutConfirmModal() {
+  $("logoutConfirmModal")?.classList.remove("open");
+}
+
+async function confirmLogoutUser() {
+  const btn = $("btnConfirmLogout");
+  if (btn) btn.disabled = true;
+  try {
+    await logoutUser();
+  } finally {
+    if (btn) btn.disabled = false;
+    closeLogoutConfirmModal();
+  }
+}
+
 async function logoutUser() {
   try {
     await fetch("/api/v1/auth/logout", { method: "POST", headers: authHeaders() });
@@ -5643,7 +6012,7 @@ function renderHistoryList() {
   listEl.innerHTML = filtered.map(r => {
     const isEditing = EDITING_RECORD_ID === r.id;
     const flag = r.partner_country ? countryFlagHtml(r.partner_country, "sm") : "";
-    const tone = ["ok", "warn", "prohibited", "info"].includes(r.verdict_tone) ? r.verdict_tone : "info";
+    const tone = r.verdict_tone === "prohibited" ? "danger" : (["ok", "warn", "danger", "info"].includes(r.verdict_tone) ? r.verdict_tone : "info");
     return `<article class="history-card${r.saved ? " is-saved" : ""}">
       <div class="history-card-top">
         <div class="history-card-tags">
@@ -5654,7 +6023,7 @@ function renderHistoryList() {
         <span class="history-card-time">${esc(formatRelativeTime(r.updated_at))}</span>
       </div>
       <h3 class="history-card-title">${esc(r.title)}</h3>
-      ${r.verdict_label ? `<div style="margin-bottom:6px;"><span class="pill ${tone}">${esc(r.verdict_label)}</span></div>` : ""}
+      ${r.verdict_label ? `<div style="margin-bottom:6px;"><span class="pill pill-wrap ${tone}">${esc(r.verdict_label)}</span></div>` : ""}
       ${r.summary && r.summary !== r.verdict_label ? `<p class="history-card-summary">${esc(r.summary)}</p>` : ""}
       ${r.note && !isEditing ? `<div class="history-card-note">${esc(r.note)}</div>` : ""}
       ${isEditing ? `<div class="history-edit-box">
@@ -5687,19 +6056,22 @@ function renderHubRecentStripHtml() {
         <button type="button" class="btn btn-secondary btn-sm" onclick="openHistoryDrawer()">${t("Lihat semua", "View all")} (${USER_RECORDS_COUNTS.total || USER_RECORDS.length})</button>
       </div>
       <div class="hub-recent-grid">
-        ${top3.map(r => `
+        ${top3.map(r => {
+          const tone = r.verdict_tone === "prohibited" ? "danger" : (["ok", "warn", "danger", "info"].includes(r.verdict_tone) ? r.verdict_tone : "info");
+          return `
           <button type="button" class="hub-recent-card" onclick="loadUserRecordIntoWorkspace('${esc(r.id)}')">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;">
-              <div style="display:flex;align-items:center;gap:5px;min-width:0;">
-                <span class="pill accent">${esc(recordTaskShortLabel(r.task_mode))}</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:0;">
+              <div style="display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;">
+                <span class="pill accent" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;">${esc(recordTaskShortLabel(r.task_mode))}</span>
                 ${r.partner_country ? countryFlagHtml(r.partner_country, "sm") : ""}
               </div>
               <span class="history-card-time">${esc(formatRelativeTime(r.updated_at))}</span>
             </div>
-            <div style="font:700 13px/1.35 var(--font-display);color:var(--text);">${esc(r.title)}</div>
-            ${r.verdict_label ? `<span class="pill ${esc(r.verdict_tone || "info")}" style="width:fit-content;">${esc(r.verdict_label)}</span>` : ""}
+            <div class="hub-recent-title">${esc(r.title)}</div>
+            ${r.verdict_label ? `<span class="pill pill-wrap hub-recent-verdict ${tone}">${esc(r.verdict_label)}</span>` : ""}
           </button>
-        `).join("")}
+        `;
+        }).join("")}
       </div>
     </div>
   `;
@@ -7493,10 +7865,16 @@ function renderDocPrepWorkspace() {
           const control = isLong
             ? `<textarea id="${esc(inputId)}" rows="2" class="${missCls}" placeholder="${esc(f.placeholder || "")}" oninput="onDocFieldInput(${safeIdx}, '${esc(f.key)}', this.value)">${esc(curVal)}</textarea>`
             : `<input id="${esc(inputId)}" type="${f.input_kind === "date" ? "date" : "text"}" class="${missCls}" value="${esc(curVal)}" placeholder="${esc(f.placeholder || "")}" oninput="onDocFieldInput(${safeIdx}, '${esc(f.key)}', this.value)" />`;
+          const labelParts = String(f.label || "").trim().split(/\s+/);
+          const lastWord = labelParts.pop() || "";
+          const leadWords = labelParts.join(" ");
+          const labelHtml = f.required
+            ? `${leadWords ? `${esc(leadWords)} ` : ""}<span style="white-space:nowrap;">${esc(lastWord)}&nbsp;<span class="req-star" aria-hidden="true">*</span></span>`
+            : esc(f.label);
           return `<div class="doc-field-item ${isLong ? "full-span" : ""}">
             <label class="doc-field-label" for="${esc(inputId)}">
-              <span>${esc(f.label)}${f.required ? ' <span style="color:var(--red);">*</span>' : ""}</span>
-              <span style="display:inline-flex;gap:4px;">
+              <span class="doc-field-label-text">${labelHtml}</span>
+              <span class="doc-field-tags">
                 ${isAuto ? `<span class="doc-kb-tag">${t("Otomatis", "Auto-filled")}</span>` : ""}
                 ${isShared && docs.length > 1 ? `<span class="doc-sync-tag" title="${t("Tersinkron ke semua dokumen", "Synced across all documents")}">⇄ ${t("Sinkron", "Sync")}</span>` : ""}
               </span>
@@ -7509,24 +7887,29 @@ function renderDocPrepWorkspace() {
   `).join("");
 
   const citsHtml = (doc.citations || []).length
-    ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);">
+    ? `<div class="doc-cits-wrap">
         <strong>${t("Dasar Hukum Template", "Template Legal Basis")}:</strong>
-        ${doc.citations.map(c => c.url
-          ? `<a class="pill" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.regulation_number || c.clause_id)} (${esc(c.clause_locator || "")}) &nearr;</a>`
-          : `<span class="pill">${esc(c.regulation_number || c.clause_id)}</span>`
-        ).join("")}
+        <div class="doc-cits-list">
+          ${doc.citations.map(c => {
+            const reg = formatCitationRegulation(c);
+            const loc = c.clause_locator ? ` (${c.clause_locator})` : "";
+            return c.url
+              ? `<a class="pill pill-cite" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(reg)}${esc(loc)} &nearr;</a>`
+              : `<span class="pill pill-cite">${esc(reg)}${esc(loc)}</span>`;
+          }).join("")}
+        </div>
       </div>` : "";
 
   container.innerHTML = `
     <div class="card" style="margin-bottom:0;">
       <div class="doc-prep-header">
         <div>
-          <h2 style="margin:0;">📝 ${t("Generator Draf Dokumen Syarat", "Compliance Document Draft Generator")} (${docs.length} ${t("Dokumen", "Documents")})</h2>
+          <h2 style="margin:0;">${t("Generator Draf Dokumen Syarat", "Compliance Document Draft Generator")} (${docs.length} ${t("Dokumen", "Documents")})</h2>
           <div style="font-size:12px;color:var(--muted);margin-top:3px;">
-            ${t("Data HS, FTA, tarif & pajak sudah terisi otomatis dari hasil rekomendasi. Lengkapi kolom perusahaan & pengiriman (kolom bertanda ⇄ otomatis disinkronkan ke seluruh dokumen), lalu unduh draf Word (.docx).", "HS code, FTA scheme, duty & tax summary are auto-filled from your recommendation. Complete company & shipment details (⇄ fields sync across all documents), then download ready-to-use .docx drafts.")}
+            ${t("Data HS, FTA, tarif, dan pajak sudah terisi otomatis. Lengkapi kolom perusahaan & pengiriman (tanda ⇄ tersinkron otomatis ke semua dokumen), lalu unduh Word (.docx).", "HS code, FTA scheme, and tax details are auto-filled. Complete company & shipment fields (⇄ syncs across all documents), then download ready .docx drafts.")}
           </div>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="btnDocBundleZip" onclick="downloadAllDocumentsZip()">📦 ${t("Unduh Semua (.zip)", "Download All (.zip)")}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnDocBundleZip" onclick="downloadAllDocumentsZip()">${t("Unduh Semua (.zip)", "Download All (.zip)")}</button>
       </div>
 
       <div class="doc-pills">${pillsHtml}</div>
@@ -7692,7 +8075,15 @@ function renderCitationRow(c) {
 
 function renderLartasCard(lartas) {
   const tone = statusTone(lartas.status);
-  const rulesHtml = (lartas.rules || []).length ? `
+  const rules = lartas.rules || [];
+  const missingBorderSet = new Set(lartas.missing_border_docs || []);
+  const missingPostSet = new Set(lartas.missing_post_border_docs || []);
+  const badgeLabel = lartas.status === "CLEAR"
+    ? (rules.length
+        ? t("Izin Terpenuhi · Siap Rilis", "Permits Met · Ready to Release")
+        : t("Bebas Izin Lartas", "No Permit Required"))
+    : statusLabel(lartas.status);
+  const rulesHtml = rules.length ? `
     <table>
       <thead><tr>
         <th>${t("Kelompok Barang", "Commodity Group")}</th>
@@ -7701,10 +8092,17 @@ function renderLartasCard(lartas) {
         <th>${t("Dasar Peraturan", "Regulation")}</th>
       </tr></thead>
       <tbody>
-        ${lartas.rules.map(r => `<tr>
+        ${rules.map(r => `<tr>
           <td><strong>${esc(r.commodity_group || r.rule_id)}</strong></td>
           <td><span class="pill ${statusTone(r.supervision_mode === "PROHIBITED" ? "PROHIBITED" : (r.supervision_mode === "BORDER" ? "BORDER_BLOCKED" : "POST_BORDER_PENDING"))}">${esc(statusLabel(r.supervision_mode))}</span></td>
-          <td>${r.prohibited ? `<span class="pill danger">${t("DILARANG IMPOR", "IMPORT BANNED")}</span>` : (r.required_docs || []).map(d => `<span class="pill" title="${esc(docSub(d, r.required_doc_labels?.[d]))}">${esc(docName(d, r.required_doc_labels?.[d]))}</span>`).join(" ")}</td>
+          <td><div class="pill-stack">${r.prohibited ? `<span class="pill danger">${t("DILARANG IMPOR", "IMPORT BANNED")}</span>` : (r.required_docs || []).map(d => {
+            const isMissBorder = missingBorderSet.has(d);
+            const isMissPost = missingPostSet.has(d);
+            const docTone = isMissBorder ? "danger" : (isMissPost ? "warn" : "ok");
+            const prefix = (!isMissBorder && !isMissPost) ? "✓ " : "";
+            const stateHint = isMissBorder ? t("Belum dilampirkan (Border)", "Missing (Border)") : (isMissPost ? t("Belum dilampirkan (Post-Border)", "Missing (Post-Border)") : t("Sudah terpenuhi", "Provided"));
+            return `<span class="pill ${docTone}" title="${esc(stateHint + " — " + docSub(d, r.required_doc_labels?.[d]))}">${prefix}${esc(docName(d, r.required_doc_labels?.[d]))}</span>`;
+          }).join("")}</div></td>
           <td>${r.citation?.url ? `<a href="${esc(r.citation.url)}" target="_blank" rel="noopener">${esc(r.citation.regulation_number || r.source_clause)} &nearr;</a>` : esc(r.citation?.regulation_number || r.source_clause || "—")}</td>
         </tr>`).join("")}
       </tbody>
@@ -7718,7 +8116,7 @@ function renderLartasCard(lartas) {
   return `<div class="card" style="margin-bottom:0;">
     <h2>
       <span>${t("Syarat Perizinan Impor (Lartas Kemendag & BPOM)", "Import Permit Requirements (Lartas)")}</span>
-      <span class="pill ${tone}">${esc(statusLabel(lartas.status))}</span>
+      <span class="pill ${tone}">${esc(badgeLabel)}</span>
     </h2>
     ${missingHtml ? `<div style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;">${missingHtml}</div>` : ""}
     ${rulesHtml}
@@ -8110,7 +8508,14 @@ function renderExportDutyCard(bk) {
 
 function renderExportLartasCard(el) {
   const tone = statusTone(el.status);
-  const rulesHtml = (el.rules || []).length ? `
+  const rules = el.rules || [];
+  const missingSet = new Set(el.missing_docs || []);
+  const badgeLabel = ["CLEAR", "EXPORT_READY", "UNRESTRICTED"].includes(el.status)
+    ? (rules.length
+        ? t("Izin Terpenuhi · Siap Ekspor", "Permits Met · Ready to Export")
+        : t("Bebas Izin Ekspor", "No Export Permit Required"))
+    : statusLabel(el.status);
+  const rulesHtml = rules.length ? `
     <table>
       <thead><tr>
         <th>${t("Kelompok Komoditas", "Commodity Group")}</th>
@@ -8119,10 +8524,15 @@ function renderExportLartasCard(el) {
         <th>${t("Peraturan", "Regulation")}</th>
       </tr></thead>
       <tbody>
-        ${el.rules.map(r => `<tr>
+        ${rules.map(r => `<tr>
           <td><strong>${esc(r.commodity_group || r.rule_id)}</strong></td>
           <td><span class="pill ${statusTone(r.prohibited ? "PROHIBITED_EXPORT" : "RESTRICTED_EXPORT")}">${esc(statusLabel(r.supervision_mode))}</span></td>
-          <td>${r.prohibited ? `<span class="pill danger">${t("DILARANG EKSPOR", "EXPORT BANNED")}</span>` : (r.required_docs || []).map(d => `<span class="pill" title="${esc(docSub(d, r.required_doc_labels?.[d]))}">${esc(docName(d, r.required_doc_labels?.[d]))}</span>`).join(" ")}</td>
+          <td><div class="pill-stack">${r.prohibited ? `<span class="pill danger">${t("DILARANG EKSPOR", "EXPORT BANNED")}</span>` : (r.required_docs || []).map(d => {
+            const isMiss = missingSet.has(d);
+            const docTone = isMiss ? (d === "pebDeclaration" ? "warn" : "danger") : "ok";
+            const prefix = isMiss ? "" : "✓ ";
+            return `<span class="pill ${docTone}" title="${esc(docSub(d, r.required_doc_labels?.[d]))}">${prefix}${esc(docName(d, r.required_doc_labels?.[d]))}</span>`;
+          }).join("")}</div></td>
           <td>${r.citation?.url ? `<a href="${esc(r.citation.url)}" target="_blank" rel="noopener">${esc(r.citation.regulation_number || r.source_clause)} &nearr;</a>` : esc(r.citation?.regulation_number || r.source_clause || "—")}</td>
         </tr>`).join("")}
       </tbody>
@@ -8135,7 +8545,7 @@ function renderExportLartasCard(el) {
   return `<div class="card" style="margin-bottom:0;">
     <h2>
       <span>${t("Syarat Perizinan Ekspor (Kemendag & PEB Bea Cukai)", "Export Permit & PEB Requirements")}</span>
-      <span class="pill ${tone}">${esc(statusLabel(el.status))}</span>
+      <span class="pill ${tone}">${esc(badgeLabel)}</span>
     </h2>
     ${missingHtml ? `<div style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;">${missingHtml}</div>` : ""}
     ${rulesHtml}
@@ -8870,6 +9280,235 @@ function renderProofTreeHtml(nodes, edges, policyId = "") {
   return `${businessHtml}${adminTraceHtml}`;
 }
 
+function formatCitationRegulation(c) {
+  const reg = String(c?.regulation_number || "").trim();
+  if (reg && !/^source-|^rcep-psr-|^atiga-|^acfta-|^ijepa-|^ikcepa-|^iacepa-/i.test(reg)) return reg;
+  const raw = reg || String(c?.clause_id || "").trim();
+  const map = {
+    "rcep-psr-annex3a": t("Lampiran 3A RCEP", "RCEP Annex 3A"),
+    "source-atiga-text": t("Perjanjian ATIGA", "ATIGA Agreement"),
+    "source-rcep-text": t("Perjanjian RCEP", "RCEP Agreement"),
+    "source-acfta-text": t("Perjanjian ACFTA", "ACFTA Agreement"),
+    "source-ijepa-text": t("Perjanjian IJEPA", "IJEPA Agreement"),
+    "source-ikcepa-text": t("Perjanjian IK-CEPA", "IK-CEPA Agreement"),
+    "source-iacepa-text": t("Perjanjian IA-CEPA", "IA-CEPA Agreement"),
+  };
+  if (map[raw.toLowerCase()]) return map[raw.toLowerCase()];
+  return raw
+    .replace(/^source-/i, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\b(rcep|atiga|acfta|ijepa|ikcepa|iacepa|psr|pmk|bpom|hs)\b/gi, m => m.toUpperCase())
+    .replace(/^./, ch => ch.toUpperCase());
+}
+
+function getCriterionActionGuidance(exp) {
+  const pid = String(exp?.policy_id || "").toLowerCase();
+  const lbl = String(exp?.policy_label || "").toLowerCase();
+  const scheme = shortSchemeCode(exp?._scheme || "").toUpperCase();
+  const combined = `${pid} ${lbl} ${scheme.toLowerCase()}`;
+
+  const cooTplByScheme = {
+    RCEP: ["rcep-form-rcep", "SKA Form RCEP"],
+    IJEPA: ["ijepa-form-jiepa", "SKA Form JIEPA"],
+    ATIGA: ["atiga-form-d", "SKA Form D (ATIGA)"],
+    ACFTA: ["acfta-form-e", "SKA Form E (ACFTA)"],
+    "IK-CEPA": ["ikcepa-form-kicepa", "SKA Form KICEPA"],
+    "IA-CEPA": ["iacepa-form-iacepa", "SKA Form IA-CEPA"],
+  };
+
+  if (/coo|origin-proof|penyerahan ska|form rcep|form jiepa|form d|form e|kicepa|iacepa/.test(combined)) {
+    const match = cooTplByScheme[scheme] || (
+      /rcep/.test(combined) ? cooTplByScheme.RCEP
+      : /jiepa|ijepa/.test(combined) ? cooTplByScheme.IJEPA
+      : /atiga|form d/.test(combined) ? cooTplByScheme.ATIGA
+      : /acfta|form e/.test(combined) ? cooTplByScheme.ACFTA
+      : /kicepa|ik-?cepa/.test(combined) ? cooTplByScheme["IK-CEPA"]
+      : /iacepa|ia-?cepa/.test(combined) ? cooTplByScheme["IA-CEPA"]
+      : null
+    );
+    const formName = match ? match[1] : t("SKA / Form FTA", "FTA Certificate of Origin");
+    return {
+      need: t(`Dokumen diperlukan: ${formName} yang sah dari eksportir atau otoritas negara asal.`, `Required document: Valid ${formName} issued by the exporter or origin authority.`),
+      supportNote: match
+        ? t("Sistem menyediakan draf Word (.docx) terisi otomatis untuk dokumen ini.", "TradeGraph provides an auto-filled Word (.docx) draft template for this form.")
+        : t("Siapkan melalui tab Siapkan Dokumen atau eksportir negara asal.", "Prepare via the Draft Documents tab or your exporter."),
+      actionLabel: match ? t(`Siapkan Draf ${formName}`, `Draft ${formName}`) : "",
+      actionOnclick: match ? `openDocTemplateFromBasis('${match[0]}')` : "",
+    };
+  }
+  if (/dv20/.test(combined)) {
+    return {
+      need: t("Dokumen diperlukan: Surat Pernyataan Nilai Tambah Domestik RCEP (DV20 ≥ 20% FOB) dari eksportir atau produsen.", "Required document: RCEP Domestic Value Statement (DV20 ≥ 20% FOB) from the exporter or manufacturer."),
+      supportNote: t("Sistem menyediakan draf Word (.docx) Pernyataan DV20 siap unduh.", "TradeGraph provides a ready-to-download DV20 Statement (.docx) draft."),
+      actionLabel: t("Siapkan Draf Pernyataan DV20", "Draft DV20 Statement"),
+      actionOnclick: "openDocTemplateFromBasis('rcep-dv20-statement')",
+    };
+  }
+  if (/back-to-back|back to back/.test(combined)) {
+    return {
+      need: t("Dokumen diperlukan: Permohonan Back-to-Back CO di negara transit beserta salinan SKA asal dan Through B/L.", "Required document: Back-to-Back CO application at the transit hub plus original CO copy and Through B/L."),
+      supportNote: t("Sistem menyediakan draf Permohonan Back-to-Back CO (.docx).", "TradeGraph provides a Back-to-Back CO (.docx) draft template."),
+      actionLabel: t("Siapkan Draf Back-to-Back CO", "Draft Back-to-Back CO"),
+      actionOnclick: "openDocTemplateFromBasis('back-to-back-co')",
+    };
+  }
+  if (/consignment|pengiriman langsung|transit/.test(combined)) {
+    return {
+      need: t("Dokumen diperlukan: Bill of Lading (B/L) atau Air Waybill (AWB) pengiriman langsung; jika transit, lampirkan Through B/L dan surat non-manipulasi dari bea cukai negara transit.", "Required document: Direct Bill of Lading (B/L) or AWB; if transshipped, attach a Through B/L and non-manipulation certificate."),
+      supportNote: t("Diterbitkan oleh pelayaran, maskapai, atau forwarder pengiriman.", "Issued by the carrier, shipping line, or freight forwarder."),
+      actionLabel: "",
+      actionOnclick: "",
+    };
+  }
+  const schemeSlugMap = {
+    RCEP: "rcep",
+    IJEPA: "ijepa",
+    ATIGA: "atiga",
+    ACFTA: "acfta",
+    "IK-CEPA": "ikcepa",
+    "IA-CEPA": "iacepa",
+  };
+  const schemeSlug = schemeSlugMap[scheme] || "";
+
+  if (/de-?minimis|de minimis/.test(combined)) {
+    return {
+      need: t("Dokumen & data diperlukan: Rincian biaya FOB (atau berat bersih kg untuk tekstil Bab 50–63) dari bahan baku impor yang belum berubah pos tarif.", "Required data: FOB cost breakdown (or net weight in kg for Ch. 50–63 textiles) of non-originating materials that failed CTC."),
+      supportNote: t("Sistem dapat menghitung batas De Minimis otomatis di Lembar Biaya FTA.", "TradeGraph calculates De Minimis limits automatically in the FTA Cost Worksheet."),
+      actionLabel: t("Hitung di Lembar Biaya FTA", "Calculate in Cost Worksheet"),
+      actionOnclick: `openToolFromBasis('worksheet', '${schemeSlug}')`,
+    };
+  }
+  if (/\brvc\b|\bqvc\b|regional value/.test(combined)) {
+    return {
+      need: t("Dokumen & data diperlukan: Lembar Perhitungan Biaya Produksi (RVC/QVC Cost Structure) yang memuat nilai FOB dan total biaya bahan non-originating (VNM) dari pabrik.", "Required data: Cost Structure / RVC Worksheet detailing FOB value and non-originating material costs (VNM) from the producer."),
+      supportNote: t("Sistem dapat menghitung persentase RVC/QVC otomatis di Lembar Biaya FTA dan mengaudit kesesuaiannya.", "TradeGraph computes RVC/QVC in the FTA Cost Worksheet and audits RVC sheets for consistency."),
+      actionLabel: t("Hitung di Lembar Biaya FTA", "Calculate in Cost Worksheet"),
+      actionOnclick: `openToolFromBasis('worksheet', '${schemeSlug}')`,
+    };
+  }
+  if (/\bctc\b|perubahan klasifikasi|cth|ctsh/.test(combined)) {
+    return {
+      need: t("Dokumen & data diperlukan: Daftar Bahan Baku (Bill of Materials / BOM) berisi kode HS 6/8 digit setiap bahan impor beserta faktur bahan baku dari pemasok.", "Required data: Bill of Materials (BOM) listing 6/8-digit HS codes of imported inputs and supplier invoices."),
+      supportNote: t("Sistem dapat menguji apakah daftar bahan baku Anda lolos CTC di fitur Uji Asal Barang (RoO).", "TradeGraph tests whether your BOM passes CTC in Rules of Origin (RoO)."),
+      actionLabel: t("Uji BOM di Uji Asal Barang", "Test BOM in RoO"),
+      actionOnclick: "openToolFromBasis('roo')",
+    };
+  }
+  if (/minimal-?ops|pengerjaan minimal|tidak memenuhi kualifikasi/.test(combined)) {
+    return {
+      need: t("Dokumen diperlukan: Pernyataan Proses Produksi (Manufacturing Process Statement) di kop surat pabrik yang menjelaskan proses manufaktur melampaui pengerjaan minimal (bukan sekadar kemas ulang, sortir, atau pelabelan).", "Required document: Manufacturer's Process Statement confirming production goes beyond minimal operations (repackaging, sorting, or labeling)."),
+      supportNote: t("Diterbitkan langsung oleh pabrik produsen sebagai lampiran permohonan SKA.", "Issued directly by the manufacturing plant to support the CO application."),
+      actionLabel: "",
+      actionOnclick: "",
+    };
+  }
+  if (/process|reaksi kimia|pabrikasi/.test(combined)) {
+    return {
+      need: t("Dokumen diperlukan: Surat Keterangan Proses Produksi / Reaksi Kimia serta Certificate of Analysis (CoA) atau spesifikasi teknis dari produsen.", "Required document: Production / Chemical Reaction Statement and Certificate of Analysis (CoA) from the manufacturer."),
+      supportNote: t("Diterbitkan oleh pabrik produsen; kelayakannya dapat diuji di Uji Asal Barang (RoO).", "Issued by the manufacturer; eligibility can be verified in Rules of Origin (RoO)."),
+      actionLabel: t("Cek di Uji Asal Barang", "Check in RoO"),
+      actionOnclick: "openToolFromBasis('roo')",
+    };
+  }
+  if (/gabungan alternatif|combined|psr-origin/.test(combined)) {
+    return {
+      need: t("Catatan penting: Anda tidak wajib memenuhi semua jalur di atas. Cukup penuhi salah satu kriteria PSR yang berlaku (WO, CTC, RVC, atau Proses Spesifik) dan lampirkan SKA.", "Note: You do not need to satisfy every path. Meeting any one applicable PSR path (WO, CTC, RVC, or Specific Process) plus the CO is sufficient."),
+      supportNote: t("Gunakan Siapkan Dokumen untuk mengunduh draf SKA & izin yang dibutuhkan.", "Use Draft Documents to download ready-to-file CO & permit drafts."),
+      actionLabel: t("Buka Siapkan Dokumen", "Open Draft Documents"),
+      actionOnclick: "openDocsTabOrStudio()",
+    };
+  }
+  return {
+    need: t("Lengkapi data pengiriman atau dokumen pendukung terkait syarat ini pada formulir.", "Complete the shipment details or supporting documents for this requirement."),
+    supportNote: "",
+    actionLabel: "",
+    actionOnclick: "",
+  };
+}
+
+function openDocsTabOrStudio() {
+  if ($("resultsPane")?.querySelector('[data-tab="docs"]')) {
+    switchReportTab("docs");
+  } else {
+    setMode("docs");
+  }
+}
+
+async function openDocTemplateFromBasis(templateCode) {
+  const hasReportDocsTab = Boolean($("resultsPane")?.querySelector('[data-tab="docs"]'));
+  if (hasReportDocsTab && LAST_RESULT) {
+    if (!DOC_PREP_STATE?.pkg) {
+      await ensureDocumentsPrepared(false, "docPrepContainer");
+    }
+    const existingDocs = DOC_PREP_STATE?.pkg?.documents || [];
+    const matchIdx = existingDocs.findIndex(d => d.template_code === templateCode);
+    if (matchIdx >= 0) {
+      DOC_PREP_STATE.activeIdx = matchIdx;
+      switchReportTab("docs");
+      renderDocPrepWorkspace();
+      return;
+    }
+  }
+  const hs = ($("hsCode")?.value || LAST_RESULT?.hs_code || "").trim();
+  const hsInfo = CATALOG?.hs_codes?.find(c => c.code === hs);
+  const origin = (MODE === "export" ? "ID" : ($("dispatchCountry")?.value || LAST_RESULT?.dispatch_country || "")).toUpperCase();
+  const dest = (MODE === "export" ? ($("exportDestCountry")?.value || LAST_RESULT?.destination_country || "") : "ID").toUpperCase();
+  const dateVal = $("asOfDate")?.value || LAST_RESULT?.as_of_date || "";
+
+  STANDALONE_ACTIVE_CODE = templateCode;
+  setMode("docs", async () => {
+    await switchDocsStudioMode("catalog");
+    const tpl = (DOCS_CATALOG_CACHE || []).find(item => item.template_code === templateCode);
+    if (tpl) {
+      if (!STANDALONE_VALUES_BY_CODE[templateCode]) STANDALONE_VALUES_BY_CODE[templateCode] = {};
+      const store = STANDALONE_VALUES_BY_CODE[templateCode];
+      const seed = {
+        hs_code: hs,
+        hs_description: hsInfo?.label || "",
+        origin_country: origin,
+        destination_country: dest,
+        sign_place_date: dateVal ? `Jakarta, ${dateVal}` : "",
+      };
+      (tpl.fields || []).forEach(f => {
+        if (!store[f.key] && seed[f.key]) store[f.key] = seed[f.key];
+      });
+      selectStandaloneTemplate(templateCode);
+    }
+  });
+}
+
+function openToolFromBasis(targetMode, agreementSlug = "") {
+  const hs = ($("hsCode")?.value || $("rooHsCode")?.value || $("wsHsCode")?.value || "").trim();
+  const partner = (MODE === "export" ? $("exportDestCountry")?.value : $("dispatchCountry")?.value)
+    || $("rooPartnerCountry")?.value || $("wsPartnerCountry")?.value || "";
+  const date = $("asOfDate")?.value || $("rooDate")?.value || $("wsDate")?.value || "2025-09-15";
+  setMode(targetMode, () => {
+    if (targetMode === "worksheet") {
+      if (agreementSlug && $("wsAgreement") && Array.from($("wsAgreement").options).some(o => o.value === agreementSlug)) {
+        $("wsAgreement").value = agreementSlug;
+        populateWorksheetPartners(agreementSlug);
+      }
+      if (hs) { $("wsHsCode").value = hs; syncHsCombobox("wsHsCode"); }
+      if (date) $("wsDate").value = date;
+      if (partner) {
+        const sel = $("wsPartnerCountry");
+        if (sel && Array.from(sel.options).some(o => o.value === partner)) sel.value = partner;
+      }
+      syncAllCountryComboboxes();
+      syncWorksheetWeightVisibility();
+      updateRouteVisualizer();
+      refreshDraft();
+    } else if (targetMode === "roo") {
+      if (hs) { $("rooHsCode").value = hs; syncHsCombobox("rooHsCode"); }
+      if (partner) $("rooPartnerCountry").value = partner;
+      if (date) $("rooDate").value = date;
+      syncAllCountryComboboxes();
+      updateRouteVisualizer();
+      refreshDraft();
+    }
+  });
+}
+
 function renderProofExplorer(explanations, subtitle = "") {
   const list = explanations || [];
   if (!list.length) {
@@ -8895,15 +9534,29 @@ function renderProofExplorer(explanations, subtitle = "") {
       : isGrounded ? esc(statusLabel(exp.status)) : t("Perlu dilengkapi", "Needs documents");
     const badgeTone = isGrounded ? tone : "warn";
     const citsHtml = (exp.source_citations || []).map(c => {
-      const reg = c.regulation_number || c.clause_id || "";
-      const locRaw = String(c.clause_locator || "").replace(/\s*\([^)]{22,}\)/g, "").trim();
-      const loc = locRaw.length > 36 ? locRaw.slice(0, 34) + "…" : locRaw;
-      const text = loc ? `${reg} · ${loc}` : reg;
+      const reg = formatCitationRegulation(c);
+      const locRaw = String(c.clause_locator || "").replace(/\s*\([^)]{28,}\)/g, "").trim();
+      const text = locRaw ? `${reg} · ${locRaw}` : reg;
       return c.url
-        ? `<a class="pill" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(text)} &nearr;</a>`
-        : `<span class="pill">${esc(text)}</span>`;
+        ? `<a class="pill pill-cite" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(text)} &nearr;</a>`
+        : `<span class="pill pill-cite">${esc(text)}</span>`;
     }).join(" ");
-    const diagNotes = (exp.diagnostics || []).map(humanizeProofDiagnostic).filter(Boolean);
+
+    let detailBodyHtml = "";
+    if (!isGrounded) {
+      const g = getCriterionActionGuidance(exp);
+      detailBodyHtml = `<div class="proof-guidance-box">
+        <div class="proof-guidance-need">${esc(g.need)}</div>
+        ${(g.supportNote || g.actionLabel) ? `<div class="proof-guidance-foot">
+          <span class="proof-guidance-note">${esc(g.supportNote)}</span>
+          ${g.actionLabel ? `<button type="button" class="btn btn-secondary btn-sm" onclick="${g.actionOnclick}">${esc(g.actionLabel)} &rarr;</button>` : ""}
+        </div>` : ""}
+      </div>`;
+    } else {
+      const diagNotes = (exp.diagnostics || []).map(humanizeProofDiagnostic).filter(Boolean);
+      detailBodyHtml = `${diagNotes.length ? `<p class="proof-note">${diagNotes.map(esc).join(" · ")}</p>` : ""}
+        ${renderProofTreeHtml(exp.support_nodes || [], exp.support_edges || [], exp.policy_id || "")}`;
+    }
 
     return `<details class="proof-card${hiddenByDefault ? " hidden" : ""}" data-grounded="${isGrounded ? "1" : "0"}">
       <summary class="proof-card-summary">
@@ -8918,8 +9571,7 @@ function renderProofExplorer(explanations, subtitle = "") {
       </summary>
       <div class="proof-card-body">
         ${citsHtml ? `<div class="proof-meta-row"><div style="display:flex;flex-wrap:wrap;gap:5px;">${citsHtml}</div></div>` : ""}
-        ${diagNotes.length ? `<p class="proof-note">${diagNotes.map(esc).join(" · ")}</p>` : ""}
-        ${renderProofTreeHtml(exp.support_nodes || [], exp.support_edges || [], exp.policy_id || "")}
+        ${detailBodyHtml}
       </div>
     </details>`;
   }).join("");
@@ -8934,7 +9586,7 @@ function renderProofExplorer(explanations, subtitle = "") {
     <div class="proof-toolbar">
       <div>
         <h2 style="margin:0;">${t("Dasar Pemeriksaan", "Compliance Basis")}</h2>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(subtitle || t("Klik syarat untuk melihat dasar hukum dan rincian pemeriksaannya.", "Click any requirement to inspect its legal basis and check details."))}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(subtitle || t("Klik syarat untuk melihat dasar hukum dan dokumen yang diperlukan.", "Click any requirement to see its legal basis and required documents."))}</div>
       </div>
       ${filterBar}
     </div>
@@ -9557,7 +10209,11 @@ function applyWorksheetPreset(preset) {
   $("wsHsCode").value = p.hs_code || "";
   syncHsCombobox("wsHsCode");
   $("wsDate").value = p.as_of_date || "";
-  $("wsCurrency").value = p.currency || "USD";
+  const ccyVal = (p.currency || "USD").toUpperCase();
+  if ($("wsCurrency") && !Array.from($("wsCurrency").options).some(o => o.value === ccyVal)) {
+    $("wsCurrency").add(new Option(ccyVal, ccyVal));
+  }
+  $("wsCurrency").value = ccyVal;
   $("wsFob").value = p.fob ?? "";
   $("wsValuationClosed").checked = Boolean(p.valuation_closed);
   if ($("wsTotalWeight")) $("wsTotalWeight").value = p.total_weight_kg ?? "";
@@ -10400,9 +11056,9 @@ function switchDocsStudioMode(subMode) {
   $("docsStudioRecArea").classList.toggle("hidden", DOCS_STUDIO_MODE !== "recommendation");
   $("docsStudioCatalogArea").classList.toggle("hidden", DOCS_STUDIO_MODE !== "catalog");
   if (DOCS_STUDIO_MODE === "recommendation") {
-    renderDocsStudioFromRecommendation();
+    return renderDocsStudioFromRecommendation();
   } else {
-    loadAndRenderStandaloneDocsCatalog();
+    return loadAndRenderStandaloneDocsCatalog();
   }
 }
 
@@ -10529,8 +11185,14 @@ function renderStandaloneDocsStudio() {
           const ctrl = isLong
             ? `<textarea ${attributes} rows="2" placeholder="${esc(f.placeholder || "")}" oninput="onStandaloneDocInput('${esc(tpl.template_code)}','${esc(f.key)}',this.value)">${esc(curVal)}</textarea>`
             : `<input ${attributes} type="${f.input_kind === "date" ? "date" : "text"}" value="${esc(curVal)}" placeholder="${esc(f.placeholder || "")}" oninput="onStandaloneDocInput('${esc(tpl.template_code)}','${esc(f.key)}',this.value)" />`;
+          const sParts = String(f.label || "").trim().split(/\s+/);
+          const sLast = sParts.pop() || "";
+          const sLead = sParts.join(" ");
+          const sLabelHtml = f.required
+            ? `${sLead ? `${esc(sLead)} ` : ""}<span style="white-space:nowrap;">${esc(sLast)}&nbsp;<span class="req-star" aria-hidden="true">*</span></span>`
+            : esc(f.label);
           return `<div class="doc-field-item ${isLong ? "full-span" : ""}">
-            <label class="doc-field-label" for="${esc(fieldId)}"><span>${esc(f.label)}${f.required ? ' <span style="color:var(--red);">*</span>' : ""}</span></label>
+            <label class="doc-field-label" for="${esc(fieldId)}"><span class="doc-field-label-text">${sLabelHtml}</span></label>
             ${ctrl}
           </div>`;
         }).join("")}
@@ -10554,8 +11216,8 @@ function renderStandaloneDocsStudio() {
     <div class="doc-actions-bar">
       <div style="font-size:11.5px;color:var(--muted);">${t("Kolom perusahaan & pengiriman disinkronkan antar-template secara otomatis.", "Company and shipment fields sync across templates automatically.")}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="previewStandaloneDoc('${esc(tpl.template_code)}')">👁️ ${t("Pratinjau & Cetak", "Preview & Print")}</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="downloadStandaloneDoc('${esc(tpl.template_code)}')">⬇️ ${t("Unduh Draft (.docx)", "Download Draft (.docx)")}</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="previewStandaloneDoc('${esc(tpl.template_code)}')">${t("Pratinjau & Cetak", "Preview & Print")}</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="downloadStandaloneDoc('${esc(tpl.template_code)}')">${t("Unduh Draft (.docx)", "Download Draft (.docx)")}</button>
       </div>
     </div>
   `;
@@ -11514,10 +12176,12 @@ function setMode(mode, onAfterSwitch = null) {
 
     if (isHub) {
       renderTaskHub();
+      if (typeof onAfterSwitch === "function") onAfterSwitch();
       return;
     }
     if (isDocs) {
       openDocsWorkspace();
+      if (typeof onAfterSwitch === "function") onAfterSwitch();
       return;
     }
     if (isGov) {
@@ -11525,6 +12189,7 @@ function setMode(mode, onAfterSwitch = null) {
       loadRegulations();
       loadMonitorTargets();
       loadMonitorFreshness();
+      if (typeof onAfterSwitch === "function") onAfterSwitch();
       return;
     }
 
@@ -12133,7 +12798,9 @@ async function init() {
   if ($("btnOpenHistory")) $("btnOpenHistory").onclick = () => openHistoryDrawer();
   $("btnSwitchAccount").onclick = () => openAuthModal("login");
   $("btnCloseAuthModal").onclick = () => closeAuthModal();
-  $("btnLogout").onclick = logoutUser;
+  $("btnLogout").onclick = openLogoutConfirmModal;
+  if ($("btnCancelLogout")) $("btnCancelLogout").onclick = closeLogoutConfirmModal;
+  if ($("btnConfirmLogout")) $("btnConfirmLogout").onclick = confirmLogoutUser;
   initPasswordToggles();
 
   $("taskSwitcherBtn").onclick = (ev) => {
@@ -12206,6 +12873,9 @@ async function init() {
       } else if ($("historyBackdrop")?.classList.contains("open")) {
         ev.preventDefault();
         closeHistoryDrawer();
+      } else if ($("logoutConfirmModal")?.classList.contains("open")) {
+        ev.preventDefault();
+        closeLogoutConfirmModal();
       } else if ($("authModal")?.classList.contains("open")) {
         ev.preventDefault();
         closeAuthModal();
