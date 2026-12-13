@@ -1088,6 +1088,169 @@
     background: var(--accent-soft);
   }
 
+  /* Incoterms Segmented Valuation Control (CIF / CFR-CNF / FOB) */
+  .incoterm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .incoterm-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--panel-3);
+    border: 1px solid var(--border);
+  }
+  .incoterm-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .incoterm-btn:hover { color: var(--text); }
+  .incoterm-btn.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(15, 118, 110, 0.22);
+  }
+  .incoterm-extras {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .incoterm-derived {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .incoterm-derived strong {
+    font-family: var(--mono);
+    color: var(--accent-text);
+  }
+  .incoterm-derived-note {
+    font-size: 11px;
+    color: var(--muted);
+    width: 100%;
+  }
+
+  /* Prominent COO / SKA Ownership Badges */
+  details.clean-accordion.coo-accordion {
+    border-color: var(--accent-border);
+    background: var(--panel-2);
+  }
+  .coo-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .coo-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-family: var(--font-sans);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
+  }
+  .coo-role-badge.export {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border-color: var(--emerald-border);
+  }
+
+  /* Explicit PDRI Tax Formula Flow Strip */
+  .pdri-flow-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .pdri-step {
+    display: inline-flex;
+    flex-direction: column;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+  }
+  .pdri-step.highlight {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+  .pdri-step-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .pdri-step-val {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .pdri-step.highlight .pdri-step-val { color: var(--accent-text); }
+  .pdri-op {
+    font-weight: 800;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .incoterm-result-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    background: var(--panel-2);
+    border: 1px dashed var(--accent-border);
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .incoterm-result-banner strong {
+    font-family: var(--mono);
+    color: var(--text);
+  }
+
   .rvc-slider-box {
     background: var(--panel-2);
     border: 1px solid var(--border);
@@ -4183,6 +4346,14 @@
 
             <!-- IMPORT FIELDS -->
             <div id="importRouteFields">
+              <div class="incoterm-row" style="margin-bottom:8px;">
+                <span id="lblImportIncoterm" style="font-size:12px;font-weight:700;color:var(--text-secondary);">Cara Bayar (Incoterms)</span>
+                <div class="incoterm-seg" role="group" aria-label="Pilih Incoterms Impor">
+                  <button type="button" class="incoterm-btn active" data-incoterm="CIF" aria-pressed="true" onclick="setImportIncoterm('CIF')">CIF</button>
+                  <button type="button" class="incoterm-btn" data-incoterm="CFR" aria-pressed="false" onclick="setImportIncoterm('CFR')">CFR/CNF</button>
+                  <button type="button" class="incoterm-btn" data-incoterm="FOB" aria-pressed="false" onclick="setImportIncoterm('FOB')">FOB</button>
+                </div>
+              </div>
               <div class="grid-2">
                 <div class="field">
                   <label for="dispatchCountry" id="lblDispatchCountry">Negara Asal Pengiriman</label>
@@ -4199,7 +4370,24 @@
                   </div>
                 </div>
               </div>
-              <div class="grid-2">
+              <div id="importIncotermExtras" class="incoterm-extras hidden">
+                <div class="grid-2">
+                  <div class="field" id="importFreightWrap" style="margin-bottom:0;">
+                    <label for="importFreightUsd" id="lblImportFreight">Biaya Pengiriman / Freight (USD)</label>
+                    <input type="number" id="importFreightUsd" min="0" step="0.01" placeholder="Mis. 4000" />
+                  </div>
+                  <div class="field" id="importInsuranceWrap" style="margin-bottom:0;">
+                    <label for="importInsuranceUsd" id="lblImportInsurance">Asuransi / Insurance (USD)</label>
+                    <input type="number" id="importInsuranceUsd" min="0" step="0.01" placeholder="Kosongkan untuk 0,5% otomatis" />
+                  </div>
+                </div>
+                <label class="check-chip" style="margin:0;padding:6px 10px;font-size:12px;">
+                  <input type="checkbox" id="importDefaultIns" checked />
+                  <span id="lblImportDefaultIns">Gunakan asuransi standar Bea Cukai 0,5% (PMK 144/2022) bila polis tidak dicantumkan</span>
+                </label>
+                <div id="importDerivedCifBar" class="incoterm-derived"></div>
+              </div>
+              <div class="grid-2" style="margin-top:8px;">
                 <div class="field">
                   <label for="apiMode" id="lblApiMode">Jenis Izin Impor (API)</label>
                   <select id="apiMode">
@@ -4218,6 +4406,14 @@
 
             <!-- EXPORT FIELDS -->
             <div id="exportRouteFields" class="hidden">
+              <div class="incoterm-row" style="margin-bottom:8px;">
+                <span id="lblExportIncoterm" style="font-size:12px;font-weight:700;color:var(--text-secondary);">Cara Bayar (Incoterms)</span>
+                <div class="incoterm-seg" role="group" aria-label="Pilih Incoterms Ekspor">
+                  <button type="button" class="incoterm-btn active" data-exp-incoterm="FOB" aria-pressed="true" onclick="setExportIncoterm('FOB')">FOB</button>
+                  <button type="button" class="incoterm-btn" data-exp-incoterm="CFR" aria-pressed="false" onclick="setExportIncoterm('CFR')">CFR/CNF</button>
+                  <button type="button" class="incoterm-btn" data-exp-incoterm="CIF" aria-pressed="false" onclick="setExportIncoterm('CIF')">CIF</button>
+                </div>
+              </div>
               <div class="grid-2">
                 <div class="field">
                   <label for="exportDestCountry" id="lblExportDest">Negara Tujuan Ekspor</label>
@@ -4233,6 +4429,19 @@
                     <button type="button" class="amt-chip" onclick="setQuickValue('fobValue', 950000)">$950k</button>
                   </div>
                 </div>
+              </div>
+              <div id="exportIncotermExtras" class="incoterm-extras hidden" style="margin-bottom:10px;">
+                <div class="grid-2">
+                  <div class="field" id="exportFreightWrap" style="margin-bottom:0;">
+                    <label for="exportFreightUsd" id="lblExportFreight">Biaya Pengiriman / Freight (USD)</label>
+                    <input type="number" id="exportFreightUsd" min="0" step="0.01" placeholder="Mis. 5000" />
+                  </div>
+                  <div class="field" id="exportInsuranceWrap" style="margin-bottom:0;">
+                    <label for="exportInsuranceUsd" id="lblExportInsurance">Asuransi / Insurance (USD)</label>
+                    <input type="number" id="exportInsuranceUsd" min="0" step="0.01" placeholder="Mis. 600" />
+                  </div>
+                </div>
+                <div id="exportDerivedFobBar" class="incoterm-derived"></div>
               </div>
               <div class="grid-3">
                 <div class="field">
@@ -4301,17 +4510,31 @@
             </div>
 
             <div id="importDocsSection">
-              <div class="field">
+              <details class="clean-accordion coo-accordion" id="originDocsAccordion" open>
+                <summary>
+                  <span class="coo-summary-row">
+                    <span id="lblOriginDocsSummary">COO / Surat Keterangan Asal (SKA Preferensial)</span>
+                    <span class="coo-role-badge" id="lblImportCooRole">Diterbitkan eksportir / negara asal</span>
+                  </span>
+                </summary>
+                <div class="check-grid" id="originDocsGrid" style="margin-top:8px;"></div>
+              </details>
+              <div class="field" style="margin-top:12px;">
                 <label id="lblLartasDocs">Perizinan Impor yang Sudah Dimiliki (Centang jika sudah ada)</label>
                 <div class="check-grid" id="lartasDocsGrid"></div>
               </div>
-              <details class="clean-accordion" id="originDocsAccordion">
-                <summary id="lblOriginDocsSummary">Surat Keterangan Asal (SKA / Form FTA) yang Sudah Dimiliki</summary>
-                <div class="check-grid" id="originDocsGrid" style="margin-top:8px;"></div>
-              </details>
             </div>
 
             <div id="exportDocsSection" class="hidden">
+              <details class="clean-accordion coo-accordion" id="exportOriginDocsAccordion" open style="margin-top:0;margin-bottom:12px;">
+                <summary>
+                  <span class="coo-summary-row">
+                    <span id="lblExportOriginDocsSummary">COO / SKA Preferensial Ekspor (Potongan Bea Masuk Negara Tujuan)</span>
+                    <span class="coo-role-badge export" id="lblExportCooRole">Diajukan eksportir Indonesia (e-SKA Kemendag)</span>
+                  </span>
+                </summary>
+                <div class="check-grid" id="exportOriginDocsGrid" style="margin-top:8px;"></div>
+              </details>
               <div class="field">
                 <label id="lblExportDocs">Dokumen &amp; Izin Ekspor yang Sudah Dimiliki</label>
                 <div class="check-grid" id="exportDocsGrid"></div>
@@ -4851,6 +5074,16 @@ const COUNTRY_FTA_MAP = {
 };
 
 const FRIENDLY_HS_NAMES = {
+  "0306.17.21": {
+    cat: "agro",
+    id: "Udang Vanamei Beku Tanpa Kepala Dengan Ekor (Frozen HLSO Vannamei Shrimp)",
+    en: "Frozen Vannamei Shrimp (Headless, Shell-On / HLSO)",
+  },
+  "0306.36.32": {
+    cat: "agro",
+    id: "Udang Vanamei Segar / Dingin Non-Beku (Fresh/Chilled Vannamei Shrimp)",
+    en: "Fresh or Chilled Vannamei Shrimp (Non-Frozen)",
+  },
   "1301.90.90": {
     cat: "agro",
     id: "Getah Pinus / Gondorukem Alam (Natural Pine Oleoresin / Gum)",
@@ -4870,6 +5103,11 @@ const FRIENDLY_HS_NAMES = {
     cat: "agro",
     id: "Biji Kakao Utuh, Mentah atau Panggang (Whole Cocoa Beans)",
     en: "Whole Cocoa Beans, Raw or Roasted",
+  },
+  "1905.31.10": {
+    cat: "agro",
+    id: "Biskuit Manis Tidak Mengandung Kakao (Sweet Biscuits, Non-Cocoa)",
+    en: "Sweet Biscuits (Not Containing Cocoa)",
   },
   "2603.00.00": {
     cat: "mining",
@@ -4895,6 +5133,11 @@ const FRIENDLY_HS_NAMES = {
     cat: "agro",
     id: "Kulit Jangat & Kulit Sapi/Kerbau Samak Basah (Wet-Blue Bovine Hide)",
     en: "Full Grains Unsplit Wet-Blue Bovine/Equine Hides",
+  },
+  "5201.00.00": {
+    cat: "pharma",
+    id: "Kapas Mentah Tidak Digaruk atau Disisir (Raw Cotton)",
+    en: "Raw Cotton, Not Carded or Combed",
   },
   "6309.00.00": {
     cat: "pharma",
@@ -4969,6 +5212,16 @@ const FRIENDLY_PRESETS = {
     id: ["Baja Canai Dingin (AU → ID)", "Skema IA-CEPA 4,5% menghemat USD 11.917 dibanding MFN"],
     en: ["Cold-Rolled Steel (AU → ID)", "IA-CEPA 4.5% saves USD 11,917 over MFN tariff"],
   },
+  "sweet-biscuits-my-atiga-bpom": {
+    route: "MY → ID",
+    id: ["Biskuit Manis (MY → ID)", "ATIGA 0% hemat USD 11.350 dari MFN 20% + SKI BPOM Post-Border"],
+    en: ["Sweet Biscuits (MY → ID)", "ATIGA 0% saves USD 11,350 vs 20% MFN + BPOM Post-Border"],
+  },
+  "raw-cotton-au-mfn-zero": {
+    route: "AU → ID",
+    id: ["Kapas Mentah (AU → ID)", "Bahan baku serat tumbuhan MFN 0% & bebas Lartas impor"],
+    en: ["Raw Cotton (AU → ID)", "Plant textile raw material at 0% MFN duty & unrestricted"],
+  },
   "export-tin-sg-jp-b2b": {
     route: "ID → SG → JP",
     id: ["Timah Murni (Transit SG → JP)", "Rekomendasi SKA RCEP karena IJEPA menolak Back-to-Back CO"],
@@ -4999,6 +5252,21 @@ const FRIENDLY_PRESETS = {
     id: ["Biji Kakao (ID → MY)", "Diskon 50% Bea Keluar Biji Kakao dari 15% menjadi 7,5%"],
     en: ["Cocoa Beans (ID → MY)", "50% Export Duty cut from 15% to 7.5% under PMK 68/2025"],
   },
+  "export-vannamei-shrimp-frozen-jp": {
+    route: "ID → JP",
+    id: ["Udang Vanamei Beku (ID → JP)", "Ekspor perikanan perishable, bebas Bea Keluar + SKA Form JIEPA / RCEP"],
+    en: ["Frozen Vannamei Shrimp (ID → JP)", "Perishable seafood export, 0% export duty + Form JIEPA / RCEP"],
+  },
+  "export-vannamei-shrimp-fresh-sg": {
+    route: "ID → SG",
+    id: ["Udang Vanamei Segar Non-Beku (ID → SG)", "Ekspor udang dingin perishable, bebas Bea Keluar + e-Form D ATIGA"],
+    en: ["Fresh/Chilled Vannamei Shrimp (ID → SG)", "Non-frozen perishable export, 0% export duty + ATIGA e-Form D"],
+  },
+  "export-sweet-biscuits-my-atiga": {
+    route: "ID → MY",
+    id: ["Biskuit Manis (ID → MY)", "Ekspor pangan olahan bebas Bea Keluar + e-Form D ATIGA"],
+    en: ["Sweet Biscuits (ID → MY)", "Processed food export, 0% export duty + ATIGA e-Form D"],
+  },
   "export": {
     route: "5 Barang Ekspor",
     id: ["Portofolio Ekspor (5 Komoditas)", "CPO, Kakao, Konsentrat Tembaga, Timah & Bijih Nikel"],
@@ -5026,6 +5294,7 @@ const FRIENDLY_DOCS = {
     persetujuanImpor: ["Persetujuan Impor (PI Kemendag)", "Izin kuota/persetujuan impor dari Kementerian Perdagangan"],
     laporanSurveyor: ["Laporan Surveyor (LS Impor)", "Laporan pemeriksaan teknis barang sebelum muat (KSO Sucofindo/Surveyor)"],
     bpomNie: ["Nomor Izin Edar (NIE) BPOM", "Registrasi izin edar produk obat/makanan dari BPOM"],
+    bpomIzinEdar: ["Izin Edar (NIE) BPOM", "Registrasi izin edar produk obat/pangan olahan dari BPOM"],
     bpomSkiBorder: ["SKI BPOM (Border)", "Surat Keterangan Impor Obat & Makanan — wajib sebelum rilis PIB"],
     bpomSkiPostBorder: ["SKI BPOM (Post-Border)", "Surat Keterangan Impor BPOM yang diverifikasi setelah pengeluaran"],
     pebDeclaration: ["Pemberitahuan Ekspor Barang (PEB / BC 3.0)", "Dokumen pabean wajib untuk setiap pengiriman ekspor"],
@@ -5048,6 +5317,7 @@ const FRIENDLY_DOCS = {
     persetujuanImpor: ["Import Approval (PI Kemendag)", "Ministry of Trade import quota/approval permit"],
     laporanSurveyor: ["Surveyor Report (LS Import)", "Pre-shipment technical inspection report"],
     bpomNie: ["BPOM Marketing Authorization (NIE)", "Food & Drug product registration number"],
+    bpomIzinEdar: ["BPOM Marketing Authorization (NIE)", "BPOM food & drug product registration number"],
     bpomSkiBorder: ["BPOM Import Certificate (SKI Border)", "Mandatory BPOM clearance before customs release"],
     bpomSkiPostBorder: ["BPOM Import Certificate (SKI Post-Border)", "Post-border BPOM import notification"],
     pebDeclaration: ["Export Customs Declaration (PEB / BC 3.0)", "Mandatory customs declaration for all exports"],
@@ -6078,8 +6348,158 @@ function renderHubRecentStripHtml() {
 }
 
 /* --- ENHANCED UX INPUT HELPERS --- */
+let IMPORT_INCOTERM = "CIF";
+let EXPORT_INCOTERM = "FOB";
+
+function fmtUsd2(num) {
+  return Number(num || 0).toLocaleString(t("id-ID", "en-US"), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function computeImportValuation() {
+  const rawInv = $("cifValue")?.value?.trim();
+  if (!rawInv || isNaN(Number(rawInv))) {
+    return { incoterm: IMPORT_INCOTERM, invoice: null, freight: null, insurance: null, usedDefaultIns: false, cif: null };
+  }
+  const inv = Math.max(0, Number(rawInv));
+  if (IMPORT_INCOTERM === "CIF") {
+    return { incoterm: "CIF", invoice: inv, freight: null, insurance: null, usedDefaultIns: false, cif: Number(inv.toFixed(2)) };
+  }
+  const frRaw = $("importFreightUsd")?.value?.trim();
+  const fr = IMPORT_INCOTERM === "FOB" ? Math.max(0, Number(frRaw || 0)) : 0;
+  const insRaw = $("importInsuranceUsd")?.value?.trim();
+  const useDef = Boolean($("importDefaultIns")?.checked);
+  const base = inv + fr;
+  let ins = 0;
+  let usedDefaultIns = false;
+  if (insRaw !== "" && insRaw != null && !isNaN(Number(insRaw))) {
+    ins = Math.max(0, Number(insRaw));
+  } else if (useDef) {
+    ins = Number((base * 0.005).toFixed(2));
+    usedDefaultIns = true;
+  }
+  const cif = Number((base + ins).toFixed(2));
+  return {
+    incoterm: IMPORT_INCOTERM,
+    invoice: inv,
+    freight: IMPORT_INCOTERM === "FOB" ? fr : null,
+    insurance: ins,
+    usedDefaultIns,
+    cif,
+  };
+}
+
+function updateImportIncotermUi() {
+  document.querySelectorAll("[data-incoterm]").forEach(btn => {
+    const active = btn.dataset.incoterm === IMPORT_INCOTERM;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  const lbl = $("lblCifValue");
+  if (lbl) {
+    lbl.textContent = IMPORT_INCOTERM === "CIF"
+      ? t("Nilai Pabean CIF (USD)", "CIF Value (USD)")
+      : IMPORT_INCOTERM === "CFR"
+        ? t("Nilai Invoice CFR / CNF (USD)", "CFR / CNF Invoice Value (USD)")
+        : t("Nilai Invoice FOB (USD)", "FOB Invoice Value (USD)");
+  }
+  const extras = $("importIncotermExtras");
+  if (!extras) return;
+  extras.classList.toggle("hidden", IMPORT_INCOTERM === "CIF");
+  $("importFreightWrap")?.classList.toggle("hidden", IMPORT_INCOTERM !== "FOB");
+  if (IMPORT_INCOTERM !== "CIF") {
+    const v = computeImportValuation();
+    const bar = $("importDerivedCifBar");
+    if (bar) {
+      if (v.cif == null) {
+        bar.innerHTML = `<span>${t("Masukkan nilai invoice untuk menghitung Nilai Pabean CIF.", "Enter invoice value to compute Customs CIF.")}</span>`;
+      } else {
+        const parts = [`${IMPORT_INCOTERM === "CFR" ? "CFR/CNF" : "FOB"} USD ${fmtUsd2(v.invoice)}`];
+        if (IMPORT_INCOTERM === "FOB") parts.push(`Freight USD ${fmtUsd2(v.freight || 0)}`);
+        parts.push(`${v.usedDefaultIns ? t("Asuransi 0,5% (PMK 144/2022)", "Insurance 0.5% (PMK 144/2022)") : t("Asuransi", "Insurance")} USD ${fmtUsd2(v.insurance || 0)}`);
+        bar.innerHTML = `
+          <span>${t("Nilai Pabean CIF (Dasar PDRI)", "Customs CIF Value (PDRI Base)")}</span>
+          <strong>USD ${fmtUsd2(v.cif)}</strong>
+          <span class="incoterm-derived-note">${parts.join(" + ")}</span>
+        `;
+      }
+    }
+  }
+}
+
+function setImportIncoterm(term, silent = false) {
+  IMPORT_INCOTERM = ["CIF", "CFR", "FOB"].includes(term) ? term : "CIF";
+  updateImportIncotermUi();
+  if (!silent) onTaskEdit();
+}
+
+function computeExportValuation() {
+  const rawInv = $("fobValue")?.value?.trim();
+  if (!rawInv || isNaN(Number(rawInv))) {
+    return { incoterm: EXPORT_INCOTERM, invoice: null, freight: null, insurance: null, fob: null };
+  }
+  const inv = Math.max(0, Number(rawInv));
+  if (EXPORT_INCOTERM === "FOB") {
+    return { incoterm: "FOB", invoice: inv, freight: null, insurance: null, fob: Number(inv.toFixed(2)) };
+  }
+  const fr = Math.max(0, Number($("exportFreightUsd")?.value?.trim() || 0));
+  const ins = EXPORT_INCOTERM === "CIF" ? Math.max(0, Number($("exportInsuranceUsd")?.value?.trim() || 0)) : 0;
+  const fob = Number(Math.max(0, inv - fr - ins).toFixed(2));
+  return {
+    incoterm: EXPORT_INCOTERM,
+    invoice: inv,
+    freight: fr,
+    insurance: EXPORT_INCOTERM === "CIF" ? ins : null,
+    fob,
+  };
+}
+
+function updateExportIncotermUi() {
+  document.querySelectorAll("[data-exp-incoterm]").forEach(btn => {
+    const active = btn.dataset.expIncoterm === EXPORT_INCOTERM;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  const lbl = $("lblFobValue");
+  if (lbl) {
+    lbl.textContent = EXPORT_INCOTERM === "FOB"
+      ? t("Nilai Ekspor FOB (USD)", "Export FOB Value (USD)")
+      : EXPORT_INCOTERM === "CFR"
+        ? t("Nilai Invoice CFR / CNF (USD)", "CFR / CNF Invoice Value (USD)")
+        : t("Nilai Invoice CIF (USD)", "CIF Invoice Value (USD)");
+  }
+  const extras = $("exportIncotermExtras");
+  if (!extras) return;
+  extras.classList.toggle("hidden", EXPORT_INCOTERM === "FOB");
+  $("exportInsuranceWrap")?.classList.toggle("hidden", EXPORT_INCOTERM !== "CIF");
+  if (EXPORT_INCOTERM !== "FOB") {
+    const v = computeExportValuation();
+    const bar = $("exportDerivedFobBar");
+    if (bar) {
+      if (v.fob == null) {
+        bar.innerHTML = `<span>${t("Masukkan nilai invoice untuk menurunkan Nilai Ekspor FOB (PEB).", "Enter invoice value to derive Export FOB (PEB).")}</span>`;
+      } else {
+        const parts = [`${EXPORT_INCOTERM === "CFR" ? "CFR/CNF" : "CIF"} USD ${fmtUsd2(v.invoice)}`, `Freight USD ${fmtUsd2(v.freight || 0)}`];
+        if (EXPORT_INCOTERM === "CIF") parts.push(`${t("Asuransi", "Insurance")} USD ${fmtUsd2(v.insurance || 0)}`);
+        bar.innerHTML = `
+          <span>${t("Nilai Ekspor FOB (PEB BC 3.0)", "Export FOB Value (PEB BC 3.0)")}</span>
+          <strong>USD ${fmtUsd2(v.fob)}</strong>
+          <span class="incoterm-derived-note">${parts.join(" − ")}</span>
+        `;
+      }
+    }
+  }
+}
+
+function setExportIncoterm(term, silent = false) {
+  EXPORT_INCOTERM = ["FOB", "CFR", "CIF"].includes(term) ? term : "FOB";
+  updateExportIncotermUi();
+  if (!silent) onTaskEdit();
+}
+
 function setQuickValue(inputId, amount) {
   $(inputId).value = String(amount);
+  if (inputId === "cifValue") updateImportIncotermUi();
+  if (inputId === "fobValue") updateExportIncotermUi();
   onTaskEdit();
 }
 
@@ -6294,7 +6714,7 @@ function hsCategoryOptions() {
     { id: "all", label: t("Semua", "All") },
     { id: "steel", label: t("Besi & Baja", "Steel") },
     { id: "machinery", label: t("Mesin & Baterai", "Machinery") },
-    { id: "agro", label: t("Sawit & Agro", "Agro") },
+    { id: "agro", label: t("Agro, Pangan & Perikanan", "Agro, Food & Fisheries") },
     { id: "mining", label: t("Tambang", "Mining") },
     { id: "pharma", label: t("Farmasi & Tekstil", "Pharma & Textile") },
   ];
@@ -7063,10 +7483,20 @@ function updateHsPreview() {
 
 function updateOriginDocsSummaryCount() {
   const count = getCheckedValues("originDocsGrid").length;
-  const base = t("Surat Keterangan Asal (SKA / Form FTA) yang Sudah Dimiliki", "Certificates of Origin (SKA / Form FTA) Already Held");
+  const base = t("COO / Surat Keterangan Asal (SKA Preferensial)", "Preferential Certificate of Origin (COO / SKA)");
   $("lblOriginDocsSummary").textContent = count > 0
     ? `${base} (${count} ${t("dipilih", "selected")})`
     : base;
+}
+
+function updateExportOriginDocsSummaryCount() {
+  const count = getCheckedValues("exportOriginDocsGrid").length;
+  const base = t("COO / SKA Preferensial Ekspor (Potongan Bea Masuk Negara Tujuan)", "Outbound Preferential COO / SKA (Destination Duty Relief)");
+  if ($("lblExportOriginDocsSummary")) {
+    $("lblExportOriginDocsSummary").textContent = count > 0
+      ? `${base} (${count} ${t("dipilih", "selected")})`
+      : base;
+  }
 }
 
 function addMaterialRow(mat = {}) {
@@ -7131,6 +7561,10 @@ function setCheckedValues(containerId, values) {
     updateOriginDocsSummaryCount();
     if (set.size > 0) $("originDocsAccordion").open = true;
   }
+  if (containerId === "exportOriginDocsGrid") {
+    updateExportOriginDocsSummaryCount();
+    if (set.size > 0 && $("exportOriginDocsAccordion")) $("exportOriginDocsAccordion").open = true;
+  }
 }
 
 function getCheckedValues(containerId) {
@@ -7143,7 +7577,12 @@ function applyPreset(preset) {
   syncHsCombobox("hsCode");
   $("dispatchCountry").value = p.dispatch_country || "";
   $("asOfDate").value = p.as_of_date || "2025-09-15";
-  $("cifValue").value = p.cif_value ?? "";
+  const impTerm = p.incoterm || "CIF";
+  $("cifValue").value = (p.invoice_value ?? p.cif_value) ?? "";
+  if ($("importFreightUsd")) $("importFreightUsd").value = p.freight_value ?? "";
+  if ($("importInsuranceUsd")) $("importInsuranceUsd").value = p.insurance_value ?? "";
+  if ($("importDefaultIns")) $("importDefaultIns").checked = p.use_default_customs_insurance !== false;
+  setImportIncoterm(impTerm, true);
   $("currency").value = p.currency || "USD";
   $("apiMode").value = p.has_api === false ? "NONE" : (p.api_type || "API-P");
   $("rvcPercent").value = p.rvc_percent ?? "";
@@ -7191,12 +7630,18 @@ function collectPayload() {
   const procKind = $("processKind").value || null;
   const procSat = $("processSatisfied").value;
 
+  const val = computeImportValuation();
   return {
     hs_code: $("hsCode").value.trim(),
     dispatch_country: $("dispatchCountry").value,
     destination_country: "ID",
     as_of_date: $("asOfDate").value,
-    cif_value: $("cifValue").value.trim() || null,
+    incoterm: val.incoterm,
+    invoice_value: val.invoice != null ? String(val.invoice) : null,
+    freight_value: val.freight != null ? String(val.freight) : null,
+    insurance_value: ($("importInsuranceUsd")?.value?.trim() || null),
+    use_default_customs_insurance: Boolean($("importDefaultIns")?.checked),
+    cif_value: val.cif != null ? String(val.cif) : null,
     currency: $("currency").value.trim() || "USD",
     has_api: apiMode !== "NONE",
     api_type: apiMode === "NONE" ? null : apiMode,
@@ -7268,7 +7713,17 @@ function startDraft() {
     updateHsPreview();
     updateRouteVisualizer();
   }
-  $("taskInputs").querySelectorAll("details").forEach(el => el.open = false);
+  $("taskInputs").querySelectorAll("details:not(.coo-accordion)").forEach(el => el.open = false);
+  if (MODE === "import") {
+    if ($("importFreightUsd")) $("importFreightUsd").value = "";
+    if ($("importInsuranceUsd")) $("importInsuranceUsd").value = "";
+    setImportIncoterm("CIF", true);
+  }
+  if (MODE === "export") {
+    if ($("exportFreightUsd")) $("exportFreightUsd").value = "";
+    if ($("exportInsuranceUsd")) $("exportInsuranceUsd").value = "";
+    setExportIncoterm("FOB", true);
+  }
   draftSource = "new";
   refreshDraft();
 }
@@ -7294,10 +7749,20 @@ function reviewRows() {
   }
   if (date) rows.push([t("Tanggal", "Date"), $(date).value]);
   if (amount) {
-    const value = $(amount).value;
     const ccy = MODE === "worksheet" ? ($("wsCurrency").value.trim().toUpperCase() || "USD") : "USD";
-    rows.push([MODE === "regimes" ? t("Nilai", "Value") : (MODE === "export" || MODE === "worksheet") ? "FOB" : "CIF",
-      value && ccy + " " + Number(value).toLocaleString(t("id-ID", "en-US"), { maximumFractionDigits: 2 })]);
+    if (MODE === "import") {
+      const iv = computeImportValuation();
+      const lbl = iv.incoterm === "CIF" ? "CIF" : `CIF (${t("dari", "from")} ${iv.incoterm === "CFR" ? "CFR/CNF" : "FOB"})`;
+      rows.push([lbl, iv.cif != null ? ccy + " " + Number(iv.cif).toLocaleString(t("id-ID", "en-US"), { maximumFractionDigits: 2 }) : ""]);
+    } else if (MODE === "export") {
+      const ev = computeExportValuation();
+      const lbl = ev.incoterm === "FOB" ? "FOB" : `FOB (${t("dari", "from")} ${ev.incoterm === "CFR" ? "CFR/CNF" : "CIF"})`;
+      rows.push([lbl, ev.fob != null ? ccy + " " + Number(ev.fob).toLocaleString(t("id-ID", "en-US"), { maximumFractionDigits: 2 }) : ""]);
+    } else {
+      const value = $(amount).value;
+      rows.push([MODE === "regimes" ? t("Nilai", "Value") : "FOB",
+        value && ccy + " " + Number(value).toLocaleString(t("id-ID", "en-US"), { maximumFractionDigits: 2 })]);
+    }
   }
   if (MODE === "worksheet") {
     const mats = collectWorksheetMaterials();
@@ -8194,18 +8659,45 @@ function renderOptimizationResult(res) {
       </div>
     </div>`;
 
+  const valInfo = res.valuation;
+  const incotermBanner = (valInfo && valInfo.incoterm && valInfo.incoterm !== "CIF" && valInfo.derived_cif_value) ? `
+    <div class="incoterm-result-banner">
+      <span><strong>Incoterms ${esc(valInfo.incoterm === "CFR" ? "CFR / CNF" : valInfo.incoterm)} &rarr; CIF:</strong>
+        ${esc(valInfo.currency || "USD")} ${esc(valInfo.invoice_value)}${valInfo.freight_value != null ? ` + Freight ${esc(valInfo.freight_value)}` : ""}${valInfo.insurance_value != null ? ` + ${valInfo.used_default_customs_insurance ? t("Asuransi 0,5% PMK 144/2022", "Insurance 0.5% PMK 144/2022") : t("Asuransi", "Insurance")} ${esc(valInfo.insurance_value)}` : ""}
+      </span>
+      <strong>CIF = ${esc(valInfo.currency || "USD")} ${esc(valInfo.derived_cif_value)}</strong>
+    </div>` : "";
+
   const activeTaxCard = activeTax ? `
     <div class="card" style="margin-bottom:0;">
-      <h2>${t("Rincian Perhitungan Pajak Impor (PDRI)", "Import Tax Calculation Breakdown")} &mdash; ${winner ? esc(winner.agreement_label) : "MFN"}</h2>
+      <h2>
+        <span>${t("Struktur Pajak Dalam Rangka Impor (PDRI)", "Import Tax Structure (PDRI)")} &mdash; ${winner ? esc(winner.agreement_label) : "MFN"}</span>
+        <span class="pill accent">${esc(valInfo?.incoterm || "CIF")} &rarr; CIF</span>
+      </h2>
+      ${incotermBanner}
+      <div class="pdri-flow-strip" aria-label="${t("Alur struktur PDRI", "PDRI calculation flow")}">
+        <div class="pdri-step"><span class="pdri-step-lbl">CIF</span><span class="pdri-step-val">${esc(activeTax.cif_value)}</span></div>
+        <span class="pdri-op">+</span>
+        <div class="pdri-step"><span class="pdri-step-lbl">BM (${esc(activeTax.duty_percent)}%)</span><span class="pdri-step-val">${esc(activeTax.bm_amount)}</span></div>
+        <span class="pdri-op">=</span>
+        <div class="pdri-step"><span class="pdri-step-lbl">${t("Nilai Impor", "Import Value")}</span><span class="pdri-step-val">${esc(activeTax.nilai_impor)}</span></div>
+        <span class="pdri-op">&rarr;</span>
+        <div class="pdri-step"><span class="pdri-step-lbl">PPN (${esc(activeTax.vat_percent)}%)</span><span class="pdri-step-val">${esc(activeTax.ppn_amount)}</span></div>
+        <span class="pdri-op">+</span>
+        <div class="pdri-step"><span class="pdri-step-lbl">PPh 22 (${esc(activeTax.pph22_percent)}%)</span><span class="pdri-step-val">${esc(activeTax.pph22_amount)}</span></div>
+        <span class="pdri-op">=</span>
+        <div class="pdri-step highlight"><span class="pdri-step-lbl">${t("Total PDRI", "Total Taxes")}</span><span class="pdri-step-val">${esc(activeTax.currency)} ${esc(activeTax.total_import_taxes)}</span></div>
+      </div>
       <table>
-        <thead><tr><th>${t("Komponen Pajak Impor", "Tax Component")}</th><th class="num">${t("Tarif", "Rate")}</th><th class="num">${t("Jumlah", "Amount")} (${esc(activeTax.currency)})</th></tr></thead>
+        <thead><tr><th>${t("Komponen Pajak Impor (PDRI)", "Import Tax Component")}</th><th class="num">${t("Tarif", "Rate")}</th><th class="num">${t("Jumlah", "Amount")} (${esc(activeTax.currency)})</th></tr></thead>
         <tbody>
+          <tr><td>${t("Nilai Pabean (CIF)", "Customs Value (CIF)")}</td><td class="num">&mdash;</td><td class="num">${esc(activeTax.cif_value)}</td></tr>
           <tr><td>Bea Masuk (BM)</td><td class="num">${esc(activeTax.duty_percent)}%</td><td class="num">${esc(activeTax.bm_amount)}</td></tr>
-          <tr><td>Nilai Impor (CIF + Bea Masuk)</td><td class="num">—</td><td class="num">${esc(activeTax.nilai_impor)}</td></tr>
+          <tr><td>Nilai Impor (CIF + Bea Masuk)</td><td class="num">&mdash;</td><td class="num">${esc(activeTax.nilai_impor)}</td></tr>
           <tr><td>PPN Impor</td><td class="num">${esc(activeTax.vat_percent)}%</td><td class="num">${esc(activeTax.ppn_amount)}</td></tr>
           <tr><td>PPh Pasal 22 Impor</td><td class="num">${esc(activeTax.pph22_percent)}%</td><td class="num">${esc(activeTax.pph22_amount)}</td></tr>
-          <tr><td><strong>${t("Total Pajak Impor yang Harus Dibayar", "Total Import Taxes Payable")}</strong></td><td class="num"></td><td class="num"><strong>${esc(activeTax.total_import_taxes)}</strong></td></tr>
-          <tr><td>${t("Total Biaya Barang + Pajak (Landed Cost)", "Total Landed Cost (CIF + Taxes)")}</td><td class="num"></td><td class="num">${esc(activeTax.total_landed_cost)}</td></tr>
+          <tr><td><strong>${t("Total PDRI (BM + PPN + PPh 22)", "Total Import Taxes (PDRI)")}</strong></td><td class="num"></td><td class="num"><strong>${esc(activeTax.total_import_taxes)}</strong></td></tr>
+          <tr><td><strong>${t("Total Biaya Final (CIF + PDRI / Landed Cost)", "Final Landed Cost (CIF + PDRI)")}</strong></td><td class="num"></td><td class="num"><strong>${esc(activeTax.total_landed_cost)}</strong></td></tr>
         </tbody>
       </table>
     </div>` : `<div class="card" style="margin-bottom:0;"><p style="margin:0;color:var(--muted);">${t("Barang dilarang impor — perhitungan pajak tidak berlaku.", "Import prohibited — tax breakdown not applicable.")}</p></div>`;
@@ -8272,7 +8764,7 @@ function renderOptimizationResult(res) {
 
     <div class="report-tab-panel" data-panel="tax">
       ${activeTaxCard}
-      ${!isProhibited ? `<div class="handoff-bar"><span class="handoff-bar-lbl">${t("Langkah berikutnya", "Next Task")}:</span><button type="button" class="btn btn-primary btn-sm" onclick="handoffToDocsTask('import')">📝 ${t("Buka di Studio Generator Dokumen", "Open in Document Studio")} &rarr;</button><button type="button" class="btn btn-secondary btn-sm" onclick="handoffToOrigin()">🔬 ${t("Bedah BOM & RoO", "Inspect BOM & RoO")}</button></div>` : ""}
+      ${!isProhibited ? `<div class="handoff-bar"><span class="handoff-bar-lbl">${t("Langkah berikutnya", "Next Task")}:</span><button type="button" class="btn btn-primary btn-sm" onclick="handoffToDocsTask('import')">📝 ${t("Buka di Studio Generator Dokumen", "Open in Document Studio")} &rarr;</button><button type="button" class="btn btn-secondary btn-sm" onclick="handoffImportToRegimes()">🏛️ ${t("Bandingkan Fasilitas (KITE / KB / Sementara)", "Compare Facilities (KITE / Bonded Zone)")}</button><button type="button" class="btn btn-secondary btn-sm" onclick="handoffToOrigin()">🔬 ${t("Bedah BOM & RoO", "Inspect BOM & RoO")}</button></div>` : ""}
     </div>
     <div class="report-tab-panel hidden" data-panel="lartas">${renderLartasCard(res.lartas)}</div>
     <div class="report-tab-panel hidden" data-panel="checklist">${planHtml}</div>
@@ -8395,7 +8887,11 @@ function applyExportPreset(preset) {
   syncHsCombobox("hsCode");
   $("exportDestCountry").value = p.destination_country || "";
   $("asOfDate").value = p.as_of_date || "2025-09-15";
-  $("fobValue").value = p.fob_value ?? "";
+  const expTerm = p.incoterm || "FOB";
+  $("fobValue").value = (p.invoice_value ?? p.fob_value) ?? "";
+  if ($("exportFreightUsd")) $("exportFreightUsd").value = p.freight_value ?? "";
+  if ($("exportInsuranceUsd")) $("exportInsuranceUsd").value = p.insurance_value ?? "";
+  setExportIncoterm(expTerm, true);
   $("currency").value = p.currency || "USD";
   $("quantityMt").value = p.quantity_mt ?? "";
   $("referencePriceUsd").value = p.reference_price_usd ?? "";
@@ -8416,6 +8912,7 @@ function applyExportPreset(preset) {
   $("bomContainer").innerHTML = "";
   (p.materials || []).forEach(addMaterialRow);
   setCheckedValues("exportDocsGrid", p.provided_export_docs);
+  setCheckedValues("exportOriginDocsGrid", p.provided_origin_docs);
   setCheckedValues("minimalOpsGrid", p.performed_operations);
   updateHsPreview();
   updateRouteVisualizer();
@@ -8443,12 +8940,17 @@ function collectExportPayload() {
   const procKind = $("processKind").value || null;
   const procSat = $("processSatisfied").value;
 
+  const ev = computeExportValuation();
   return {
     hs_code: $("hsCode").value.trim(),
     origin_country: "ID",
     destination_country: $("exportDestCountry").value,
     as_of_date: $("asOfDate").value,
-    fob_value: $("fobValue").value.trim() || null,
+    incoterm: ev.incoterm,
+    invoice_value: ev.invoice != null ? String(ev.invoice) : null,
+    freight_value: ev.freight != null ? String(ev.freight) : null,
+    insurance_value: ev.insurance != null ? String(ev.insurance) : null,
+    fob_value: ev.fob != null ? String(ev.fob) : null,
     currency: $("currency").value.trim() || "USD",
     quantity_mt: $("quantityMt").value.trim() || null,
     reference_price_usd: $("referencePriceUsd").value.trim() || null,
@@ -8464,16 +8966,24 @@ function collectExportPayload() {
     requires_back_to_back: $("requiresBackToBack").checked,
     third_party_invoice_country: $("thirdPartyInvoiceCountry").value.trim() || null,
     provided_export_docs: getCheckedValues("exportDocsGrid"),
+    provided_origin_docs: getCheckedValues("exportOriginDocsGrid"),
     include_explain: $("optExplain").checked,
   };
 }
 
-function renderExportDutyCard(bk) {
+function renderExportDutyCard(bk, valuation = null) {
   if (!bk) return "";
   const tone = statusTone(bk.status);
   const rateText = bk.duty_basis === "SPECIFIC_USD_PER_MT" && bk.specific_rate_usd_per_mt != null
     ? `USD ${bk.specific_rate_usd_per_mt} / Ton`
     : bk.rate_percent != null ? `${bk.rate_percent}%` : "—";
+  const incotermNote = (valuation && valuation.incoterm && valuation.incoterm !== "FOB" && valuation.derived_fob_value) ? `
+    <div class="incoterm-result-banner">
+      <span><strong>Incoterms ${esc(valuation.incoterm === "CFR" ? "CFR / CNF" : valuation.incoterm)} &rarr; FOB (PEB):</strong>
+        ${esc(valuation.currency || "USD")} ${esc(valuation.invoice_value)}${valuation.freight_value != null ? ` − Freight ${esc(valuation.freight_value)}` : ""}${valuation.insurance_value != null ? ` − ${t("Asuransi", "Insurance")} ${esc(valuation.insurance_value)}` : ""}
+      </span>
+      <strong>FOB = ${esc(valuation.currency || "USD")} ${esc(valuation.derived_fob_value)}</strong>
+    </div>` : "";
   const diags = (bk.diagnostics || []).length
     ? `<ul style="margin:10px 0 0;padding-left:18px;font-size:12px;color:var(--text-secondary);">${bk.diagnostics.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : "";
   const bodyHtml = bk.subject_to_export_duty ? `
@@ -8501,6 +9011,7 @@ function renderExportDutyCard(bk) {
       <span>${t("Perhitungan Bea Keluar Ekspor (PMK 38/2024 jo. PMK 68/2025)", "Indonesian Export Duty (Bea Keluar)")}</span>
       <span class="pill ${tone}">${esc(statusLabel(bk.status))}</span>
     </h2>
+    ${incotermNote}
     ${bodyHtml}
     ${diags}
   </div>`;
@@ -8679,7 +9190,7 @@ function renderExportResult(res) {
     </div>
 
     <div class="report-tab-panel" data-panel="duty">
-      ${renderExportDutyCard(res.export_duty)}
+      ${renderExportDutyCard(res.export_duty, res.valuation)}
       ${!isProhibited ? `<div class="handoff-bar"><span class="handoff-bar-lbl">${t("Langkah berikutnya", "Next Task")}:</span><button type="button" class="btn btn-primary btn-sm" onclick="handoffToDocsTask('export')">📝 ${t("Buka di Studio Generator Dokumen", "Open in Document Studio")} &rarr;</button><button type="button" class="btn btn-secondary btn-sm" onclick="handoffToOrigin()">🔬 ${t("Bedah RoO & Kumulasi", "Inspect RoO & Cumulation")}</button></div>` : ""}
     </div>
     <div class="report-tab-panel hidden" data-panel="lartas">${renderExportLartasCard(res.export_lartas)}</div>
@@ -10077,6 +10588,25 @@ function handoffToOrigin() {
   setMode("roo");
   applyRooPreset({payload: {...p, direction, partner_country: direction === "import" ? p.dispatch_country : p.destination_country}});
   reviewTransfer();
+}
+
+function handoffImportToRegimes() {
+  const p = collectPayload();
+  setMode("regimes", () => {
+    applyRegimePreset({
+      payload: {
+        direction: "import",
+        hs_code: p.hs_code || "7209.26.10",
+        as_of_date: p.as_of_date || "2026-06-15",
+        customs_value_usd: p.cif_value || "100000",
+        company_license: p.api_type || (p.has_api === false ? "NONE" : "API-P"),
+        trade_purpose: "commercial_trading",
+        reexport_plan: "NO_REEXPORT",
+        has_fta_partner: true,
+      },
+    });
+    reviewTransfer();
+  });
 }
 
 function handoffFromScreeningToRoo() {
@@ -11866,6 +12396,7 @@ function renderPresetBar() {
 function renderCheckboxGrids() {
   if (!CATALOG) return;
   const prevOrigin = getCheckedValues("originDocsGrid");
+  const prevExportOrigin = getCheckedValues("exportOriginDocsGrid");
   const prevLartas = getCheckedValues("lartasDocsGrid");
   const prevExport = getCheckedValues("exportDocsGrid");
   const prevOps = getCheckedValues("minimalOpsGrid");
@@ -11878,6 +12409,14 @@ function renderCheckboxGrids() {
       <input type="checkbox" value="${esc(d.id)}" onchange="updateOriginDocsSummaryCount()" />
       <span><strong>${esc(docName(d.id, d.label))}</strong><span class="chip-sub">${esc(docSub(d.id, d.label))}</span></span>
     </label>`).join("");
+
+  if ($("exportOriginDocsGrid")) {
+    $("exportOriginDocsGrid").innerHTML = (CATALOG.origin_doc_types || []).map(d => `
+      <label class="check-chip" title="${esc(docSub(d.id, d.label))}">
+        <input type="checkbox" value="${esc(d.id)}" onchange="updateExportOriginDocsSummaryCount()" />
+        <span><strong>${esc(docName(d.id, d.label))}</strong><span class="chip-sub">${esc(docSub(d.id, d.label))}</span></span>
+      </label>`).join("");
+  }
 
   $("lartasDocsGrid").innerHTML = (CATALOG.lartas_doc_types || []).map(d => `
     <label class="check-chip" title="${esc(docSub(d.id, d.label))}">
@@ -11913,6 +12452,7 @@ function renderCheckboxGrids() {
   if ($("rooMinimalOpsGrid")) $("rooMinimalOpsGrid").innerHTML = $("minimalOpsGrid").innerHTML;
 
   setCheckedValues("originDocsGrid", prevOrigin);
+  setCheckedValues("exportOriginDocsGrid", prevExportOrigin);
   setCheckedValues("lartasDocsGrid", prevLartas);
   setCheckedValues("exportDocsGrid", prevExport);
   setCheckedValues("minimalOpsGrid", prevOps);
@@ -12021,11 +12561,22 @@ function applyTranslations() {
   $("directionBadgePill").textContent = MODE === "export" ? t("PEB · Ekspor", "PEB · Export") : t("PIB · Impor", "PIB · Import");
   $("lblHsCode").textContent = t("Komoditas / Kode HS (BTKI 2022)", "Commodity / HS Code (BTKI 2022)");
   $("lblDispatchCountry").textContent = t("Negara Asal Pengiriman", "Origin Country");
-  $("lblCifValue").textContent = t("Nilai Pabean CIF (USD)", "CIF Value (USD)");
+  updateImportIncotermUi();
+  if ($("lblImportIncoterm")) $("lblImportIncoterm").textContent = t("Cara Bayar (Incoterms)", "Valuation Terms (Incoterms)");
+  if ($("lblExportIncoterm")) $("lblExportIncoterm").textContent = t("Cara Bayar (Incoterms)", "Valuation Terms (Incoterms)");
+  if ($("lblImportFreight")) $("lblImportFreight").textContent = t("Biaya Pengiriman / Freight (USD)", "International Freight (USD)");
+  if ($("lblImportInsurance")) $("lblImportInsurance").textContent = t("Asuransi / Insurance (USD)", "Insurance (USD)");
+  if ($("lblImportDefaultIns")) $("lblImportDefaultIns").textContent = t("Gunakan asuransi standar Bea Cukai 0,5% (PMK 144/2022) bila polis tidak dicantumkan", "Apply Indonesian Customs default 0.5% insurance (PMK 144/2022) when omitted");
+  if ($("lblImportCooRole")) $("lblImportCooRole").textContent = t("Diterbitkan eksportir / negara asal", "Issued by exporter / origin country");
   $("lblApiMode").textContent = t("Jenis Izin Impor (API)", "Importer License (API)");
 
   $("lblExportDest").textContent = t("Negara Tujuan Ekspor", "Export Destination");
-  $("lblFobValue").textContent = t("Nilai Ekspor FOB (USD)", "Export FOB Value (USD)");
+  updateExportIncotermUi();
+  if ($("lblExportFreight")) $("lblExportFreight").textContent = t("Biaya Pengiriman / Freight (USD)", "Freight Deduction (USD)");
+  if ($("lblExportInsurance")) $("lblExportInsurance").textContent = t("Asuransi / Insurance (USD)", "Insurance Deduction (USD)");
+  if ($("lblExportCooRole")) $("lblExportCooRole").textContent = t("Diajukan eksportir Indonesia (e-SKA Kemendag)", "Applied by Indonesian exporter (e-SKA Kemendag)");
+  updateOriginDocsSummaryCount();
+  updateExportOriginDocsSummaryCount();
   $("lblQuantityMt").textContent = t("Berat (Ton / MT)", "Weight (MT)");
   $("lblRefPrice").textContent = t("HR Kemendag (USD)", "Ref. Price / HR (USD)");
   $("lblHpePrice").textContent = t("HPE (USD/Ton)", "Export Price / HPE (USD)");
@@ -12787,6 +13338,13 @@ async function init() {
 
   $("rvcSlider").addEventListener("input", () => syncRvcControls(true));
   $("rvcPercent").addEventListener("input", () => syncRvcControls(false));
+  for (const id of ["cifValue", "importFreightUsd", "importInsuranceUsd"]) {
+    $(id)?.addEventListener("input", updateImportIncotermUi);
+  }
+  $("importDefaultIns")?.addEventListener("change", () => { updateImportIncotermUi(); onTaskEdit(); });
+  for (const id of ["fobValue", "exportFreightUsd", "exportInsuranceUsd"]) {
+    $(id)?.addEventListener("input", updateExportIncotermUi);
+  }
 
   $("motionToggleBtn").onclick = () => setMotion(MOTION === "full" ? "reduced" : "full");
   $("themeToggleBtn").onclick = () => setTheme(THEME === "dark" ? "light" : "dark");

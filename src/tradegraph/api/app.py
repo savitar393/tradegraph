@@ -245,6 +245,49 @@ _PRESETS: tuple[dict[str, object], ...] = (
             "include_explain": True,
         },
     },
+    {
+        "id": "sweet-biscuits-my-atiga-bpom",
+        "title": "Sweet Biscuits (MY → ID, 2026) — ATIGA 0% Beats MFN 20% + BPOM Post-Border",
+        "summary": "1905.31.10 (MFN 20%): ATIGA Form D cuts duty to 0% (saves $11,350 PDRI) with BPOM SKI Post-Border + Izin Edar.",
+        "payload": {
+            "hs_code": "1905.31.10",
+            "dispatch_country": "MY",
+            "destination_country": "ID",
+            "as_of_date": "2026-06-15",
+            "cif_value": "50000",
+            "currency": "USD",
+            "has_api": True,
+            "api_type": "API-U",
+            "materials": [],
+            "rvc_percent": "55.00",
+            "provided_origin_docs": ["atigaFormD"],
+            "provided_lartas_docs": [],
+            "include_plan": True,
+            "include_explain": True,
+        },
+    },
+    {
+        "id": "raw-cotton-au-mfn-zero",
+        "title": "Raw Cotton (AU → ID, 2026) — Plant Textile Raw Material MFN 0% & Unrestricted",
+        "summary": "5201.00.00 (Unrestricted): Cotton not carded or combed enjoys 0% MFN & IA-CEPA duty; only PPN 11% + PPh 22 apply.",
+        "payload": {
+            "hs_code": "5201.00.00",
+            "dispatch_country": "AU",
+            "destination_country": "ID",
+            "as_of_date": "2026-06-15",
+            "cif_value": "80000",
+            "currency": "USD",
+            "has_api": True,
+            "api_type": "API-P",
+            "materials": [],
+            "wo_confirmed": True,
+            "rvc_percent": "100.00",
+            "provided_origin_docs": [],
+            "provided_lartas_docs": [],
+            "include_plan": True,
+            "include_explain": True,
+        },
+    },
 )
 
 _EXPORT_PRESETS: tuple[dict[str, object], ...] = (
@@ -353,6 +396,56 @@ _EXPORT_PRESETS: tuple[dict[str, object], ...] = (
             "export_price_usd_per_mt": "4000.00",
             "wo_confirmed": True,
             "rvc_percent": "95.00",
+            "provided_export_docs": [],
+            "include_explain": True,
+        },
+    },
+    {
+        "id": "export-vannamei-shrimp-frozen-jp",
+        "title": "Frozen Vannamei Shrimp (ID → JP) — Perishable Fisheries Export + IJEPA/RCEP WO",
+        "summary": "0306.17.21 (Headless, shell-on): 0% Bea Keluar, free of Kemendag Export Lartas; Indonesian farmed WO qualifies for Form JIEPA & RCEP.",
+        "payload": {
+            "hs_code": "0306.17.21",
+            "origin_country": "ID",
+            "destination_country": "JP",
+            "as_of_date": "2026-06-15",
+            "fob_value": "120000",
+            "currency": "USD",
+            "wo_confirmed": True,
+            "rvc_percent": "100.00",
+            "provided_export_docs": [],
+            "include_explain": True,
+        },
+    },
+    {
+        "id": "export-vannamei-shrimp-fresh-sg",
+        "title": "Fresh/Chilled Vannamei Shrimp (ID → SG) — Non-Frozen Perishable + ATIGA Form D",
+        "summary": "0306.36.32 (Fresh/chilled non-frozen): 0% Bea Keluar; Indonesian aquaculture WO qualifies for e-Form D (ATIGA) & RCEP.",
+        "payload": {
+            "hs_code": "0306.36.32",
+            "origin_country": "ID",
+            "destination_country": "SG",
+            "as_of_date": "2026-06-15",
+            "fob_value": "60000",
+            "currency": "USD",
+            "wo_confirmed": True,
+            "rvc_percent": "100.00",
+            "provided_export_docs": [],
+            "include_explain": True,
+        },
+    },
+    {
+        "id": "export-sweet-biscuits-my-atiga",
+        "title": "Sweet Biscuits (ID → MY) — Processed Food Export + ATIGA Form D",
+        "summary": "1905.31.10 (Non-cocoa sweet biscuits): 0% Bea Keluar, free of Export Lartas; RVC 60% qualifies for ATIGA e-Form D & RCEP.",
+        "payload": {
+            "hs_code": "1905.31.10",
+            "origin_country": "ID",
+            "destination_country": "MY",
+            "as_of_date": "2026-06-15",
+            "fob_value": "75000",
+            "currency": "USD",
+            "rvc_percent": "60.00",
             "provided_export_docs": [],
             "include_explain": True,
         },
@@ -1509,7 +1602,9 @@ def create_app(
             result = optimizer.optimize(spec, agreements=agreements)
         except ValueError as err:
             raise HTTPException(status_code=422, detail=str(err)) from err
-        return result.to_dict()
+        payload = result.to_dict()
+        payload["valuation"] = request.valuation_summary()
+        return payload
 
     @app.post("/api/v1/assess/{agreement}")
     def assess_single_scheme(agreement: str, request: AssessRequest) -> dict[str, object]:
@@ -1557,7 +1652,10 @@ def create_app(
             result = export_advisor.evaluate(spec)
         except ValueError as err:
             raise HTTPException(status_code=422, detail=str(err)) from err
-        return result.to_dict()
+        payload = result.to_dict()
+        payload["valuation"] = request.valuation_summary()
+        payload["provided_origin_docs"] = list(spec.provided_origin_docs)
+        return payload
 
     @app.get("/api/v1/export-duty")
     def check_export_duty(

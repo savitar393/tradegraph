@@ -13,18 +13,18 @@ from tradegraph.optimization.service import MultiFtaOptimizer, ShipmentSpec
 
 FACET_LABELS: dict[str, dict[str, str]] = {
     "sector": {
-        "agro": "Pertanian, Perkebunan & Hasil Hutan",
+        "agro": "Pertanian, Perikanan, Pangan & Perkebunan",
         "mining": "Pertambangan, Mineral & Logam Dasar",
         "steel": "Besi & Baja (HRC / CRC / Tinplate / Skrap)",
         "machinery": "Mesin Mekanik, Pompa & Peralatan Rumah Tangga",
         "electronics": "Elektronik, Baterai EV & Tenaga Listrik",
         "pharma": "Farmasi & Kesehatan (BPOM)",
-        "textile": "Tekstil, Kain & Garmen",
+        "textile": "Tekstil, Kapas, Kain & Garmen",
         "consumer": "Barang Konsumen & Set Bepergian",
     },
     "material_group": {
-        "plant_crop": "Nabati / Tanaman / Sawit / Kakao / Kopi / Getah",
-        "animal_livestock": "Hewani / Ternak / Kulit / Pakan Daging",
+        "plant_crop": "Nabati / Tanaman / Kapas / Sawit / Kakao / Pangan Olahan",
+        "animal_livestock": "Hewani, Perikanan / Udang / Ternak / Kulit",
         "mineral_ore": "Bijih Mineral / Konsentrat / Batu Bara",
         "metal_alloy": "Logam / Besi / Baja / Timah",
         "mechanical_equipment": "Perangkat Mekanik / Pompa / Mesin",

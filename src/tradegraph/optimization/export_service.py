@@ -51,6 +51,7 @@ class ExportSpec:
     requires_back_to_back: bool = False
     third_party_invoice_country: str | None = None
     provided_export_docs: tuple[str, ...] = ()
+    provided_origin_docs: tuple[str, ...] = ()
     include_explain: bool = False
 
     @classmethod
@@ -59,6 +60,7 @@ class ExportSpec:
         dm_wt = raw.get("de_minimis_weight")
         ops = raw.get("performed_operations")
         docs = raw.get("provided_export_docs") or ()
+        orig_docs = raw.get("provided_origin_docs") or ()
         mats = raw.get("materials") or ()
         return cls(
             hs_code=str(raw["hs_code"]),
@@ -92,6 +94,7 @@ class ExportSpec:
                 str(raw["third_party_invoice_country"]) if raw.get("third_party_invoice_country") else None
             ),
             provided_export_docs=tuple(str(d) for d in docs),
+            provided_origin_docs=tuple(str(d) for d in orig_docs),
             include_explain=bool(raw.get("include_explain", False)),
         )
 
@@ -967,7 +970,9 @@ class ExportComplianceAdvisor:
                     "tpi_instruction": win.third_party_invoice_instruction or "",
                     "tpi_country": tpi_country or "",
                 }
-                add_from_template("ORIGIN_PROOF", required_doc=win.origin_proof_doc, params=win_params)
+                provided_origin_set = set(spec.provided_origin_docs)
+                if not (win.origin_proof_doc and win.origin_proof_doc in provided_origin_set):
+                    add_from_template("ORIGIN_PROOF", required_doc=win.origin_proof_doc, params=win_params)
                 if spec.requires_back_to_back and win.back_to_back_status == "ALLOWED":
                     add_from_template("BACK_TO_BACK", required_doc=win.origin_proof_doc, params=win_params)
                 if tpi_country and win.third_party_invoice_instruction:

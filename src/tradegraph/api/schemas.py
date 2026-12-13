@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 import re
 from typing import Literal
 
@@ -40,6 +40,11 @@ class ShipmentRequestBase(BaseModel):
     dispatch_country: str = Field(..., min_length=2, description="Exporting country ISO-2 or KB slug (e.g. TH, CN, JP)")
     destination_country: str = Field(default="ID", description="Destination country (currently ID / indonesia)")
     as_of_date: str = Field(default="2025-09-15", description="Assessment date YYYY-MM-DD")
+    incoterm: Literal["CIF", "CFR", "FOB"] = Field(default="CIF", description="Valuation Incoterms basis (CIF, CFR/CNF, or FOB)")
+    invoice_value: Decimal | None = Field(default=None, ge=0, description="Goods value in chosen Incoterm")
+    freight_value: Decimal | None = Field(default=None, ge=0, description="International freight cost (used when deriving CIF from FOB)")
+    insurance_value: Decimal | None = Field(default=None, ge=0, description="Insurance cost (optional; 0.5% PMK 144/2022 default when enabled)")
+    use_default_customs_insurance: bool = Field(default=False, description="Apply Indonesian Customs default 0.5% insurance (PMK 144/2022)")
     cif_value: Decimal | None = Field(default=None, ge=0, description="Customs CIF value")
     currency: str = Field(default="USD", min_length=3, max_length=6)
     has_api: bool = Field(default=True, description="True if importer holds API-P or API-U (PPh 22 = 2.5% vs 7.5%)")
@@ -70,6 +75,55 @@ class ShipmentRequestBase(BaseModel):
         if not _ISO_DATE_RE.match(text):
             raise ValueError("as_of_date must use YYYY-MM-DD format.")
         return text
+
+    @model_validator(mode="after")
+    def _derive_cif_from_incoterm(self) -> ShipmentRequestBase:
+        if self.cif_value is None and self.invoice_value is not None:
+            inv = self.invoice_value
+            if self.incoterm == "CIF":
+                self.cif_value = inv.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            elif self.incoterm == "CFR":
+                ins = (
+                    self.insurance_value
+                    if self.insurance_value is not None
+                    else (
+                        (inv * Decimal("0.005")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                        if self.use_default_customs_insurance else Decimal("0.00")
+                    )
+                )
+                self.cif_value = (inv + ins).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            elif self.incoterm == "FOB":
+                fr = self.freight_value or Decimal("0.00")
+                base = inv + fr
+                ins = (
+                    self.insurance_value
+                    if self.insurance_value is not None
+                    else (
+                        (base * Decimal("0.005")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                        if self.use_default_customs_insurance else Decimal("0.00")
+                    )
+                )
+                self.cif_value = (base + ins).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        return self
+
+    def valuation_summary(self) -> dict[str, object]:
+        inv = self.invoice_value if self.invoice_value is not None else self.cif_value
+        fr = self.freight_value if self.incoterm == "FOB" else None
+        ins = self.insurance_value
+        if ins is None and self.incoterm in ("FOB", "CFR") and inv is not None and self.use_default_customs_insurance:
+            base = inv + (fr or Decimal("0.00"))
+            ins = (base * Decimal("0.005")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        return {
+            "incoterm": self.incoterm,
+            "currency": self.currency.strip().upper(),
+            "invoice_value": f"{inv:.2f}" if inv is not None else None,
+            "freight_value": f"{fr:.2f}" if fr is not None else None,
+            "insurance_value": f"{ins:.2f}" if ins is not None else None,
+            "used_default_customs_insurance": bool(
+                self.use_default_customs_insurance and self.insurance_value is None and self.incoterm in ("FOB", "CFR")
+            ),
+            "derived_cif_value": f"{self.cif_value:.2f}" if self.cif_value is not None else None,
+        }
 
     def to_shipment_spec(self) -> ShipmentSpec:
         return ShipmentSpec(
@@ -113,6 +167,10 @@ class ExportRequest(BaseModel):
     origin_country: str = Field(default="ID", description="Exporting country (currently ID / indonesia)")
     destination_country: str = Field(..., min_length=2, description="Destination country ISO-2 or slug (e.g. JP, KR, SG, CN, AU)")
     as_of_date: str = Field(default="2025-09-15", description="Export date YYYY-MM-DD")
+    incoterm: Literal["FOB", "CFR", "CIF"] = Field(default="FOB", description="Export invoice Incoterms basis (FOB, CFR/CNF, or CIF)")
+    invoice_value: Decimal | None = Field(default=None, ge=0, description="Export invoice value in chosen Incoterm")
+    freight_value: Decimal | None = Field(default=None, ge=0, description="Freight deducted when deriving FOB from CFR/CIF")
+    insurance_value: Decimal | None = Field(default=None, ge=0, description="Insurance deducted when deriving FOB from CIF")
     fob_value: Decimal | None = Field(default=None, ge=0)
     currency: str = Field(default="USD", min_length=3, max_length=6)
     quantity_mt: Decimal | None = Field(default=None, ge=0, description="Export volume in metric tons (MT) for Bea Keluar calculation")
@@ -130,6 +188,7 @@ class ExportRequest(BaseModel):
     requires_back_to_back: bool = Field(default=False, description="True if splitting/re-exporting under Back-to-Back CO / Movement Certificate")
     third_party_invoice_country: str | None = Field(default=None, description="Optional country issuing Third-Party / Non-Party Invoice")
     provided_export_docs: list[str] = Field(default_factory=list, description="Export docs already held (pebDeclaration, eksportirTerdaftar, persetujuanEkspor, laporanSurveyorEkspor)")
+    provided_origin_docs: list[str] = Field(default_factory=list, description="Outbound COO / e-SKA Preferensial forms already prepared by Indonesian exporter")
     include_explain: bool = False
 
     @field_validator("as_of_date")
@@ -139,6 +198,34 @@ class ExportRequest(BaseModel):
         if not _ISO_DATE_RE.match(text):
             raise ValueError("as_of_date must use YYYY-MM-DD format.")
         return text
+
+    @model_validator(mode="after")
+    def _derive_fob_from_incoterm(self) -> ExportRequest:
+        if self.fob_value is None and self.invoice_value is not None:
+            inv = self.invoice_value
+            if self.incoterm == "FOB":
+                self.fob_value = inv.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            elif self.incoterm == "CFR":
+                fr = self.freight_value or Decimal("0.00")
+                self.fob_value = max(Decimal("0.00"), (inv - fr).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+            elif self.incoterm == "CIF":
+                fr = self.freight_value or Decimal("0.00")
+                ins = self.insurance_value or Decimal("0.00")
+                self.fob_value = max(Decimal("0.00"), (inv - fr - ins).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+        return self
+
+    def valuation_summary(self) -> dict[str, object]:
+        inv = self.invoice_value if self.invoice_value is not None else self.fob_value
+        fr = self.freight_value if self.incoterm in ("CFR", "CIF") else None
+        ins = self.insurance_value if self.incoterm == "CIF" else None
+        return {
+            "incoterm": self.incoterm,
+            "currency": self.currency.strip().upper(),
+            "invoice_value": f"{inv:.2f}" if inv is not None else None,
+            "freight_value": f"{fr:.2f}" if fr is not None else None,
+            "insurance_value": f"{ins:.2f}" if ins is not None else None,
+            "derived_fob_value": f"{self.fob_value:.2f}" if self.fob_value is not None else None,
+        }
 
     def to_export_spec(self) -> ExportSpec:
         return ExportSpec(
@@ -165,6 +252,7 @@ class ExportRequest(BaseModel):
                 self.third_party_invoice_country.strip() if self.third_party_invoice_country else None
             ),
             provided_export_docs=tuple(d.strip() for d in self.provided_export_docs if d.strip()),
+            provided_origin_docs=tuple(d.strip() for d in self.provided_origin_docs if d.strip()),
             include_explain=self.include_explain,
         )
 

@@ -160,6 +160,7 @@ def test_workbench_html_health_catalog_and_regulations(client):
         "7208.10.00", "7209.26.10", "7210.12.10", "8422.11.00", "8507.60.33",
         "3004.10.15", "8413.70.11", "6309.00.00", "8001.10.00", "2604.00.00",
         "1511.10.00", "1801.00.10", "2603.00.00", "1301.90.90",
+        "0306.17.21", "0306.36.32", "1905.31.10", "5201.00.00",
     } <= hs_codes
     agreements_by_slug = {a["slug"]: a for a in c["agreements"]}
     assert set(agreements_by_slug) == {"atiga", "rcep", "acfta", "ijepa", "ikcepa", "iacepa"}
@@ -176,8 +177,8 @@ def test_workbench_html_health_catalog_and_regulations(client):
     assert {d["id"] for d in c["export_lartas_doc_types"]} == {
         "pebDeclaration", "eksportirTerdaftar", "persetujuanEkspor", "laporanSurveyorEkspor",
     }
-    assert len(c["presets"]) == 7
-    assert len(c["export_presets"]) == 6
+    assert len(c["presets"]) == 9
+    assert len(c["export_presets"]) == 9
     assert len(c["worksheet_agreements"]) == 6
     assert len(c["worksheet_presets"]) == 4
     assert len(c["evidence_audit_presets"]) == 3
@@ -750,5 +751,115 @@ def test_user_history_and_saved_cases_crud_and_isolation(client) -> None:
     deleted = client.delete(f"/api/v1/user/records/{rec2_id}", headers=headers_a)
     assert deleted.status_code == 200
     assert client.get("/api/v1/user/records", headers=headers_a).json()["records"] == []
+
+
+def test_stakeholder_hs_expansion_incoterms_coo_and_pdri(client):
+    # 1. Sweet biscuits (1905.31.10 MY -> ID) with FOB + Freight + PMK 144/2022 0.5% auto-insurance
+    #    FOB 50000 + Freight 2000 = 52000; 0.5% insurance = 260.00 -> derived CIF = 52260.00
+    bisc = client.post("/api/v1/optimize", json={
+        "hs_code": "1905.31.10",
+        "dispatch_country": "MY",
+        "as_of_date": "2026-06-15",
+        "incoterm": "FOB",
+        "invoice_value": "50000",
+        "freight_value": "2000",
+        "use_default_customs_insurance": True,
+        "has_api": True,
+        "api_type": "API-U",
+        "rvc_percent": "55.00",
+        "provided_origin_docs": ["atigaFormD"],
+    })
+    assert bisc.status_code == 200
+    b = bisc.json()
+    assert b["valuation"]["incoterm"] == "FOB"
+    assert b["valuation"]["insurance_value"] == "260.00"
+    assert b["valuation"]["used_default_customs_insurance"] is True
+    assert b["valuation"]["derived_cif_value"] == "52260.00"
+    assert b["mfn_duty_percent"] == "20.00"
+    assert b["recommended_agreement"] == "atiga"
+    assert b["lartas"]["status"] == "POST_BORDER_PENDING"
+    atiga_scheme = next(s for s in b["schemes"] if s["agreement"] == "atiga")
+    assert atiga_scheme["applied_duty_percent"] == "0.00"
+    assert atiga_scheme["tax_breakdown"]["cif_value"] == "52260.00"
+
+    # 2. Raw cotton (5201.00.00 AU -> ID): MFN 0% & Unrestricted
+    cotton = client.post("/api/v1/optimize", json={
+        "hs_code": "5201.00.00",
+        "dispatch_country": "AU",
+        "as_of_date": "2026-06-15",
+        "cif_value": "80000",
+        "wo_confirmed": True,
+        "rvc_percent": "100.00",
+    })
+    assert cotton.status_code == 200
+    ct = cotton.json()
+    assert ct["mfn_duty_percent"] == "0.00"
+    assert ct["lartas"]["status"] == "UNRESTRICTED"
+
+    # 3. Frozen Vannamei Shrimp export (0306.17.21 ID -> JP) with CIF -> FOB deduction + outbound COO already prepared
+    shrimp_jp = client.post("/api/v1/export/evaluate", json={
+        "hs_code": "0306.17.21",
+        "destination_country": "JP",
+        "as_of_date": "2026-06-15",
+        "incoterm": "CIF",
+        "invoice_value": "125600",
+        "freight_value": "5000",
+        "insurance_value": "600",
+        "wo_confirmed": True,
+        "rvc_percent": "100.00",
+        "provided_origin_docs": ["ijepaFormJiepa"],
+    })
+    assert shrimp_jp.status_code == 200
+    sj = shrimp_jp.json()
+    assert sj["valuation"]["incoterm"] == "CIF"
+    assert sj["valuation"]["derived_fob_value"] == "120000.00"
+    assert sj["recommended_agreement"] == "ijepa"
+    assert sj["export_duty"]["subject_to_export_duty"] is False
+    assert sj["provided_origin_docs"] == ["ijepaFormJiepa"]
+    assert all(step["required_doc"] != "ijepaFormJiepa" for step in sj["checklist"])
+
+    # 4. Fresh/Chilled Vannamei Shrimp export (0306.36.32 ID -> SG)
+    shrimp_sg = client.post("/api/v1/export/evaluate", json={
+        "hs_code": "0306.36.32",
+        "destination_country": "SG",
+        "as_of_date": "2026-06-15",
+        "fob_value": "60000",
+        "wo_confirmed": True,
+        "rvc_percent": "100.00",
+    })
+    assert shrimp_sg.status_code == 200
+    ss = shrimp_sg.json()
+    assert ss["recommended_agreement"] == "atiga"
+    assert ss["export_duty"]["subject_to_export_duty"] is False
+
+    # 5. HS Classifier discovers all 4 new commodities
+    for query_text, expected_hs in [
+        ("udang vanamei beku", "0306.17.21"),
+        ("udang segar non beku", "0306.36.32"),
+        ("biskuit manis", "1905.31.10"),
+        ("kapas mentah", "5201.00.00"),
+    ]:
+        cls = client.post("/api/v1/hs-classifier/classify", json={"query_text": query_text, "top_k": 3})
+        assert cls.status_code == 200
+        top_codes = [item["hs_code"] for item in cls.json()["candidates"]]
+        assert expected_hs in top_codes, f"{expected_hs} not in {top_codes} for {query_text!r}"
+
+    # 6. Workbench HTML renders Incoterms, prominent COO ownership, PDRI flow strip & facilities handoff
+    html = client.get("/").text
+    for marker in (
+        'data-incoterm="FOB"',
+        'data-exp-incoterm="CIF"',
+        'id="exportOriginDocsGrid"',
+        'Diterbitkan eksportir / negara asal',
+        'Diajukan eksportir Indonesia (e-SKA Kemendag)',
+        'handoffImportToRegimes()',
+        'pdri-flow-strip',
+        '"0306.17.21"',
+        '"0306.36.32"',
+        '"1905.31.10"',
+        '"5201.00.00"',
+    ):
+        assert marker in html, f"Missing UI marker: {marker}"
+
 
 

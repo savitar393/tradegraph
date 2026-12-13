@@ -37348,3 +37348,2405 @@ WHERE {
     OPTIONAL { ?regime tg:hasSourceClause ?clause . }
 }
 ORDER BY ?code""" .
+
+# ============================================================================
+# Stakeholder Exim Expansion: Fisheries (0306.17.21, 0306.36.32), Sweet Biscuits
+# (1905.31.10), and Raw Cotton (5201.00.00) — Extracted from Official BTKI 2022,
+# 6 FTA PMK Schedules, ATIGA/RCEP PSRs, PMK 73/2021, and PerBPOM 28/2023
+# ============================================================================
+
+:psr-atiga-520100 a :ProductSpecificRule,
+        owl:NamedIndividual ;
+    :conciseRuleText "WO, RVC40 or CC" ;
+    :hasPsrAlternative :psr-atiga-520100-alt-1,
+        :psr-atiga-520100-alt-2,
+        :psr-atiga-520100-alt-3 ;
+    :hasSourceClause :atiga-article-26,
+        :staged-psr-atiga-psr22-row-896 ;
+    :psrAgreement :atiga ;
+    :psrForSubheading :hs6-520100 .
+
+:psr-rcep-520100 a :ProductSpecificRule,
+        owl:NamedIndividual ;
+    :conciseRuleText "WO or CC" ;
+    :hasPsrAlternative :psr-rcep-520100-alt-1,
+        :psr-rcep-520100-alt-2 ;
+    :hasSourceClause :pmk209-pasal-4,
+        :staged-psr-rcep-psr22-520100 ;
+    :psrAgreement :rcep ;
+    :psrForSubheading :hs6-520100 .
+
+:psr-rcep-h0306 a :ProductSpecificRule,
+        owl:NamedIndividual ;
+    :conciseRuleText "WO or CC" ;
+    :hasPsrAlternative :psr-rcep-h0306-alt-1,
+        :psr-rcep-h0306-alt-2 ;
+    :hasSourceClause :pmk209-pasal-4,
+        :staged-psr-rcep-psr22-0306 ;
+    :psrAgreement :rcep ;
+    :psrForHeading :hs4-0306 .
+
+:psr-rcep-h1905 a :ProductSpecificRule,
+        owl:NamedIndividual ;
+    :conciseRuleText "CTH or RVC40" ;
+    :hasPsrAlternative :psr-rcep-h1905-alt-1,
+        :psr-rcep-h1905-alt-2 ;
+    :hasSourceClause :staged-psr-rcep-psr22-1905 ;
+    :psrAgreement :rcep ;
+    :psrForHeading :hs4-1905 .
+
+:tariff-acfta-03061721 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-acfta-03061721 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :acfta ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-acfta-03063632 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-acfta-03063632 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :acfta ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-acfta-19053110 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-acfta-19053110 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :acfta ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-acfta-52010000 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-acfta-52010000 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :acfta ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-atiga-03061721 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-393 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :atiga ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-atiga-03063632 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-422 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :atiga ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-atiga-19053110 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-1500 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :atiga ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-atiga-52010000 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-4703 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :atiga ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-iacepa-id-tarif-iacepa-03061721 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-iacepa-03061721 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :iacepa ;
+    :tariffEffectiveFrom "2022-04-01",
+        "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01" ;
+    :tariffEffectiveUntilExclusive "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-iacepa-id-tarif-iacepa-03063632 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-iacepa-03063632 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :iacepa ;
+    :tariffEffectiveFrom "2022-04-01",
+        "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01" ;
+    :tariffEffectiveUntilExclusive "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-iacepa-id-tarif-iacepa-19053110 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-iacepa-19053110 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :iacepa ;
+    :tariffEffectiveFrom "2022-04-01",
+        "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01" ;
+    :tariffEffectiveUntilExclusive "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-iacepa-id-tarif-iacepa-52010000 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-iacepa-52010000 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :iacepa ;
+    :tariffEffectiveFrom "2022-04-01",
+        "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01" ;
+    :tariffEffectiveUntilExclusive "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-ijepa-id-tarif-ijepa-03061721 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-ijepa-03061721 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :ijepa ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-ijepa-id-tarif-ijepa-03063632 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-ijepa-03063632 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :ijepa ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-ijepa-id-tarif-ijepa-19053110 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-ijepa-19053110 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :ijepa ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-ijepa-id-tarif-ijepa-52010000 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-ijepa-52010000 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :ijepa ;
+    :tariffEffectiveFrom "2022-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-ikcepa-id-tarif-ikcepa-03061721 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-ikcepa-03061721 ;
+    :preferentialDutyPercent 5.00 ;
+    :tariffAgreement :ikcepa ;
+    :tariffEffectiveFrom "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01" ;
+    :tariffEffectiveUntilExclusive "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-ikcepa-id-tarif-ikcepa-03063632 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-ikcepa-03063632 ;
+    :preferentialDutyPercent 5.00 ;
+    :tariffAgreement :ikcepa ;
+    :tariffEffectiveFrom "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01" ;
+    :tariffEffectiveUntilExclusive "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-ikcepa-id-tarif-ikcepa-19053110 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-ikcepa-19053110 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :ikcepa ;
+    :tariffEffectiveFrom "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01" ;
+    :tariffEffectiveUntilExclusive "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-ikcepa-id-tarif-ikcepa-52010000 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-ikcepa-52010000 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :ikcepa ;
+    :tariffEffectiveFrom "2023-01-01",
+        "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01" ;
+    :tariffEffectiveUntilExclusive "2024-01-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-asean-03061721-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03061721-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-asean-03061721-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03061721-2023-04-01 ;
+    :preferentialDutyPercent 3.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-asean-03061721-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03061721-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-asean-03061721-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03061721-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-asean-03061721-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03061721-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-asean-03063632-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03063632-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-asean-03063632-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03063632-2023-04-01 ;
+    :preferentialDutyPercent 3.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-asean-03063632-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03063632-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-asean-03063632-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03063632-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-asean-03063632-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-03063632-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-asean-19053110-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-19053110-2023-01-02 ;
+    :preferentialDutyPercent 9.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-asean-19053110-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-19053110-2023-04-01 ;
+    :preferentialDutyPercent 8.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-asean-19053110-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-19053110-2024-04-01 ;
+    :preferentialDutyPercent 7.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-asean-19053110-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-19053110-2025-04-01 ;
+    :preferentialDutyPercent 6.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-asean-19053110-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-19053110-2026-04-01 ;
+    :preferentialDutyPercent 5.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-asean-52010000-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-52010000-2023-01-02 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-asean-52010000-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-52010000-2023-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-asean-52010000-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-52010000-2024-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-asean-52010000-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-52010000-2025-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-asean-52010000-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-asean-52010000-2026-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :brunei,
+        :cambodia,
+        :laos,
+        :malaysia,
+        :myanmar,
+        :philippines,
+        :singapore,
+        :thailand,
+        :vietnam ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-au-03061721-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03061721-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-au-03061721-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03061721-2023-04-01 ;
+    :preferentialDutyPercent 3.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-au-03061721-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03061721-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-au-03061721-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03061721-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-au-03061721-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03061721-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-au-03063632-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03063632-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-au-03063632-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03063632-2023-04-01 ;
+    :preferentialDutyPercent 3.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-au-03063632-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03063632-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-au-03063632-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03063632-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-au-03063632-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-03063632-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-au-19053110-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-19053110-2023-01-02 ;
+    :preferentialDutyPercent 9.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-au-19053110-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-19053110-2023-04-01 ;
+    :preferentialDutyPercent 8.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-au-19053110-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-19053110-2024-04-01 ;
+    :preferentialDutyPercent 7.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-au-19053110-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-19053110-2025-04-01 ;
+    :preferentialDutyPercent 6.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-au-19053110-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-19053110-2026-04-01 ;
+    :preferentialDutyPercent 5.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-au-52010000-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-52010000-2023-01-02 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-au-52010000-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-52010000-2023-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-au-52010000-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-52010000-2024-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-au-52010000-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-52010000-2025-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-au-52010000-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-au-52010000-2026-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :australia ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-cn-03061721-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03061721-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-cn-03061721-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03061721-2023-04-01 ;
+    :preferentialDutyPercent 3.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-cn-03061721-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03061721-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-cn-03061721-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03061721-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-cn-03061721-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03061721-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-cn-03063632-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03063632-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-cn-03063632-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03063632-2023-04-01 ;
+    :preferentialDutyPercent 3.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-cn-03063632-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03063632-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-cn-03063632-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03063632-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-cn-03063632-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-03063632-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-cn-19053110-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-19053110-2023-01-02 ;
+    :preferentialDutyPercent 9.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-cn-19053110-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-19053110-2023-04-01 ;
+    :preferentialDutyPercent 8.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-cn-19053110-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-19053110-2024-04-01 ;
+    :preferentialDutyPercent 7.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-cn-19053110-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-19053110-2025-04-01 ;
+    :preferentialDutyPercent 6.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-cn-19053110-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-19053110-2026-04-01 ;
+    :preferentialDutyPercent 5.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-cn-52010000-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-52010000-2023-01-02 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-cn-52010000-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-52010000-2023-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-cn-52010000-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-52010000-2024-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-cn-52010000-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-52010000-2025-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-cn-52010000-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-cn-52010000-2026-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :china ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-jp-03061721-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-03061721-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-jp-03061721-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-03061721-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-jp-03061721-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-03061721-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-jp-03063632-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-03063632-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-jp-03063632-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-03063632-2023-04-01 ;
+    :preferentialDutyPercent 3.51 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-jp-03063632-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-03063632-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-jp-03063632-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-03063632-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-jp-03063632-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-03063632-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-jp-19053110-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-19053110-2023-01-02 ;
+    :preferentialDutyPercent 9.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-jp-19053110-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-19053110-2023-04-01 ;
+    :preferentialDutyPercent 8.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-jp-19053110-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-19053110-2024-04-01 ;
+    :preferentialDutyPercent 7.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-jp-19053110-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-19053110-2025-04-01 ;
+    :preferentialDutyPercent 6.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-jp-19053110-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-19053110-2026-04-01 ;
+    :preferentialDutyPercent 5.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-jp-52010000-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-52010000-2023-01-02 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-jp-52010000-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-52010000-2023-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-jp-52010000-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-52010000-2024-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-jp-52010000-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-52010000-2025-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-jp-52010000-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-jp-52010000-2026-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :japan ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-kr-03061721-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03061721-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-kr-03061721-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03061721-2023-04-01 ;
+    :preferentialDutyPercent 3.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-kr-03061721-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03061721-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-kr-03061721-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03061721-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-kr-03061721-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03061721-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03061721 .
+
+:tariff-rcep-id-tarif-rcep-kr-03063632-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03063632-2023-01-02 ;
+    :preferentialDutyPercent 4.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-kr-03063632-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03063632-2024-04-01 ;
+    :preferentialDutyPercent 3.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-kr-03063632-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03063632-2025-04-01 ;
+    :preferentialDutyPercent 2.50 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-kr-03063632-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-03063632-2026-04-01 ;
+    :preferentialDutyPercent 2.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-03063632 .
+
+:tariff-rcep-id-tarif-rcep-kr-19053110-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-19053110-2023-01-02 ;
+    :preferentialDutyPercent 9.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-kr-19053110-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-19053110-2023-04-01 ;
+    :preferentialDutyPercent 8.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-kr-19053110-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-19053110-2024-04-01 ;
+    :preferentialDutyPercent 7.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-kr-19053110-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-19053110-2025-04-01 ;
+    :preferentialDutyPercent 6.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-kr-19053110-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-19053110-2026-04-01 ;
+    :preferentialDutyPercent 5.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-19053110 .
+
+:tariff-rcep-id-tarif-rcep-kr-52010000-2023-01-02 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-52010000-2023-01-02 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-01-02" ;
+    :tariffEffectiveUntilExclusive "2023-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-kr-52010000-2023-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-52010000-2023-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2023-04-01" ;
+    :tariffEffectiveUntilExclusive "2024-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-kr-52010000-2024-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-52010000-2024-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2024-04-01" ;
+    :tariffEffectiveUntilExclusive "2025-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-kr-52010000-2025-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-52010000-2025-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2025-04-01" ;
+    :tariffEffectiveUntilExclusive "2026-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-52010000 .
+
+:tariff-rcep-id-tarif-rcep-kr-52010000-2026-04-01 a :TariffRateEntry,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-rcep-kr-52010000-2026-04-01 ;
+    :preferentialDutyPercent 0.00 ;
+    :tariffAgreement :rcep ;
+    :tariffEffectiveFrom "2026-04-01" ;
+    :tariffEffectiveUntilExclusive "2027-04-01" ;
+    :tariffPartnerCountry :southKorea ;
+    :tariffTargetCode :hs-52010000 .
+
+:hs2-19 a :HSChapter,
+        owl:NamedIndividual ;
+    :chapterCode "19" .
+
+:hs2-52 a :HSChapter,
+        owl:NamedIndividual ;
+    :chapterCode "52" .
+
+:hs4-5201 a :HSHeading,
+        owl:NamedIndividual ;
+    :headingChapter :hs2-52 ;
+    :headingCode "5201" .
+
+:hs6-030617 a :HSSubheading,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-393 ;
+    :subheadingCode "030617" ;
+    :subheadingHeading :hs4-0306 .
+
+:hs6-030636 a :HSSubheading,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-422 ;
+    :subheadingCode "030636" ;
+    :subheadingHeading :hs4-0306 .
+
+:hs6-190531 a :HSSubheading,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-1500 ;
+    :subheadingCode "190531" ;
+    :subheadingHeading :hs4-1905 .
+
+:psr-atiga-520100-alt-1 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :alternativeRvcThreshold :atiga-rvc-40-threshold ;
+    :requiresCriterionKind :criterionRVC .
+
+:psr-atiga-520100-alt-2 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :requiresCriterionKind :criterionCC .
+
+:psr-atiga-520100-alt-3 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :requiresCriterionKind :criterionWO .
+
+:psr-rcep-520100-alt-1 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :requiresCriterionKind :criterionCC .
+
+:psr-rcep-520100-alt-2 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :requiresCriterionKind :criterionWO .
+
+:psr-rcep-h0306-alt-1 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :requiresCriterionKind :criterionCC .
+
+:psr-rcep-h0306-alt-2 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :requiresCriterionKind :criterionWO .
+
+:psr-rcep-h1905-alt-1 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :requiresCriterionKind :criterionCTH .
+
+:psr-rcep-h1905-alt-2 a :OriginRuleAlternative,
+        owl:NamedIndividual ;
+    :alternativeRvcThreshold :rcep-rvc-40-threshold ;
+    :requiresCriterionKind :criterionRVC .
+
+:staged-psr-rcep-psr22-520100 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-rcep-psr22 ;
+    :clauseLocator "RCEP Annex 3A HS 2022, p.69 (5201.00)" ;
+    rdfs:comment "RCEP PSR 5201.00: CC" .
+
+:staged-tariff-id-tarif-acfta-03061721 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-46-pmk-010-2022-54d01dcb ;
+    :clauseLocator "Lampiran, baris 393 (0306.17.21)" ;
+    rdfs:comment "ACFTA duty=0.00" .
+
+:staged-tariff-id-tarif-acfta-03063632 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-46-pmk-010-2022-54d01dcb ;
+    :clauseLocator "Lampiran, baris 422 (0306.36.32)" ;
+    rdfs:comment "ACFTA duty=0.00" .
+
+:staged-tariff-id-tarif-acfta-19053110 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-46-pmk-010-2022-54d01dcb ;
+    :clauseLocator "Lampiran, baris 1500 (1905.31.10)" ;
+    rdfs:comment "ACFTA duty=0.00" .
+
+:staged-tariff-id-tarif-acfta-52010000 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-46-pmk-010-2022-54d01dcb ;
+    :clauseLocator "Lampiran, baris 4703 (5201.00.00)" ;
+    rdfs:comment "ACFTA duty=0.00" .
+
+:staged-tariff-id-tarif-atiga-row-4703 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-atiga ;
+    :clauseLocator "Lampiran, baris 4703 (5201.00.00)" ;
+    rdfs:comment "ATIGA duty=0.00" .
+
+:staged-tariff-id-tarif-iacepa-03061721 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-iacepa ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2022-04-01..2023-01-01)" ;
+    rdfs:comment "IACEPA duty=0.00" .
+
+:staged-tariff-id-tarif-iacepa-03063632 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-iacepa ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2022-04-01..2023-01-01)" ;
+    rdfs:comment "IACEPA duty=0.00" .
+
+:staged-tariff-id-tarif-iacepa-19053110 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-iacepa ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2022-04-01..2023-01-01)" ;
+    rdfs:comment "IACEPA duty=0.00" .
+
+:staged-tariff-id-tarif-iacepa-52010000 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-iacepa ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2022-04-01..2023-01-01)" ;
+    rdfs:comment "IACEPA duty=0.00" .
+
+:staged-tariff-id-tarif-ijepa-03061721 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-50-pmk-010-2022-0f962878 ;
+    :clauseLocator "Lampiran, baris 393 (0306.17.21)" ;
+    rdfs:comment "IJEPA duty=0.00" .
+
+:staged-tariff-id-tarif-ijepa-03063632 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-50-pmk-010-2022-0f962878 ;
+    :clauseLocator "Lampiran, baris 422 (0306.36.32)" ;
+    rdfs:comment "IJEPA duty=0.00" .
+
+:staged-tariff-id-tarif-ijepa-19053110 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-50-pmk-010-2022-0f962878 ;
+    :clauseLocator "Lampiran, baris 1500 (1905.31.10)" ;
+    rdfs:comment "IJEPA duty=0.00" .
+
+:staged-tariff-id-tarif-ijepa-52010000 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-50-pmk-010-2022-0f962878 ;
+    :clauseLocator "Lampiran, baris 4703 (5201.00.00)" ;
+    rdfs:comment "IJEPA duty=0.00" .
+
+:staged-tariff-id-tarif-ikcepa-03061721 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-ikcepa ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-01-01..2024-01-01)" ;
+    rdfs:comment "IKCEPA duty=5.00" .
+
+:staged-tariff-id-tarif-ikcepa-03063632 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-ikcepa ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-01-01..2024-01-01)" ;
+    rdfs:comment "IKCEPA duty=5.00" .
+
+:staged-tariff-id-tarif-ikcepa-19053110 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-ikcepa ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-01-01..2024-01-01)" ;
+    rdfs:comment "IKCEPA duty=0.00" .
+
+:staged-tariff-id-tarif-ikcepa-52010000 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-ikcepa ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-01-01..2024-01-01)" ;
+    rdfs:comment "IKCEPA duty=0.00" .
+
+:staged-tariff-id-tarif-mfn-03061721 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-mfn ;
+    :clauseLocator "Lampiran PMK 26/PMK.010/2022, halaman 245 baris 393 (0306.17.21)" ;
+    rdfs:comment "BTKI 2022 MFN 0306.17.21: 5% (Udang vanamei beku, tanpa kepala, dengan ekor)" .
+
+:staged-tariff-id-tarif-mfn-03063632 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-mfn ;
+    :clauseLocator "Lampiran PMK 26/PMK.010/2022, halaman 246 baris 422 (0306.36.32)" ;
+    rdfs:comment "BTKI 2022 MFN 0306.36.32: 5% (Udang vanamei segar/dingin, tidak beku)" .
+
+:staged-tariff-id-tarif-mfn-19053110 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-mfn ;
+    :clauseLocator "Lampiran PMK 26/PMK.010/2022, halaman 281 baris 1500 (1905.31.10)" ;
+    rdfs:comment "BTKI 2022 MFN 1905.31.10: 20% (Biskuit manis tidak mengandung kakao)" .
+
+:staged-tariff-id-tarif-mfn-52010000 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-mfn ;
+    :clauseLocator "Lampiran, baris 4703 (5201.00.00)" ;
+    rdfs:comment "MFN duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-asean-03061721-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-asean-03061721-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=3.50" .
+
+:staged-tariff-id-tarif-rcep-asean-03061721-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-asean-03061721-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-asean-03061721-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-asean-03063632-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-asean-03063632-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=3.50" .
+
+:staged-tariff-id-tarif-rcep-asean-03063632-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-asean-03063632-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-asean-03063632-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-asean-19053110-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=9.00" .
+
+:staged-tariff-id-tarif-rcep-asean-19053110-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=8.00" .
+
+:staged-tariff-id-tarif-rcep-asean-19053110-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=7.00" .
+
+:staged-tariff-id-tarif-rcep-asean-19053110-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=6.00" .
+
+:staged-tariff-id-tarif-rcep-asean-19053110-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=5.00" .
+
+:staged-tariff-id-tarif-rcep-asean-52010000-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-asean-52010000-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-asean-52010000-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-asean-52010000-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-asean-52010000-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-221-pmk-010-2022-3699f4f3 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-au-03061721-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-au-03061721-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=3.50" .
+
+:staged-tariff-id-tarif-rcep-au-03061721-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-au-03061721-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-au-03061721-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-au-03063632-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-au-03063632-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=3.50" .
+
+:staged-tariff-id-tarif-rcep-au-03063632-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-au-03063632-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-au-03063632-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-au-19053110-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=9.00" .
+
+:staged-tariff-id-tarif-rcep-au-19053110-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=8.00" .
+
+:staged-tariff-id-tarif-rcep-au-19053110-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=7.00" .
+
+:staged-tariff-id-tarif-rcep-au-19053110-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=6.00" .
+
+:staged-tariff-id-tarif-rcep-au-19053110-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=5.00" .
+
+:staged-tariff-id-tarif-rcep-au-52010000-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-au-52010000-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-au-52010000-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-au-52010000-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-au-52010000-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-au ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-cn-03061721-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-cn-03061721-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=3.50" .
+
+:staged-tariff-id-tarif-rcep-cn-03061721-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-cn-03061721-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-cn-03061721-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-cn-03063632-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-cn-03063632-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=3.50" .
+
+:staged-tariff-id-tarif-rcep-cn-03063632-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-cn-03063632-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-cn-03063632-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-cn-19053110-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=9.00" .
+
+:staged-tariff-id-tarif-rcep-cn-19053110-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=8.00" .
+
+:staged-tariff-id-tarif-rcep-cn-19053110-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=7.00" .
+
+:staged-tariff-id-tarif-rcep-cn-19053110-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=6.00" .
+
+:staged-tariff-id-tarif-rcep-cn-19053110-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=5.00" .
+
+:staged-tariff-id-tarif-rcep-cn-52010000-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-cn-52010000-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-cn-52010000-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-cn-52010000-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-cn-52010000-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-jdih-kemenkeu-224-pmk-010-2022-5518ea52 ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-jp-03061721-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-jp-03061721-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-jp-03061721-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-jp-03063632-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-jp-03063632-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=3.51" .
+
+:staged-tariff-id-tarif-rcep-jp-03063632-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-jp-03063632-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-jp-03063632-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-jp-19053110-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=9.00" .
+
+:staged-tariff-id-tarif-rcep-jp-19053110-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=8.00" .
+
+:staged-tariff-id-tarif-rcep-jp-19053110-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=7.00" .
+
+:staged-tariff-id-tarif-rcep-jp-19053110-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=6.00" .
+
+:staged-tariff-id-tarif-rcep-jp-19053110-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=5.00" .
+
+:staged-tariff-id-tarif-rcep-jp-52010000-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-jp-52010000-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-jp-52010000-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-jp-52010000-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-jp-52010000-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :staged-source-ref-225-pmk-010-2022-2fe6cebb ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-kr-03061721-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-kr-03061721-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=3.50" .
+
+:staged-tariff-id-tarif-rcep-kr-03061721-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-kr-03061721-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-kr-03061721-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 393 (0306.17.21, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-kr-03063632-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=4.00" .
+
+:staged-tariff-id-tarif-rcep-kr-03063632-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=3.00" .
+
+:staged-tariff-id-tarif-rcep-kr-03063632-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=2.50" .
+
+:staged-tariff-id-tarif-rcep-kr-03063632-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 422 (0306.36.32, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=2.00" .
+
+:staged-tariff-id-tarif-rcep-kr-19053110-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=9.00" .
+
+:staged-tariff-id-tarif-rcep-kr-19053110-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=8.00" .
+
+:staged-tariff-id-tarif-rcep-kr-19053110-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=7.00" .
+
+:staged-tariff-id-tarif-rcep-kr-19053110-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=6.00" .
+
+:staged-tariff-id-tarif-rcep-kr-19053110-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 1500 (1905.31.10, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=5.00" .
+
+:staged-tariff-id-tarif-rcep-kr-52010000-2023-01-02 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-01-02..2023-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-kr-52010000-2023-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2023-04-01..2024-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-kr-52010000-2024-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2024-04-01..2025-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-kr-52010000-2025-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2025-04-01..2026-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:staged-tariff-id-tarif-rcep-kr-52010000-2026-04-01 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-rcep-kr ;
+    :clauseLocator "Lampiran I, baris 4703 (5201.00.00, 2026-04-01..2027-04-01)" ;
+    rdfs:comment "RCEP duty=0.00" .
+
+:hs4-1905 a :HSHeading,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-psr-rcep-psr22-1905 ;
+    :headingChapter :hs2-19 ;
+    :headingCode "1905" .
+
+:staged-psr-atiga-psr22-row-896 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-atiga-psr22 ;
+    :clauseLocator "Annex 3 HS 2022, baris 896 (5201.00)" ;
+    rdfs:comment "ATIGA PSR 5201.00: RVC40 or CC | A regional value content of not less than 40 percent; or A change to subheading 5201.00 from any other chapter" .
+
+:staged-psr-rcep-psr22-0306 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-rcep-psr22 ;
+    :clauseLocator "RCEP Annex 3A HS 2022, p.7 (03.06)" ;
+    rdfs:comment "RCEP PSR 03.06: CC" .
+
+:staged-psr-rcep-psr22-1905 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-rcep-psr22 ;
+    :clauseLocator "RCEP Annex 3A HS 2022, p.22 (19.05)" ;
+    rdfs:comment "RCEP PSR 19.05: CTH or RVC40" .
+
+:hs4-0306 a :HSHeading,
+        owl:NamedIndividual ;
+    :hasSourceClause :staged-psr-rcep-psr22-0306 ;
+    :headingChapter :hs2-03 ;
+    :headingCode "0306" .
+
+:hs6-520100 a :HSSubheading,
+        owl:NamedIndividual ;
+    rdfs:label "5201.00 Cotton, not carded or combed." ;
+    :hasSourceClause :staged-psr-atiga-psr22-row-896 ;
+    :subheadingCode "520100" ;
+    :subheadingHeading :hs4-5201 .
+
+:staged-tariff-id-tarif-atiga-row-1500 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-atiga ;
+    :clauseLocator "Lampiran, baris 1500 (1905.31.10)" ;
+    rdfs:comment "ATIGA duty=0.00" .
+
+:staged-tariff-id-tarif-atiga-row-393 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-atiga ;
+    :clauseLocator "Lampiran, baris 393 (0306.17.21)" ;
+    rdfs:comment "ATIGA duty=0.00" .
+
+:staged-tariff-id-tarif-atiga-row-422 a :SourceClause,
+        owl:NamedIndividual ;
+    :clauseInDocument :source-id-tarif-atiga ;
+    :clauseLocator "Lampiran, baris 422 (0306.36.32)" ;
+    rdfs:comment "ATIGA duty=0.00" .
+
+:hs-03061721 a :HSCode,
+        owl:NamedIndividual ;
+    rdfs:label "0306.17.21 - - - - Tanpa kepala, dengan ekor"@id ;
+    :codeValue "0306.17.21" ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-393,
+        :staged-tariff-id-tarif-mfn-03061721 ;
+    :mfnDutyPercent 5.00 ;
+    :nomenclature "AHTN 2022" ;
+    :tariffSubheading :hs6-030617 .
+
+:hs-03063632 a :HSCode,
+        owl:NamedIndividual ;
+    rdfs:label "0306.36.32 - - - - Udang vanamei (Litopenaeus vannamei)" ;
+    :codeValue "0306.36.32" ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-422,
+        :staged-tariff-id-tarif-mfn-03063632 ;
+    :mfnDutyPercent 5.00 ;
+    :nomenclature "AHTN 2022" ;
+    :tariffSubheading :hs6-030636 .
+
+:hs-19053110 a :HSCode,
+        owl:NamedIndividual ;
+    rdfs:label "1905.31.10 - - - Tidak mengandung kakao"@id ;
+    :codeValue "1905.31.10" ;
+    :hasSourceClause :staged-tariff-id-tarif-atiga-row-1500,
+        :staged-tariff-id-tarif-mfn-19053110 ;
+    :mfnDutyPercent 20.00 ;
+    :nomenclature "AHTN 2022" ;
+    :tariffSubheading :hs6-190531 .
+
+:hs-52010000 a :HSCode,
+        owl:NamedIndividual ;
+    rdfs:label "5201.00.00 Kapas, tidak digaruk atau disisir."@id ;
+    :codeValue "5201.00.00" ;
+    :hasSourceClause :staged-tariff-id-tarif-mfn-52010000 ;
+    :mfnDutyPercent 0.00 ;
+    :nomenclature "AHTN 2022" ;
+    :tariffSubheading :hs6-520100 .
+
+# ATIGA General Rule (PMK 131/PMK.04/2018 Pasal 4 ayat 2 / ATIGA Art. 27-28) & IJEPA WO (PMK 73/PMK.04/2021 Pasal 4 huruf a)
+# for stakeholder-requested fisheries (0306), bakery/biscuits (1905), and raw cotton (5201)
+
+:psr-atiga-h0306 a owl:NamedIndividual, :ProductSpecificRule ;
+    :psrAgreement :atiga ;
+    :psrForHeading :hs4-0306 ;
+    :conciseRuleText "WO, RVC40 or CTH (ATIGA Art. 27-28 / PMK 131/2018 Pasal 4)" ;
+    :hasPsrAlternative :psr-atiga-h0306-alt-1, :psr-atiga-h0306-alt-2, :psr-atiga-h0306-alt-3 ;
+    :hasSourceClause :atiga-article-26 .
+
+:psr-atiga-h0306-alt-1 a owl:NamedIndividual, :OriginRuleAlternative ;
+    :requiresCriterionKind :criterionWO .
+
+:psr-atiga-h0306-alt-2 a owl:NamedIndividual, :OriginRuleAlternative ;
+    :requiresCriterionKind :criterionRVC ;
+    :alternativeRvcThreshold :atiga-rvc-40-threshold .
+
+:psr-atiga-h0306-alt-3 a owl:NamedIndividual, :OriginRuleAlternative ;
+    :requiresCriterionKind :criterionCTH .
+
+:psr-atiga-h1905 a owl:NamedIndividual, :ProductSpecificRule ;
+    :psrAgreement :atiga ;
+    :psrForHeading :hs4-1905 ;
+    :conciseRuleText "RVC40 or CTH (ATIGA Art. 28 / PMK 131/2018 Pasal 4 ayat 2)" ;
+    :hasPsrAlternative :psr-atiga-h1905-alt-1, :psr-atiga-h1905-alt-2 ;
+    :hasSourceClause :atiga-article-26 .
+
+:psr-atiga-h1905-alt-1 a owl:NamedIndividual, :OriginRuleAlternative ;
+    :requiresCriterionKind :criterionRVC ;
+    :alternativeRvcThreshold :atiga-rvc-40-threshold .
+
+:psr-atiga-h1905-alt-2 a owl:NamedIndividual, :OriginRuleAlternative ;
+    :requiresCriterionKind :criterionCTH .
+
+:psr-ijepa-h0306 a owl:NamedIndividual, :ProductSpecificRule ;
+    :psrAgreement :ijepa ;
+    :psrForHeading :hs4-0306 ;
+    :conciseRuleText "WO (PMK 73/2021 Pasal 4 huruf a & Lampiran A angka I.1)" ;
+    :hasPsrAlternative :psr-ijepa-h0306-alt-1 ;
+    :hasSourceClause :pmk73-pasal-4, :pmk73-lampiran-a .
+
+:psr-ijepa-h0306-alt-1 a owl:NamedIndividual, :OriginRuleAlternative ;
+    :requiresCriterionKind :criterionWO .
+
+:psr-ijepa-520100 a owl:NamedIndividual, :ProductSpecificRule ;
+    :psrAgreement :ijepa ;
+    :psrForSubheading :hs6-520100 ;
+    :conciseRuleText "WO (PMK 73/2021 Pasal 4 huruf a & Lampiran A angka I.1)" ;
+    :hasPsrAlternative :psr-ijepa-520100-alt-1 ;
+    :hasSourceClause :pmk73-pasal-4, :pmk73-lampiran-a .
+
+:psr-ijepa-520100-alt-1 a owl:NamedIndividual, :OriginRuleAlternative ;
+    :requiresCriterionKind :criterionWO .
+
+# BPOM Post-Border Lartas for Sweet Biscuits (Pangan Olahan - PerBPOM 28 Tahun 2023 Pasal 3)
+:lartas-bpom-19053110 a owl:NamedIndividual, :ImportRestrictionRule ;
+    :lartasTargetCode :hs-19053110 ;
+    :lartasJurisdiction :jurisdictionIndonesiaCustoms ;
+    :lartasSupervisionMode :supervisionPostBorder ;
+    :lartasCommodityGroup "Pangan Olahan (Biskuit Manis)" ;
+    :lartasEffectiveFrom "2023-12-08" ;
+    :lartasRequiresDocumentType :bpomSkiPostBorder, :bpomIzinEdar ;
+    :hasSourceClause :bpom28-pasal-3-pangan .
+
+# CommodityClassificationProfile entries for Cari Kode HS (BTKI 2022)
+:cls-03061721 a owl:NamedIndividual, :CommodityClassificationProfile ;
+    :profileForHsCode :hs-03061721 ;
+    :classificationDisplayName "Udang Vanamei Beku Tanpa Kepala Dengan Ekor (Frozen HLSO Vannamei Shrimp)" ;
+    :facetSector "agro" ; :facetMaterialGroup "animal_livestock" ;
+    :facetProcessingState "refined_processed" ; :facetIntendedApplication "household_retail" ;
+    :classificationTechnicalCriteria "Udang vanamei (Litopenaeus vannamei) beku, tanpa kepala dengan ekor (HLSO), produk perikanan perishable ekspor/impor" ;
+    :classificationKeywords "udang,udang beku,vanamei,vannamei,shrimp,prawn,frozen shrimp,hlso,perikanan,seafood,perishable,krustasea" .
+
+:cls-03063632 a owl:NamedIndividual, :CommodityClassificationProfile ;
+    :profileForHsCode :hs-03063632 ;
+    :classificationDisplayName "Udang Vanamei Segar atau Dingin / Non-Beku (Fresh/Chilled Vannamei Shrimp)" ;
+    :facetSector "agro" ; :facetMaterialGroup "animal_livestock" ;
+    :facetProcessingState "raw_unprocessed" ; :facetIntendedApplication "household_retail" ;
+    :classificationTechnicalCriteria "Udang vanamei (Litopenaeus vannamei) tidak beku (segar atau dingin / chilled), produk perikanan perishable" ;
+    :classificationKeywords "udang,udang segar,udang dingin,non beku,vanamei,vannamei,fresh shrimp,chilled shrimp,perikanan,seafood,perishable" .
+
+:cls-19053110 a owl:NamedIndividual, :CommodityClassificationProfile ;
+    :profileForHsCode :hs-19053110 ;
+    :classificationDisplayName "Biskuit Manis Tidak Mengandung Kakao (Sweet Biscuits, Non-Cocoa)" ;
+    :facetSector "agro" ; :facetMaterialGroup "plant_crop" ;
+    :facetProcessingState "refined_processed" ; :facetIntendedApplication "household_retail" ;
+    :classificationTechnicalCriteria "Biskuit manis olahan tepung/bakeri tanpa kandungan kakao; wajib SKI BPOM Post-Border & Izin Edar saat impor" ;
+    :classificationKeywords "biskuit,biscuit,cookies,kue kering,biskuit manis,sweet biscuit,snack,pangan olahan,makanan ringan,fmcg,bpom" .
+
+:cls-52010000 a owl:NamedIndividual, :CommodityClassificationProfile ;
+    :profileForHsCode :hs-52010000 ;
+    :classificationDisplayName "Kapas Mentah Tidak Digaruk atau Disisir (Raw Cotton, Not Carded or Combed)" ;
+    :facetSector "textile" ; :facetMaterialGroup "plant_crop" ;
+    :facetProcessingState "raw_unprocessed" ; :facetIntendedApplication "industrial_raw_material" ;
+    :classificationTechnicalCriteria "Serat tumbuhan kapas mentah belum digaruk atau disisir (Pos 52.01); MFN 0% & bebas Lartas bahan baku pemintalan" ;
+    :classificationKeywords "kapas,kapas mentah,raw cotton,cotton,serat kapas,tumbuhan,bahan baku tekstil,pemintalan,spinning" .
