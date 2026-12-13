@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 import hashlib
 import hmac
+import json
 from pathlib import Path
 import re
 import secrets
@@ -129,6 +130,35 @@ class AuthService:
                         expires_at TEXT NOT NULL,
                         FOREIGN KEY (user_id) REFERENCES tg_users(user_id) ON DELETE CASCADE
                     )
+                    """
+                )
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS tg_user_records (
+                        record_id TEXT PRIMARY KEY,
+                        user_id TEXT NOT NULL,
+                        task_mode TEXT NOT NULL,
+                        title TEXT NOT NULL,
+                        hs_code TEXT NOT NULL DEFAULT '',
+                        partner_country TEXT NOT NULL DEFAULT '',
+                        direction TEXT NOT NULL DEFAULT '',
+                        summary TEXT NOT NULL DEFAULT '',
+                        verdict_tone TEXT NOT NULL DEFAULT 'info',
+                        verdict_label TEXT NOT NULL DEFAULT '',
+                        payload_json TEXT NOT NULL,
+                        result_json TEXT NOT NULL DEFAULT '{}',
+                        saved INTEGER NOT NULL DEFAULT 0 CHECK (saved IN (0, 1)),
+                        note TEXT NOT NULL DEFAULT '',
+                        created_at TEXT NOT NULL,
+                        updated_at TEXT NOT NULL,
+                        FOREIGN KEY (user_id) REFERENCES tg_users(user_id) ON DELETE CASCADE
+                    )
+                    """
+                )
+                conn.execute(
+                    """
+                    CREATE INDEX IF NOT EXISTS idx_tg_user_records_owner_updated
+                    ON tg_user_records (user_id, updated_at DESC)
                     """
                 )
         finally:
@@ -325,5 +355,262 @@ class AuthService:
                 ).fetchone()
                 assert row is not None
                 return self._row_to_profile(row)
+        finally:
+            self._close_if_file(conn)
+
+    @staticmethod
+    def _row_to_record(row: sqlite3.Row, *, include_result: bool = False) -> dict[str, object]:
+        try:
+            payload = json.loads(str(row["payload_json"] or "{}"))
+        except json.JSONDecodeError:
+            payload = {}
+        item: dict[str, object] = {
+            "id": str(row["record_id"]),
+            "record_id": str(row["record_id"]),
+            "task_mode": str(row["task_mode"]),
+            "title": str(row["title"]),
+            "hs_code": str(row["hs_code"]),
+            "partner_country": str(row["partner_country"]),
+            "direction": str(row["direction"]),
+            "summary": str(row["summary"]),
+            "verdict_tone": str(row["verdict_tone"]),
+            "verdict_label": str(row["verdict_label"]),
+            "payload": payload,
+            "saved": bool(row["saved"]),
+            "note": str(row["note"]),
+            "created_at": str(row["created_at"]),
+            "updated_at": str(row["updated_at"]),
+        }
+        if include_result:
+            try:
+                item["result"] = json.loads(str(row["result_json"] or "{}"))
+            except json.JSONDecodeError:
+                item["result"] = {}
+        return item
+
+    def create_user_record(
+        self,
+        user_id: str,
+        *,
+        task_mode: str,
+        title: str,
+        hs_code: str = "",
+        partner_country: str = "",
+        direction: str = "",
+        summary: str = "",
+        verdict_tone: str = "info",
+        verdict_label: str = "",
+        payload: dict[str, object] | None = None,
+        result: dict[str, object] | None = None,
+        saved: bool = False,
+        note: str = "",
+    ) -> dict[str, object]:
+        clean_mode = task_mode.strip()[:40]
+        clean_title = title.strip()[:180] or clean_mode
+        if not clean_mode:
+            raise ValueError("task_mode wajib diisi.")
+        tone = verdict_tone if verdict_tone in {"ok", "warn", "prohibited", "info"} else "info"
+        payload_text = json.dumps(payload or {}, ensure_ascii=False, separators=(",", ":"))
+        result_text = json.dumps(result or {}, ensure_ascii=False, separators=(",", ":"))
+        if len(payload_text) > 131072 or len(result_text) > 262144:
+            raise ValueError("Ukuran data riwayat melebihi batas penyimpanan.")
+
+        now = datetime.now(UTC).isoformat()
+        record_id = f"rec-{secrets.token_hex(8)}"
+        conn = self._connect()
+        try:
+            with conn:
+                conn.execute(
+                    """
+                    INSERT INTO tg_user_records (
+                        record_id, user_id, task_mode, title, hs_code, partner_country,
+                        direction, summary, verdict_tone, verdict_label,
+                        payload_json, result_json, saved, note, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        record_id,
+                        user_id,
+                        clean_mode,
+                        clean_title,
+                        hs_code.strip()[:24],
+                        partner_country.strip().upper()[:16],
+                        direction.strip()[:24],
+                        summary.strip()[:360],
+                        tone,
+                        verdict_label.strip()[:90],
+                        payload_text,
+                        result_text,
+                        1 if saved else 0,
+                        note.strip()[:400],
+                        now,
+                        now,
+                    ),
+                )
+                # Keep unsaved automatic history tidy (max 50 unsaved records per user)
+                conn.execute(
+                    """
+                    DELETE FROM tg_user_records
+                    WHERE user_id = ? AND saved = 0 AND record_id NOT IN (
+                        SELECT record_id FROM tg_user_records
+                        WHERE user_id = ? AND saved = 0
+                        ORDER BY updated_at DESC
+                        LIMIT 50
+                    )
+                    """,
+                    (user_id, user_id),
+                )
+                row = conn.execute(
+                    "SELECT * FROM tg_user_records WHERE record_id = ? AND user_id = ?",
+                    (record_id, user_id),
+                ).fetchone()
+                assert row is not None
+                return self._row_to_record(row, include_result=False)
+        finally:
+            self._close_if_file(conn)
+
+    def list_user_records(
+        self,
+        user_id: str,
+        *,
+        saved_only: bool = False,
+        task_mode: str = "",
+        query: str = "",
+        limit: int = 60,
+    ) -> dict[str, object]:
+        clauses = ["user_id = ?"]
+        params: list[object] = [user_id]
+        if saved_only:
+            clauses.append("saved = 1")
+        if task_mode.strip():
+            clauses.append("task_mode = ?")
+            params.append(task_mode.strip())
+        q = query.strip().lower()
+        if q:
+            like = f"%{q}%"
+            clauses.append(
+                "(LOWER(title) LIKE ? OR LOWER(hs_code) LIKE ? OR LOWER(summary) LIKE ? OR LOWER(note) LIKE ? OR LOWER(partner_country) LIKE ?)"
+            )
+            params.extend([like, like, like, like, like])
+        safe_limit = max(1, min(100, int(limit)))
+        params.append(safe_limit)
+
+        conn = self._connect()
+        try:
+            rows = conn.execute(
+                f"""
+                SELECT * FROM tg_user_records
+                WHERE {' AND '.join(clauses)}
+                ORDER BY updated_at DESC
+                LIMIT ?
+                """,
+                params,
+            ).fetchall()
+            counts_row = conn.execute(
+                """
+                SELECT
+                    COUNT(*) AS total_count,
+                    COALESCE(SUM(CASE WHEN saved = 1 THEN 1 ELSE 0 END), 0) AS saved_count
+                FROM tg_user_records
+                WHERE user_id = ?
+                """,
+                (user_id,),
+            ).fetchone()
+            total_count = int(counts_row["total_count"]) if counts_row else 0
+            saved_count = int(counts_row["saved_count"]) if counts_row else 0
+            return {
+                "records": [self._row_to_record(r, include_result=False) for r in rows],
+                "counts": {
+                    "total": total_count,
+                    "saved": saved_count,
+                    "history": max(0, total_count - saved_count),
+                },
+            }
+        finally:
+            self._close_if_file(conn)
+
+    def get_user_record(self, user_id: str, record_id: str) -> dict[str, object]:
+        conn = self._connect()
+        try:
+            row = conn.execute(
+                "SELECT * FROM tg_user_records WHERE record_id = ? AND user_id = ?",
+                (record_id.strip(), user_id),
+            ).fetchone()
+            if row is None:
+                raise KeyError(f"Riwayat {record_id} tidak ditemukan.")
+            return self._row_to_record(row, include_result=True)
+        finally:
+            self._close_if_file(conn)
+
+    def update_user_record(
+        self,
+        user_id: str,
+        record_id: str,
+        *,
+        title: str | None = None,
+        saved: bool | None = None,
+        note: str | None = None,
+    ) -> dict[str, object]:
+        updates: list[str] = []
+        params: list[object] = []
+        if title is not None:
+            clean_title = title.strip()[:180]
+            if not clean_title:
+                raise ValueError("Judul tidak boleh kosong.")
+            updates.append("title = ?")
+            params.append(clean_title)
+        if saved is not None:
+            updates.append("saved = ?")
+            params.append(1 if saved else 0)
+        if note is not None:
+            updates.append("note = ?")
+            params.append(note.strip()[:400])
+        if not updates:
+            return self.get_user_record(user_id, record_id)
+        now = datetime.now(UTC).isoformat()
+        updates.append("updated_at = ?")
+        params.append(now)
+        params.extend([record_id.strip(), user_id])
+
+        conn = self._connect()
+        try:
+            with conn:
+                cur = conn.execute(
+                    f"UPDATE tg_user_records SET {', '.join(updates)} WHERE record_id = ? AND user_id = ?",
+                    params,
+                )
+                if cur.rowcount == 0:
+                    raise KeyError(f"Riwayat {record_id} tidak ditemukan.")
+                row = conn.execute(
+                    "SELECT * FROM tg_user_records WHERE record_id = ? AND user_id = ?",
+                    (record_id.strip(), user_id),
+                ).fetchone()
+                assert row is not None
+                return self._row_to_record(row, include_result=False)
+        finally:
+            self._close_if_file(conn)
+
+    def delete_user_record(self, user_id: str, record_id: str) -> None:
+        conn = self._connect()
+        try:
+            with conn:
+                cur = conn.execute(
+                    "DELETE FROM tg_user_records WHERE record_id = ? AND user_id = ?",
+                    (record_id.strip(), user_id),
+                )
+                if cur.rowcount == 0:
+                    raise KeyError(f"Riwayat {record_id} tidak ditemukan.")
+        finally:
+            self._close_if_file(conn)
+
+    def clear_user_history(self, user_id: str, *, include_saved: bool = False) -> int:
+        conn = self._connect()
+        try:
+            with conn:
+                if include_saved:
+                    cur = conn.execute("DELETE FROM tg_user_records WHERE user_id = ?", (user_id,))
+                else:
+                    cur = conn.execute("DELETE FROM tg_user_records WHERE user_id = ? AND saved = 0", (user_id,))
+                return int(cur.rowcount)
         finally:
             self._close_if_file(conn)

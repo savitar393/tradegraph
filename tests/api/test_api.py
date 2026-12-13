@@ -105,6 +105,18 @@ def test_workbench_html_health_catalog_and_regulations(client):
     assert "COUNTRY_FLAG_SVGS" in home.text
     assert "buildCountryCombobox" in home.text
     assert "filterProofExplorer" in home.text
+    assert "auth-brand-pane" in home.text
+    assert 'autocomplete="current-password"' in home.text
+    assert 'autocomplete="new-password"' in home.text
+    assert "togglePasswordField" in home.text
+    assert "historyDrawer" in home.text
+    assert "/api/v1/user/records" in home.text
+    assert "Audit Kelengkapan Dokumen" in home.text
+    assert "Dasar Pemeriksaan" in home.text
+    assert "Audit Bukti &amp; Konflik (CQ10)" not in home.text
+    assert "KB PlanningEngine" not in home.text
+    assert "Simulasi Counterfactual Diblokir" not in home.text
+    assert "Hasil SHACL" not in home.text
 
     health = client.get("/api/v1/health")
     assert health.status_code == 200
@@ -607,4 +619,123 @@ def test_auth_and_admin_rbac(client) -> None:
     assert lg.status_code == 200
     me_after = client.get("/api/v1/auth/me", headers=user_headers)
     assert me_after.status_code == 401
+
+
+def test_user_history_and_saved_cases_crud_and_isolation(client) -> None:
+    # 1. Anonymous user cannot access /api/v1/user/records
+    assert client.get("/api/v1/user/records").status_code == 401
+    assert client.post("/api/v1/user/records", json={"task_mode": "import", "title": "Test"}).status_code == 401
+
+    # 2. Register two distinct users (A and B)
+    reg_a = client.post(
+        "/api/v1/auth/register",
+        json={
+            "name": "Siti Rahma",
+            "email": "siti.history@impor.co.id",
+            "password": "SitiPassword2026!",
+            "company": "PT Samudera Jaya",
+        },
+    )
+    assert reg_a.status_code == 200
+    headers_a = {"Authorization": f"Bearer {reg_a.json()['token']}"}
+
+    reg_b = client.post(
+        "/api/v1/auth/register",
+        json={
+            "name": "Andi Wijaya",
+            "email": "andi.history@ekspor.co.id",
+            "password": "AndiPassword2026!",
+            "company": "PT Ekspor Prima",
+        },
+    )
+    assert reg_b.status_code == 200
+    headers_b = {"Authorization": f"Bearer {reg_b.json()['token']}"}
+
+    # 3. User A creates an automatic history entry and a bookmarked entry
+    r1 = client.post(
+        "/api/v1/user/records",
+        headers=headers_a,
+        json={
+            "task_mode": "import",
+            "title": "7209.26.10 · Baja Canai Dingin",
+            "hs_code": "7209.26.10",
+            "partner_country": "TH",
+            "direction": "import",
+            "summary": "Tarif terendah: RCEP (6.6%)",
+            "verdict_tone": "ok",
+            "verdict_label": "RCEP 6.6%",
+            "payload": {"hs_code": "7209.26.10", "dispatch_country": "TH", "cif_value": "100000"},
+            "saved": False,
+        },
+    )
+    assert r1.status_code == 201
+    rec1_id = r1.json()["record"]["id"]
+
+    r2 = client.post(
+        "/api/v1/user/records",
+        headers=headers_a,
+        json={
+            "task_mode": "export",
+            "title": "1801.00.10 · Biji Kakao ke Myanmar",
+            "hs_code": "1801.00.10",
+            "partner_country": "MM",
+            "direction": "export",
+            "summary": "Wajib Bea Keluar & ATIGA",
+            "verdict_tone": "warn",
+            "verdict_label": "Bea Keluar",
+            "payload": {"hs_code": "1801.00.10", "destination_country": "MM"},
+            "saved": True,
+            "note": "Kontrak Q1",
+        },
+    )
+    assert r2.status_code == 201
+    rec2_id = r2.json()["record"]["id"]
+
+    # 4. List, filter saved_only, and search query for User A
+    listed = client.get("/api/v1/user/records", headers=headers_a)
+    assert listed.status_code == 200
+    body = listed.json()
+    assert body["counts"] == {"total": 2, "saved": 1, "history": 1}
+    assert len(body["records"]) == 2
+
+    saved_only = client.get("/api/v1/user/records?saved_only=true", headers=headers_a).json()
+    assert len(saved_only["records"]) == 1
+    assert saved_only["records"][0]["id"] == rec2_id
+
+    search_hit = client.get("/api/v1/user/records?q=kakao", headers=headers_a).json()
+    assert [r["id"] for r in search_hit["records"]] == [rec2_id]
+
+    # 5. Update (star + rename + note) and fetch single record
+    patched = client.patch(
+        f"/api/v1/user/records/{rec1_id}",
+        headers=headers_a,
+        json={"title": "Baja Coil Thailand RCEP", "note": "Cek LS sebelum muat", "saved": True},
+    )
+    assert patched.status_code == 200
+    assert patched.json()["record"]["saved"] is True
+    assert patched.json()["record"]["note"] == "Cek LS sebelum muat"
+
+    fetched = client.get(f"/api/v1/user/records/{rec1_id}", headers=headers_a)
+    assert fetched.status_code == 200
+    assert fetched.json()["record"]["payload"]["dispatch_country"] == "TH"
+
+    # 6. Cross-user isolation: User B cannot view, edit, or delete User A's records
+    assert client.get("/api/v1/user/records", headers=headers_b).json()["records"] == []
+    assert client.get(f"/api/v1/user/records/{rec1_id}", headers=headers_b).status_code == 404
+    assert client.patch(f"/api/v1/user/records/{rec1_id}", headers=headers_b, json={"saved": False}).status_code == 404
+    assert client.delete(f"/api/v1/user/records/{rec1_id}", headers=headers_b).status_code == 404
+
+    # 7. Clear unsaved history preserves saved records, then delete remaining
+    unstar = client.patch(f"/api/v1/user/records/{rec1_id}", headers=headers_a, json={"saved": False})
+    assert unstar.status_code == 200
+    cleared = client.delete("/api/v1/user/records?include_saved=false", headers=headers_a)
+    assert cleared.status_code == 200
+    assert cleared.json()["deleted"] == 1
+    remaining = client.get("/api/v1/user/records", headers=headers_a).json()
+    assert [r["id"] for r in remaining["records"]] == [rec2_id]
+
+    deleted = client.delete(f"/api/v1/user/records/{rec2_id}", headers=headers_a)
+    assert deleted.status_code == 200
+    assert client.get("/api/v1/user/records", headers=headers_a).json()["records"] == []
+
 

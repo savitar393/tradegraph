@@ -2132,39 +2132,522 @@
     .doc-meta-strip { grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; }
   }
 
-  /* Modal */
+  /* Modal & Redesigned Split-Panel Auth Dialog */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(5px);
+    background: rgba(10, 22, 34, 0.62);
+    backdrop-filter: blur(6px);
     display: none;
     place-items: center;
-    z-index: 60;
+    z-index: 80;
     padding: 18px;
+    opacity: 0;
+    transition: opacity .22s ease;
   }
-  .modal-backdrop.open { display: grid; }
+  .modal-backdrop.open { display: grid; opacity: 1; }
+  @starting-style {
+    .modal-backdrop.open { opacity: 0; }
+  }
   .auth-modal {
-    background: var(--panel);
+    background: #fdfcf9;
     border: 1px solid var(--border-strong);
-    border-radius: 18px;
-    max-width: 450px;
+    border-radius: 20px;
+    max-width: 780px;
     width: 100%;
     overflow: hidden;
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 28px 64px -18px rgba(10, 24, 38, 0.42), 0 4px 16px -4px rgba(10, 24, 38, 0.14);
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    transform: translateY(0) scale(1);
+    transition: transform .24s var(--ease-fluid);
   }
-  .auth-modal-hero {
-    background: var(--accent-grad);
+  @starting-style {
+    .modal-backdrop.open .auth-modal { transform: translateY(10px) scale(0.985); }
+  }
+  [data-theme="dark"] .auth-modal {
+    background: #102436;
+    border-color: rgba(148, 179, 206, 0.2);
+    box-shadow: 0 32px 72px -14px rgba(0, 0, 0, 0.72);
+  }
+  .auth-brand-pane {
+    position: relative;
+    padding: 26px 24px 22px;
+    color: #eef5f8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    background:
+      linear-gradient(168deg, rgba(12, 27, 42, 0.86) 0%, rgba(13, 35, 52, 0.93) 52%, rgba(9, 24, 37, 0.98) 100%),
+      url("/brand/card-import.jpg") center / cover no-repeat;
+    border-right: 1px solid rgba(148, 185, 210, 0.16);
+  }
+  .auth-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px 3px 4px;
+    border-radius: 11px;
+    background: #152535;
+    border: 1px solid rgba(148, 185, 210, 0.2);
+    width: fit-content;
+  }
+  .auth-brand-logo img { height: 42px; width: auto; display: block; }
+  .auth-brand-copy h3 {
+    margin: 16px 0 6px;
+    font: 700 19px/1.25 var(--font-display);
     color: #ffffff;
-    padding: 20px 24px;
+    letter-spacing: -0.02em;
   }
-  .auth-modal-body { padding: 20px 24px; }
-  .demo-quick-box {
-    background: var(--panel-tint);
-    border: 1px solid var(--accent-border);
-    border-radius: 12px;
-    padding: 12px 14px;
+  .auth-brand-copy p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(226, 238, 246, 0.78);
+  }
+  .auth-perks {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 11px;
+  }
+  .auth-perks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: rgba(236, 244, 249, 0.9);
+  }
+  .auth-perk-ico {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(20, 168, 154, 0.18);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    color: #5eead4;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .auth-perk-ico svg { width: 14px; height: 14px; }
+  .auth-perks strong { display: block; color: #ffffff; font-size: 12.5px; font-weight: 700; margin-bottom: 1px; }
+  .auth-perks span { color: rgba(214, 230, 240, 0.74); font-size: 11.5px; }
+  .auth-brand-foot {
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 185, 210, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: rgba(206, 224, 238, 0.72);
+  }
+  .auth-brand-foot svg { width: 14px; height: 14px; color: #5eead4; flex-shrink: 0; }
+  .auth-form-pane {
+    padding: 24px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .auth-form-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 16px;
+  }
+  .auth-mobile-brand { display: none; margin-bottom: 10px; }
+  .auth-mobile-brand img { height: 24px; width: auto; }
+  .auth-form-head h2 {
+    margin: 0;
+    font: 700 20px/1.25 var(--font-display);
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .auth-form-head p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .auth-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .auth-close-btn:hover { background: var(--panel-3); color: var(--text); border-color: var(--border-strong); }
+  .auth-context-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .auth-context-note svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .auth-error-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--red-soft);
+    border: 1px solid var(--red-border);
+    color: var(--red-text);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .auth-error-alert svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+  .pwd-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .pwd-input-wrap input { padding-right: 42px; width: 100%; }
+  .pwd-toggle-btn {
+    position: absolute;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 7px;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: color .15s ease, background-color .15s ease;
+  }
+  .pwd-toggle-btn:hover { color: var(--text); background: var(--panel-3); }
+  .pwd-toggle-btn svg { width: 16px; height: 16px; }
+  .pwd-strength {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .pwd-strength-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    flex: 1;
+    max-width: 110px;
+  }
+  .pwd-strength-bars i {
+    display: block;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border);
+    transition: background-color .2s ease;
+  }
+  .pwd-strength[data-level="1"] .pwd-strength-bars i:nth-child(1) { background: #ef4444; }
+  .pwd-strength[data-level="2"] .pwd-strength-bars i:nth-child(-n+2) { background: #d97706; }
+  .pwd-strength[data-level="3"] .pwd-strength-bars i { background: #0b7a72; }
+  .auth-submit-btn {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .auth-switch-foot {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .auth-switch-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--accent-text);
+    font: 700 12.5px var(--font-sans);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .auth-switch-link:hover { color: var(--accent-bright); }
+  .demo-quick-box {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .demo-quick-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  @media (max-width: 760px) {
+    .auth-modal { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
+    .auth-brand-pane { display: none; }
+    .auth-mobile-brand { display: block; }
+    .auth-form-pane { padding: 20px 20px 22px; }
+  }
+
+  /* User History & Saved Analyses Slide-Over Drawer */
+  .history-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 34, 0.48);
+    backdrop-filter: blur(4px);
+    z-index: 75;
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease;
+  }
+  .history-backdrop.open { opacity: 1; pointer-events: auto; }
+  .history-drawer {
+    width: min(468px, 100vw);
+    height: 100%;
+    background: #fdfcf9;
+    border-left: 1px solid var(--border-strong);
+    box-shadow: -18px 0 48px -12px rgba(10, 24, 38, 0.28);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform .26s var(--ease-fluid);
+  }
+  .history-backdrop.open .history-drawer { transform: translateX(0); }
+  [data-theme="dark"] .history-drawer {
+    background: #102436;
+    border-left-color: rgba(148, 179, 206, 0.2);
+    box-shadow: -20px 0 56px -10px rgba(0, 0, 0, 0.68);
+  }
+  .history-head {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .history-head h2 { margin: 0; font: 700 17px/1.2 var(--font-display); color: var(--text); }
+  .history-head-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .history-controls {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel-2);
+    display: grid;
+    gap: 10px;
+  }
+  .history-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .history-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+  }
+  .history-card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 13px;
+    background: var(--panel);
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  .history-card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+  }
+  .history-card.is-saved {
+    border-color: rgba(212, 137, 23, 0.42);
+  }
+  .history-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .history-card-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .history-card-time {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .history-card-title {
+    font: 700 13.5px/1.35 var(--font-display);
+    color: var(--text);
+    margin: 0 0 4px;
+    word-break: break-word;
+  }
+  .history-card-summary {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin: 0 0 8px;
+  }
+  .history-card-note {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    background: var(--panel-2);
+    border-left: 2px solid var(--accent-bright);
+    padding: 5px 8px;
+    border-radius: 6px;
+    margin: 0 0 8px;
+  }
+  .history-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .history-icon-group { display: inline-flex; align-items: center; gap: 4px; }
+  .history-ico-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .history-ico-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--panel-3); }
+  .history-ico-btn.is-starred { color: #d97706; border-color: rgba(217, 119, 6, 0.45); background: rgba(217, 119, 6, 0.12); }
+  .history-ico-btn.is-del:hover { color: #dc2626; border-color: rgba(220, 38, 38, 0.45); background: rgba(220, 38, 38, 0.08); }
+  .history-ico-btn svg { width: 14px; height: 14px; }
+  .history-edit-box {
+    margin: 8px 0;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    display: grid;
+    gap: 7px;
+  }
+  .history-edit-box input { height: 34px; font-size: 12.5px; padding: 4px 9px; }
+  .history-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--panel-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .history-empty {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--muted);
+  }
+  .history-empty svg { width: 32px; height: 32px; color: var(--muted); opacity: 0.65; margin-bottom: 8px; }
+  .hdr-history-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-history-count {
+    font: 700 11px/1 var(--mono);
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .btn-save-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 5px 12px;
+    border-radius: 9px;
+    font: 600 12.5px/1.2 var(--font-sans);
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .btn-save-rec:hover { border-color: var(--accent-bright); color: var(--accent-text); background: var(--accent-soft); }
+  .btn-save-rec.is-saved {
+    background: rgba(217, 119, 6, 0.12);
+    border-color: rgba(217, 119, 6, 0.45);
+    color: #b45309;
+  }
+  [data-theme="dark"] .btn-save-rec.is-saved { color: #fbbf24; }
+  .btn-save-rec svg { width: 14px; height: 14px; }
+  .hub-recent-strip {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .hub-recent-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .hub-recent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .hub-recent-card {
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 14px;
+    background: var(--panel);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color .18s ease, transform .18s var(--ease-fluid), box-shadow .18s ease;
+  }
+  .hub-recent-card:hover {
+    border-color: var(--accent-bright);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 
   /* Admin Banner */
@@ -2744,8 +3227,8 @@
               <div class="task-switcher-group-title" id="navGrpRoo">Asal Barang &amp; Simulasi</div>
               <button type="button" class="nav-tab task-switcher-item" id="modeWorksheetBtn" data-search="lembar biaya fta atiga rcep acfta ijepa ikcepa iacepa rvc qvc de minimis berat tekstil vnm fob worksheet hitung biaya bahan">Lembar Biaya FTA (6 FTA)</button>
               <button type="button" class="nav-tab task-switcher-item" id="modeRooBtn" data-search="uji roo asal barang bom kumulasi">Uji Asal Barang (RoO)</button>
-              <button type="button" class="nav-tab task-switcher-item" id="modeEvidenceAuditBtn" data-search="audit bukti konflik cq10 shacl dokumen ska rvc kontradiksi kedaluwarsa">Audit Bukti &amp; Konflik (CQ10)</button>
-              <button type="button" class="nav-tab task-switcher-item" id="modeCounterfactualBtn" data-search="counterfactual what if bom sourcing repair hemat simulasi">Simulasi Hemat Tarif</button>
+              <button type="button" class="nav-tab task-switcher-item" id="modeEvidenceAuditBtn" data-search="audit dokumen ska rvc konflik kedaluwarsa kesesuaian verifikasi">Audit Kelengkapan Dokumen</button>
+              <button type="button" class="nav-tab task-switcher-item" id="modeCounterfactualBtn" data-search="simulasi hemat tarif bom bahan rute fta optimasi">Simulasi Hemat Tarif</button>
             </div>
             <div class="task-switcher-group" data-group="opt">
               <div class="task-switcher-group-title" id="navGrpOpt">Tarif, Ekspor &amp; Fasilitas</div>
@@ -2770,16 +3253,22 @@
     <!-- Compact Right Toolbar -->
     <div class="toolbar-right">
       <div id="guestAuthControls" style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="hdr-btn" id="btnOpenRegister">Daftar</button>
         <button type="button" class="hdr-btn primary" id="btnOpenLogin">Masuk</button>
       </div>
       <div id="userAuthControls" class="hidden" style="display:flex;align-items:center;gap:6px;">
-        <div class="auth-user-pill" title="Akun Aktif">
+        <button type="button" class="hdr-btn hdr-history-btn" id="btnOpenHistory" title="Riwayat &amp; Kasus Tersimpan">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <span id="lblHistoryBtn">Riwayat</span>
+          <span class="hdr-history-count hidden" id="historyCountBadge">0</span>
+        </button>
+        <div class="auth-user-pill" title="Akun Aktif" onclick="openHistoryDrawer()" style="cursor:pointer;">
           <div class="avatar-circle" id="userAvatar">U</div>
           <span style="font-weight:700;max-width:115px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="userNameDisplay">Pengguna</span>
           <span class="hidden" id="userCompanyDisplay"></span>
-          <span class="role-badge user" id="userRoleBadge">USER</span>
+          <span class="role-badge user hidden" id="userRoleBadge">ADMIN</span>
         </div>
-        <button type="button" class="hdr-btn" id="btnSwitchAccount" title="Ganti Akun">Ganti Akun</button>
+        <button type="button" class="hidden" id="btnSwitchAccount" aria-hidden="true"></button>
         <button type="button" class="hdr-btn" id="btnLogout" title="Keluar">Keluar</button>
       </div>
 
@@ -3049,13 +3538,13 @@
         </div>
       </div>
 
-      <!-- TASK: CQ10 EVIDENCE & DOCUMENT CONFLICT AUDIT -->
+      <!-- TASK: DOCUMENT CONSISTENCY & SKA AUDIT -->
       <div id="evidenceAuditBuilderPane" class="hidden">
         <div class="card featured-card" style="margin-bottom:0;">
           <div class="card-header">
-            <h2 class="card-title" id="lblAuditHeading" style="margin:0;">Audit Bukti &amp; Konflik Dokumen (CQ10)</h2>
+            <h2 class="card-title" id="lblAuditHeading" style="margin:0;">Audit Kelengkapan Dokumen</h2>
           </div>
-          <p class="form-intro-note" id="lblAuditSub">Cek konflik angka RVC, SKA kedaluwarsa, dan klaim belum terverifikasi.</p>
+          <p class="form-intro-note" id="lblAuditSub">Periksa selisih angka RVC, masa berlaku SKA, dan kecocokan dokumen pengiriman.</p>
           <div class="route-visualizer" id="auditRouteVisualizer"></div>
           <div class="field">
             <label for="auditHsCode_btn" id="lblAuditHs">Kode HS Produk</label>
@@ -3078,13 +3567,13 @@
           </div>
           <div style="margin:10px 0 14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-              <label id="lblAuditDocs" style="margin:0;font-weight:700;">Daftar Dokumen &amp; Klaim Bukti</label>
+              <label id="lblAuditDocs" style="margin:0;font-weight:700;">Daftar Dokumen Pengiriman</label>
               <button type="button" class="btn btn-secondary btn-sm" id="btnAddAuditDoc">+ Tambah Dokumen</button>
             </div>
             <div id="auditDocsContainer"></div>
           </div>
           <div class="actions-row">
-            <button type="button" class="btn btn-primary" id="btnRunEvidenceAudit" style="flex:1;">Audit Konsistensi &amp; Konflik Bukti</button>
+            <button type="button" class="btn btn-primary" id="btnRunEvidenceAudit" style="flex:1;">Periksa Kesesuaian Dokumen</button>
           </div>
         </div>
       </div>
@@ -3106,7 +3595,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="tempHsCode_btn">Kode HS8 (Terverifikasi KB: 8413.70.11)</label>
+              <label for="tempHsCode_btn">Kode HS Produk (Contoh: 8413.70.11)</label>
               <div class="hs-cb-mount" data-hs-for="tempHsCode"></div>
               <input type="hidden" id="tempHsCode" value="8413.70.11" />
             </div>
@@ -3239,7 +3728,7 @@
       <div id="counterfactualBuilderPane" class="hidden">
         <div class="card featured-card" style="margin-bottom:0;">
           <div class="card-header">
-            <h2 class="card-title" style="margin:0;">Simulasi Hemat Tarif (What-If)</h2>
+            <h2 class="card-title" style="margin:0;">Simulasi Hemat Tarif</h2>
           </div>
           <p class="form-intro-note">Cari perubahan bahan, nilai lokal, atau rute agar tarif lebih hemat.</p>
           <div class="form-step-tabs" id="cfDirTabs" data-active-idx="0" style="margin-bottom:14px;">
@@ -3798,70 +4287,158 @@
   </section>
 </div>
 
-<!-- LOGIN & REGISTER MODAL -->
+<!-- EDITORIAL SPLIT-PANEL LOGIN & REGISTER MODAL -->
 <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" onclick="if(event.target===this) closeAuthModal()">
   <div class="auth-modal">
-    <div class="auth-modal-hero">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+    <!-- Left Editorial Brand Panel -->
+    <aside class="auth-brand-pane" aria-hidden="true">
+      <div>
+        <div class="auth-brand-logo">
+          <img src="/brand/tradegraph-dark.png" alt="TradeGraph" />
+        </div>
+        <div class="auth-brand-copy">
+          <h3 id="authBrandTitle">Ruang kerja kepatuhan pribadi.</h3>
+          <p id="authBrandSub">Simpan hasil analisis tarif, izin Lartas, dan uji asal barang agar tim Anda tidak mulai dari nol.</p>
+        </div>
+        <ul class="auth-perks">
+          <li>
+            <span class="auth-perk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
+            <div><strong id="authPerk1Title">Riwayat otomatis</strong><span id="authPerk1Sub">Setiap analisis impor, ekspor, dan RoO tersimpan rapi.</span></div>
+          </li>
+          <li>
+            <span class="auth-perk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+            <div><strong id="authPerk2Title">Simpan &amp; buka ulang</strong><span id="authPerk2Sub">Tandai kasus penting dan muat kembali ke formulir dalam 1 klik.</span></div>
+          </li>
+          <li>
+            <span class="auth-perk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            <div><strong id="authPerk3Title">Isi otomatis draf dokumen</strong><span id="authPerk3Sub">Nama perusahaan dan penanda tangan otomatis terisi di formulir.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="auth-brand-foot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="authBrandTrust">Sesi terenkripsi · Penyimpanan privat per akun</span>
+      </div>
+    </aside>
+
+    <!-- Right Clean Form Surface -->
+    <div class="auth-form-pane">
+      <div class="auth-mobile-brand">
+        <img src="/brand/tradegraph-light.png" alt="TradeGraph" class="brand-logo-light" />
+        <img src="/brand/tradegraph-dark.png" alt="TradeGraph" class="brand-logo-dark" />
+      </div>
+      <div class="auth-form-head">
         <div>
-          <span class="pill info" style="margin-bottom:8px;">TRADEGRAPH ACCOUNT</span>
-          <h2 style="margin:0;font-size:19px;" id="authModalTitle">Masuk atau Daftar Akun</h2>
-          <p style="margin:4px 0 0;font-size:12.5px;color:rgba(255,255,255,0.88);" id="authModalSub">Login sebagai Pelanggan untuk kalkulator kepatuhan, atau sebagai Admin untuk membuka Admin Dashboard.</p>
+          <h2 id="authModalTitle">Masuk ke TradeGraph</h2>
+          <p id="authModalSub">Akses riwayat analisis dan kasus tersimpan Anda.</p>
         </div>
-        <button type="button" class="hdr-btn" id="btnCloseAuthModal" aria-label="Tutup dialog akun" style="background:rgba(255,255,255,0.18);color:#fff;border:none;padding:4px 10px;">&times;</button>
-      </div>
-    </div>
-    <div class="auth-modal-body">
-      <div class="demo-quick-box hidden" id="demoControls">
-        <div style="font-size:11.5px;font-weight:800;color:var(--accent-text);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;" id="lblQuickDemo">⚡ Masuk Cepat Akun Demo (1-Klik)</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="runDemoLogin('user')">👤 Demo Pelanggan</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="runDemoLogin('admin')">🛡️ Demo Admin</button>
-        </div>
+        <button type="button" class="auth-close-btn" id="btnCloseAuthModal" aria-label="Tutup dialog akun">&times;</button>
       </div>
 
-      <div class="report-tabs" style="margin-bottom:14px;">
-        <button type="button" class="report-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')" style="flex:1;">Masuk (Login)</button>
-        <button type="button" class="report-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')" style="flex:1;">Daftar Baru</button>
+      <div id="authContextNote" class="auth-context-note hidden">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="authContextNoteText">Masuk atau daftar gratis untuk menyimpan hasil analisis ini.</span>
       </div>
 
-      <div id="authErrorBox" class="hidden" style="background:var(--red-soft);border:1px solid var(--red-border);color:var(--red-text);padding:9px 12px;border-radius:9px;font-size:12.5px;margin-bottom:12px;"></div>
+      <div class="form-step-tabs" id="authModeTabs" data-active-idx="0" style="margin-bottom:16px;">
+        <button type="button" class="form-step-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Masuk</button>
+        <button type="button" class="form-step-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Daftar Baru</button>
+      </div>
+
+      <div id="authErrorBox" class="auth-error-alert hidden" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="authErrorText"></span>
+      </div>
 
       <form id="loginForm" onsubmit="submitLogin(event)">
         <div class="field">
-          <label for="loginEmail">Alamat Email</label>
-          <input type="email" id="loginEmail" required placeholder="nama@perusahaan.co.id" />
+          <label for="loginEmail" id="lblLoginEmail">Alamat Email</label>
+          <input type="email" id="loginEmail" name="email" autocomplete="username" spellcheck="false" enterkeyhint="next" required placeholder="nama@perusahaan.co.id" />
         </div>
         <div class="field">
-          <label for="loginPassword">Kata Sandi</label>
-          <input type="password" id="loginPassword" required placeholder="••••••••" />
+          <label for="loginPassword" id="lblLoginPassword">Kata Sandi</label>
+          <div class="pwd-input-wrap">
+            <input type="password" id="loginPassword" name="password" autocomplete="current-password" enterkeyhint="done" required placeholder="Masukkan kata sandi" />
+            <button type="button" class="pwd-toggle-btn" onclick="togglePasswordField('loginPassword', this)" aria-label="Tampilkan kata sandi" aria-pressed="false"></button>
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Masuk ke TradeGraph</button>
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="btnSubmitLogin">Masuk</button>
+        <div class="auth-switch-foot">
+          <span id="lblSwitchToReg">Belum punya akun?</span>
+          <button type="button" class="auth-switch-link" id="btnSwitchToReg" onclick="switchAuthTab('register')">Daftar gratis</button>
+        </div>
       </form>
 
       <form id="registerForm" class="hidden" onsubmit="submitRegister(event)">
         <div class="grid-2">
           <div class="field">
-            <label for="regName">Nama Lengkap</label>
-            <input type="text" id="regName" required placeholder="Budi Santoso" />
+            <label for="regName" id="lblRegName">Nama Lengkap</label>
+            <input type="text" id="regName" name="name" autocomplete="name" enterkeyhint="next" required placeholder="Budi Santoso" />
           </div>
           <div class="field">
-            <label for="regCompany">Nama Perusahaan</label>
-            <input type="text" id="regCompany" placeholder="PT Logistik Nusantara" />
+            <label for="regCompany" id="lblRegCompany">Perusahaan (opsional)</label>
+            <input type="text" id="regCompany" name="organization" autocomplete="organization" enterkeyhint="next" placeholder="PT Logistik Nusantara" />
           </div>
         </div>
         <div class="field">
-          <label for="regEmail">Alamat Email</label>
-          <input type="email" id="regEmail" required placeholder="budi@perusahaan.co.id" />
+          <label for="regEmail" id="lblRegEmail">Alamat Email</label>
+          <input type="email" id="regEmail" name="email" autocomplete="username" spellcheck="false" enterkeyhint="next" required placeholder="budi@perusahaan.co.id" />
         </div>
         <div class="field">
-          <label for="regPassword">Kata Sandi (Min. 6 Karakter)</label>
-          <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter" />
+          <label for="regPassword" id="lblRegPassword">Kata Sandi</label>
+          <div class="pwd-input-wrap">
+            <input type="password" id="regPassword" name="new-password" autocomplete="new-password" enterkeyhint="done" required minlength="6" placeholder="Minimal 6 karakter" oninput="updatePasswordStrength(this.value)" />
+            <button type="button" class="pwd-toggle-btn" onclick="togglePasswordField('regPassword', this)" aria-label="Tampilkan kata sandi" aria-pressed="false"></button>
+          </div>
+          <div class="pwd-strength hidden" id="regPwdStrength" data-level="1">
+            <span class="pwd-strength-bars"><i></i><i></i><i></i></span>
+            <span id="regPwdStrengthLabel"></span>
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Buat Akun Pelanggan</button>
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="btnSubmitRegister">Buat Akun</button>
+        <div class="auth-switch-foot">
+          <span id="lblSwitchToLogin">Sudah punya akun?</span>
+          <button type="button" class="auth-switch-link" id="btnSwitchToLogin" onclick="switchAuthTab('login')">Masuk di sini</button>
+        </div>
       </form>
+
+      <div class="demo-quick-box hidden" id="demoControls">
+        <div class="demo-quick-label" id="lblQuickDemo">Masuk cepat demo lokal</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="runDemoLogin('user')">Demo Pelanggan</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="runDemoLogin('admin')">Demo Admin</button>
+        </div>
+      </div>
     </div>
   </div>
+</div>
+
+<!-- USER HISTORY & SAVED CASES SLIDE-OVER DRAWER -->
+<div class="history-backdrop" id="historyBackdrop" role="dialog" aria-modal="true" aria-labelledby="historyDrawerTitle" onclick="if(event.target===this) closeHistoryDrawer()">
+  <aside class="history-drawer" id="historyDrawer">
+    <div class="history-head">
+      <div>
+        <h2 id="historyDrawerTitle">Riwayat &amp; Tersimpan</h2>
+        <div class="history-head-sub" id="historyDrawerSub">Analisis terbaru dan kasus yang Anda tandai</div>
+      </div>
+      <button type="button" class="auth-close-btn" id="btnCloseHistory" aria-label="Tutup riwayat" onclick="closeHistoryDrawer()">&times;</button>
+    </div>
+    <div class="history-controls">
+      <div class="history-filter-row" role="group" aria-label="Filter riwayat">
+        <button type="button" class="proof-filter-btn active" id="histFilterAll" onclick="setHistoryFilter('all')">Semua (0)</button>
+        <button type="button" class="proof-filter-btn" id="histFilterSaved" onclick="setHistoryFilter('saved')">Tersimpan (0)</button>
+      </div>
+      <div class="hs-cb-search-wrap">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="historySearchInput" class="hs-cb-search" placeholder="Cari kode HS, komoditas, atau catatan..." oninput="onHistorySearchInput(this.value)" />
+      </div>
+    </div>
+    <div class="history-list" id="historyList"></div>
+    <div class="history-foot">
+      <span id="historyFootMeta">0 tersimpan</span>
+      <button type="button" class="btn btn-reset btn-sm hidden" id="btnClearHistory" onclick="clearUnsavedHistory()">Hapus riwayat</button>
+    </div>
+  </aside>
 </div>
 
 <footer class="app-footer admin-only" style="justify-content:flex-end;">
@@ -4215,7 +4792,7 @@ const FRIENDLY_STATUS = {
     NOT_SATISFIED: "Tidak Terpenuhi",
     UNDETERMINED: "Belum Lengkap / Perlu Bukti",
     NOT_APPLICABLE: "Dikecualikan / Tidak Berlaku",
-    OUT_OF_COVERAGE: "Di Luar Cakupan KB",
+    OUT_OF_COVERAGE: "Belum Tercakup",
     APPLICABLE: "Dikenakan Bea Keluar",
     ZERO_RATE: "Tarif Bea Keluar 0%",
     NOT_SUBJECT: "Bebas Bea Keluar",
@@ -4262,14 +4839,14 @@ const FRIENDLY_STATUS = {
     WITHIN_LIMIT: "Dalam Batas",
     OVER_LIMIT: "Melebihi Batas",
     REVIEW: "Perlu Bukti Lain",
-    CONFLICT_DETECTED: "Konflik Fakta Terdeteksi",
-    EVIDENCE_MISMATCH: "Ketidakcocokan Bukti (SHACL)",
-    UNVERIFIED_ONLY: "Klaim Belum Diverifikasi",
-    CONSISTENT_ADMITTED: "Konsisten & Lolos SHACL",
-    VALID_ADMITTED: "Sah & Diterima",
-    CONTRADICTION: "Konflik Fakta",
+    CONFLICT_DETECTED: "Ada Selisih Antar-Dokumen",
+    EVIDENCE_MISMATCH: "Dokumen Tidak Sesuai",
+    UNVERIFIED_ONLY: "Dokumen Belum Disahkan",
+    CONSISTENT_ADMITTED: "Dokumen Konsisten",
+    VALID_ADMITTED: "Sesuai & Lengkap",
+    CONTRADICTION: "Selisih Data",
     MISMATCH: "Tidak Cocok Konteks",
-    UNVERIFIED_CLAIM: "Belum Diverifikasi",
+    UNVERIFIED_CLAIM: "Belum Disahkan",
   },
   en: {
     CLEAR: "Clear / No Permit Needed",
@@ -4292,7 +4869,7 @@ const FRIENDLY_STATUS = {
     NOT_SATISFIED: "Not Satisfied",
     UNDETERMINED: "Evidence Pending",
     NOT_APPLICABLE: "Exempt / Not Applicable",
-    OUT_OF_COVERAGE: "Out of KB Coverage",
+    OUT_OF_COVERAGE: "Outside Supported Scope",
     APPLICABLE: "Subject to Export Duty",
     ZERO_RATE: "0% Export Duty",
     NOT_SUBJECT: "Free of Export Duty",
@@ -4339,14 +4916,14 @@ const FRIENDLY_STATUS = {
     WITHIN_LIMIT: "Within Limit",
     OVER_LIMIT: "Over Limit",
     REVIEW: "Needs Evidence",
-    CONFLICT_DETECTED: "Factual Conflict Detected",
-    EVIDENCE_MISMATCH: "Evidence Mismatch (SHACL)",
-    UNVERIFIED_ONLY: "Unverified Claims Only",
-    CONSISTENT_ADMITTED: "Consistent & Admitted",
-    VALID_ADMITTED: "Valid & Admitted",
-    CONTRADICTION: "Contradiction",
+    CONFLICT_DETECTED: "Document Conflict Detected",
+    EVIDENCE_MISMATCH: "Document Mismatch",
+    UNVERIFIED_ONLY: "Unverified Documents",
+    CONSISTENT_ADMITTED: "Documents Consistent",
+    VALID_ADMITTED: "Valid & Complete",
+    CONTRADICTION: "Data Conflict",
     MISMATCH: "Context Mismatch",
-    UNVERIFIED_CLAIM: "Unverified Claim",
+    UNVERIFIED_CLAIM: "Unverified",
   },
 };
 
@@ -4398,7 +4975,91 @@ function switchAdminSubTab(tabId) {
   $("adminTabUsers").classList.toggle("hidden", tabId !== "users");
 }
 
-/* --- AUTHENTICATION & STRICT ROLE SEPARATION --- */
+/* --- AUTHENTICATION, PASSWORD UX & USER HISTORY STORAGE --- */
+const AUTH_ICONS = {
+  eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`,
+  star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  starFill: `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
+};
+
+let USER_RECORDS = [];
+let USER_RECORDS_COUNTS = { total: 0, saved: 0, history: 0 };
+let HISTORY_FILTER = "all";
+let HISTORY_QUERY = "";
+let CURRENT_RECORD_ID = null;
+let CURRENT_RECORD_SAVED = false;
+let LAST_RECORDED_SEQ = -1;
+let PENDING_SAVE_AFTER_AUTH = false;
+let EDITING_RECORD_ID = null;
+let LAST_HISTORY_TRIGGER = null;
+
+function initPasswordToggles() {
+  document.querySelectorAll(".pwd-toggle-btn").forEach(btn => {
+    const shown = btn.getAttribute("aria-pressed") === "true";
+    btn.innerHTML = shown ? AUTH_ICONS.eyeOff : AUTH_ICONS.eye;
+    btn.setAttribute("aria-label", shown ? t("Sembunyikan kata sandi", "Hide password") : t("Tampilkan kata sandi", "Show password"));
+  });
+}
+
+function togglePasswordField(inputId, btn) {
+  const inp = $(inputId);
+  if (!inp || !btn) return;
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  btn.setAttribute("aria-pressed", show ? "true" : "false");
+  btn.innerHTML = show ? AUTH_ICONS.eyeOff : AUTH_ICONS.eye;
+  btn.setAttribute("aria-label", show ? t("Sembunyikan kata sandi", "Hide password") : t("Tampilkan kata sandi", "Show password"));
+  inp.focus();
+}
+
+function updatePasswordStrength(pwd) {
+  const wrap = $("regPwdStrength");
+  const lbl = $("regPwdStrengthLabel");
+  if (!wrap || !lbl) return;
+  const val = String(pwd || "");
+  if (!val) {
+    wrap.classList.add("hidden");
+    return;
+  }
+  wrap.classList.remove("hidden");
+  let score = 1;
+  if (val.length >= 8 && (/[A-Z]/.test(val) || /\d/.test(val))) score = 2;
+  if (val.length >= 10 && /[A-Z]/.test(val) && /\d/.test(val) && /[^A-Za-z0-9]/.test(val)) score = 3;
+  else if (val.length >= 12 && /[a-z]/.test(val) && /\d/.test(val)) score = 3;
+  if (val.length < 6) score = 1;
+  wrap.dataset.level = String(score);
+  lbl.textContent = val.length < 6
+    ? t("Minimal 6 karakter", "At least 6 characters")
+    : score === 1 ? t("Cukup singkat", "Fair")
+    : score === 2 ? t("Baik", "Good")
+    : t("Kuat", "Strong");
+}
+
+function setAuthError(msg) {
+  const box = $("authErrorBox");
+  const txt = $("authErrorText");
+  if (!box || !txt) return;
+  if (!msg) {
+    box.classList.add("hidden");
+    txt.textContent = "";
+    return;
+  }
+  txt.textContent = msg;
+  box.classList.remove("hidden");
+}
+
+function updateHistoryBadge() {
+  const badge = $("historyCountBadge");
+  if (!badge) return;
+  const total = Number(USER_RECORDS_COUNTS?.total || 0);
+  badge.textContent = String(total);
+  badge.classList.toggle("hidden", total <= 0);
+}
+
 function applyAuthState() {
   const isAdmin = Boolean(CURRENT_USER && CURRENT_USER.role === "admin");
   document.body.classList.toggle("is-admin", isAdmin);
@@ -4410,30 +5071,51 @@ function applyAuthState() {
     $("userCompanyDisplay").textContent = CURRENT_USER.company || CURRENT_USER.email;
     $("userAvatar").textContent = (CURRENT_USER.name || "U").trim().charAt(0).toUpperCase();
     const badge = $("userRoleBadge");
-    badge.textContent = isAdmin ? "ADMIN" : t("PELANGGAN", "CUSTOMER");
-    badge.className = `role-badge ${isAdmin ? "admin" : "user"}`;
+    badge.textContent = "ADMIN";
+    badge.className = `role-badge admin${isAdmin ? "" : " hidden"}`;
+    fetchUserRecords();
   } else {
     $("guestAuthControls").classList.remove("hidden");
     $("userAuthControls").classList.add("hidden");
+    USER_RECORDS = [];
+    USER_RECORDS_COUNTS = { total: 0, saved: 0, history: 0 };
+    CURRENT_RECORD_ID = null;
+    CURRENT_RECORD_SAVED = false;
+    updateHistoryBadge();
+    closeHistoryDrawer();
     if (MODE === "gov") setMode("import");
+    if (MODE === "hub") renderTaskHubSections();
   }
+  if ($("assessment")?.dataset.stage === "done") showAssessmentBar("done");
   updateHsPreview();
 }
 
 let LAST_MODAL_TRIGGER = null;
 
-function openAuthModal(defaultTab = "login") {
+function openAuthModal(defaultTab = "login", { contextNote = "" } = {}) {
   LAST_MODAL_TRIGGER = document.activeElement;
-  $("authErrorBox").classList.add("hidden");
+  setAuthError("");
+  const noteEl = $("authContextNote");
+  const noteTxt = $("authContextNoteText");
+  if (noteEl && noteTxt) {
+    if (contextNote) {
+      noteTxt.textContent = contextNote;
+      noteEl.classList.remove("hidden");
+    } else {
+      noteEl.classList.add("hidden");
+    }
+  }
+  initPasswordToggles();
   switchAuthTab(defaultTab);
   $("authModal").classList.add("open");
-  requestAnimationFrame(() => $("loginEmail")?.focus());
+  requestAnimationFrame(() => $(defaultTab === "register" ? "regName" : "loginEmail")?.focus());
 }
 
 function closeAuthModal() {
   const modal = $("authModal");
   if (!modal || !modal.classList.contains("open")) return;
   modal.classList.remove("open");
+  PENDING_SAVE_AFTER_AUTH = false;
   if (LAST_MODAL_TRIGGER && typeof LAST_MODAL_TRIGGER.focus === "function") {
     LAST_MODAL_TRIGGER.focus();
   }
@@ -4442,15 +5124,49 @@ function closeAuthModal() {
 
 function switchAuthTab(tab) {
   const isLogin = tab === "login";
+  const tabs = $("authModeTabs");
+  if (tabs) tabs.dataset.activeIdx = isLogin ? "0" : "1";
   $("tabLoginBtn").classList.toggle("active", isLogin);
   $("tabRegisterBtn").classList.toggle("active", !isLogin);
   $("loginForm").classList.toggle("hidden", !isLogin);
   $("registerForm").classList.toggle("hidden", isLogin);
-  $("authErrorBox").classList.add("hidden");
+  if ($("authModalTitle")) {
+    $("authModalTitle").textContent = isLogin
+      ? t("Masuk ke TradeGraph", "Sign in to TradeGraph")
+      : t("Buat akun baru", "Create your account");
+  }
+  if ($("authModalSub")) {
+    $("authModalSub").textContent = isLogin
+      ? t("Akses riwayat analisis dan kasus tersimpan Anda.", "Access your analysis history and saved cases.")
+      : t("Gratis. Simpan riwayat tarif, izin, dan draf dokumen Anda.", "Free. Save your tariff checks, permits, and drafts.");
+  }
+  setAuthError("");
+  if ($("authModal")?.classList.contains("open")) {
+    requestAnimationFrame(() => $(isLogin ? "loginEmail" : "regName")?.focus());
+  }
+}
+
+async function onAuthSuccess(data, { redirectAdmin = true } = {}) {
+  const shouldSavePending = PENDING_SAVE_AFTER_AUTH;
+  PENDING_SAVE_AFTER_AUTH = false;
+  AUTH_TOKEN = data.token;
+  CURRENT_USER = data.user;
+  localStorage.setItem("tradegraph_auth_token", AUTH_TOKEN);
+  $("authModal").classList.remove("open");
+  applyAuthState();
+  if (shouldSavePending && $("assessment")?.dataset.stage === "done") {
+    await saveCurrentAnalysisRecord(true);
+    return;
+  }
+  if (redirectAdmin && CURRENT_USER.role === "admin") {
+    setMode("gov");
+  } else if (MODE === "gov" && CURRENT_USER.role !== "admin") {
+    setMode("import");
+  }
 }
 
 async function runDemoLogin(role) {
-  $("authErrorBox").classList.add("hidden");
+  setAuthError("");
   try {
     const resp = await fetch("/api/v1/auth/demo", {
       method: "POST",
@@ -4458,26 +5174,20 @@ async function runDemoLogin(role) {
       body: JSON.stringify({ role }),
     });
     const data = await resp.json();
-    if (!resp.ok) throw new Error(data.detail || "Login gagal");
-    AUTH_TOKEN = data.token;
-    CURRENT_USER = data.user;
-    localStorage.setItem("tradegraph_auth_token", AUTH_TOKEN);
-    $("authModal").classList.remove("open");
-    applyAuthState();
-    if (role === "admin") {
-      setMode("gov");
-    } else if (MODE === "gov") {
-      setMode("import");
-    }
+    if (!resp.ok) throw new Error(data.detail || t("Login demo gagal.", "Demo sign-in failed."));
+    await onAuthSuccess(data, { redirectAdmin: role === "admin" });
   } catch (err) {
-    $("authErrorBox").textContent = err.message;
-    $("authErrorBox").classList.remove("hidden");
+    setAuthError(err.message);
   }
 }
 
 async function submitLogin(ev) {
   ev.preventDefault();
-  $("authErrorBox").classList.add("hidden");
+  setAuthError("");
+  const btn = $("btnSubmitLogin");
+  const prevHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> ${esc(t("Memproses...", "Signing in..."))}`;
   try {
     const resp = await fetch("/api/v1/auth/login", {
       method: "POST",
@@ -4488,22 +5198,23 @@ async function submitLogin(ev) {
       }),
     });
     const data = await resp.json();
-    if (!resp.ok) throw new Error(data.detail || "Email atau kata sandi salah");
-    AUTH_TOKEN = data.token;
-    CURRENT_USER = data.user;
-    localStorage.setItem("tradegraph_auth_token", AUTH_TOKEN);
-    $("authModal").classList.remove("open");
-    applyAuthState();
-    if (CURRENT_USER.role === "admin") setMode("gov");
+    if (!resp.ok) throw new Error(data.detail || t("Email atau kata sandi tidak sesuai.", "Email or password is incorrect."));
+    await onAuthSuccess(data);
   } catch (err) {
-    $("authErrorBox").textContent = err.message;
-    $("authErrorBox").classList.remove("hidden");
+    setAuthError(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = prevHtml;
   }
 }
 
 async function submitRegister(ev) {
   ev.preventDefault();
-  $("authErrorBox").classList.add("hidden");
+  setAuthError("");
+  const btn = $("btnSubmitRegister");
+  const prevHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> ${esc(t("Membuat akun...", "Creating account..."))}`;
   try {
     const resp = await fetch("/api/v1/auth/register", {
       method: "POST",
@@ -4516,15 +5227,13 @@ async function submitRegister(ev) {
       }),
     });
     const data = await resp.json();
-    if (!resp.ok) throw new Error(data.detail || "Pendaftaran gagal");
-    AUTH_TOKEN = data.token;
-    CURRENT_USER = data.user;
-    localStorage.setItem("tradegraph_auth_token", AUTH_TOKEN);
-    $("authModal").classList.remove("open");
-    applyAuthState();
+    if (!resp.ok) throw new Error(data.detail || t("Pendaftaran gagal.", "Registration failed."));
+    await onAuthSuccess(data, { redirectAdmin: false });
   } catch (err) {
-    $("authErrorBox").textContent = err.message;
-    $("authErrorBox").classList.remove("hidden");
+    setAuthError(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = prevHtml;
   }
 }
 
@@ -4555,6 +5264,445 @@ async function restoreSession() {
     localStorage.removeItem("tradegraph_auth_token");
   }
   applyAuthState();
+}
+
+const RECORDABLE_TASK_MODES = new Set([
+  "import", "export", "screening", "roo", "worksheet",
+  "evidence_audit", "counterfactual", "regimes", "temp_import", "hs_classify",
+]);
+
+function recordTaskShortLabel(mode) {
+  const meta = TASK_CATALOG_META.find(m => m.mode === mode);
+  if (!meta) return mode;
+  return t(meta.titleId, meta.titleEn);
+}
+
+function formatRelativeTime(isoStr) {
+  if (!isoStr) return "";
+  const dt = new Date(isoStr);
+  if (Number.isNaN(dt.getTime())) return "";
+  const diffSec = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 1000));
+  if (diffSec < 60) return t("Baru saja", "Just now");
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return t(`${diffMin} mnt lalu`, `${diffMin}m ago`);
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return t(`${diffHr} jam lalu`, `${diffHr}h ago`);
+  return dt.toLocaleDateString(t("id-ID", "en-US"), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+
+function collectTaskSnapshot(mode) {
+  if (!RECORDABLE_TASK_MODES.has(mode)) return null;
+  let payload = {};
+  let hsCode = "";
+  let partner = "";
+  let direction = "";
+
+  if (mode === "import") {
+    payload = collectPayload();
+    hsCode = payload.hs_code || "";
+    partner = payload.dispatch_country || "";
+    direction = "import";
+  } else if (mode === "export") {
+    payload = collectExportPayload();
+    hsCode = payload.hs_code || "";
+    partner = payload.destination_country || "";
+    direction = "export";
+  } else if (mode === "screening") {
+    direction = SCREEN_DIR;
+    hsCode = $("screenHsCode")?.value?.trim() || "";
+    payload = {
+      hs_code: hsCode,
+      as_of_date: $("screenDate")?.value || "",
+      api_type: $("screenApiType")?.value || "",
+      provided_docs: getCheckedValues(SCREEN_DIR === "export" ? "screenExportDocsGrid" : "screenImportDocsGrid"),
+    };
+  } else if (mode === "roo") {
+    payload = collectRooPayload();
+    hsCode = payload.hs_code || "";
+    partner = payload.partner_country || "";
+    direction = payload.direction || ROO_DIR;
+  } else if (mode === "worksheet") {
+    payload = collectWorksheetPayload();
+    hsCode = payload.hs_code || "";
+    partner = payload.partner_country || "";
+    direction = "import";
+  } else if (mode === "evidence_audit") {
+    hsCode = $("auditHsCode")?.value?.trim() || "";
+    partner = $("auditPartnerCountry")?.value || "";
+    direction = "import";
+    payload = {
+      agreement: $("auditAgreement")?.value || "atiga",
+      hs_code: hsCode,
+      partner_country: partner,
+      as_of_date: $("auditDate")?.value || "",
+      documents: collectAuditDocuments(),
+    };
+  } else if (mode === "counterfactual") {
+    payload = collectCounterfactualPayload();
+    hsCode = payload.hs_code || "";
+    partner = payload.partner_country || "";
+    direction = payload.direction || CF_DIR;
+  } else if (mode === "regimes") {
+    hsCode = $("regHsCode")?.value?.trim() || "";
+    direction = $("regDirection")?.value || "import";
+    payload = {
+      hs_code: hsCode,
+      direction,
+      as_of_date: $("regimeDate")?.value || "",
+      customs_value_usd: $("regValue")?.value || "",
+      trade_purpose: $("regPurpose")?.value || "manufacturing_for_export",
+      reexport_planned: $("regReexport")?.value === "true",
+      holds_license: $("regLicense")?.value || "",
+    };
+  } else if (mode === "temp_import") {
+    payload = collectTempImportPayload();
+    hsCode = payload.hs_code || "";
+    partner = payload.dispatch_country || "";
+    direction = payload.procedure === "reExportTemporaryImport" ? "export" : "import";
+  } else if (mode === "hs_classify") {
+    payload = {
+      query: $("hsClsQuery")?.value?.trim() || "",
+      sector: $("hsClsSector")?.value || "",
+      material: $("hsClsMaterial")?.value || "",
+      process: $("hsClsProcess")?.value || "",
+      application: $("hsClsApp")?.value || "",
+    };
+  }
+
+  const pane = $("resultsPane");
+  const hero = pane?.querySelector(".verdict-hero");
+  const verdictTone = hero?.classList.contains("ok") ? "ok"
+    : hero?.classList.contains("prohibited") ? "prohibited"
+    : hero?.classList.contains("warn") ? "warn" : "info";
+  const heroTitle = hero?.querySelector(".verdict-title")?.textContent?.trim() || "";
+  const heroBadge = hero?.querySelector(".verdict-badge")?.textContent?.trim() || "";
+  const execText = pane?.querySelector(".exec-summary-box")?.textContent?.replace(/\s+/g, " ").trim() || "";
+  const hsItem = hsCode ? (CATALOG?.hs_codes || []).find(h => h.code === hsCode) : null;
+  const commName = hsItem ? cleanHsDescription(hsCode, hsItem.label) : (payload.query || "");
+  const title = hsCode && commName
+    ? `${hsCode} · ${commName}`
+    : (hsCode || commName || heroTitle || recordTaskShortLabel(mode));
+  const summary = (heroTitle && heroTitle !== title ? heroTitle : execText || "").slice(0, 260);
+  const verdictLabel = (heroBadge || heroTitle || "").slice(0, 80);
+
+  return {
+    task_mode: mode,
+    title: title.slice(0, 175),
+    hs_code: hsCode,
+    partner_country: partner,
+    direction,
+    summary,
+    verdict_tone: verdictTone,
+    verdict_label: verdictLabel,
+    payload,
+  };
+}
+
+async function fetchUserRecords() {
+  if (!CURRENT_USER || !AUTH_TOKEN) return;
+  try {
+    const resp = await fetch("/api/v1/user/records?limit=80", { headers: authHeaders() });
+    if (!resp.ok) return;
+    const data = await resp.json();
+    USER_RECORDS = Array.isArray(data.records) ? data.records : [];
+    USER_RECORDS_COUNTS = data.counts || { total: USER_RECORDS.length, saved: USER_RECORDS.filter(r => r.saved).length, history: 0 };
+    updateHistoryBadge();
+    if ($("historyBackdrop")?.classList.contains("open")) renderHistoryList();
+    if (MODE === "hub") renderTaskHubSections();
+  } catch (_) {}
+}
+
+async function saveCurrentAnalysisRecord(markSaved = false) {
+  if (!CURRENT_USER || !AUTH_TOKEN) return null;
+  const snap = collectTaskSnapshot(MODE);
+  if (!snap) return null;
+  try {
+    const resp = await fetch("/api/v1/user/records", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify({ ...snap, saved: Boolean(markSaved) }),
+    });
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const rec = data.record;
+    if (rec) {
+      CURRENT_RECORD_ID = rec.id;
+      CURRENT_RECORD_SAVED = Boolean(rec.saved);
+      if ($("assessment")?.dataset.stage === "done") showAssessmentBar("done");
+      fetchUserRecords();
+    }
+    return rec;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function recordCompletedAnalysis(reqId) {
+  if (reqId === LAST_RECORDED_SEQ) return;
+  LAST_RECORDED_SEQ = reqId;
+  CURRENT_RECORD_ID = null;
+  CURRENT_RECORD_SAVED = false;
+  if ($("assessment")?.dataset.stage === "done") showAssessmentBar("done");
+  if (!CURRENT_USER || !RECORDABLE_TASK_MODES.has(MODE)) return;
+  await saveCurrentAnalysisRecord(false);
+}
+
+async function toggleSaveCurrentAnalysis() {
+  if (!RECORDABLE_TASK_MODES.has(MODE)) return;
+  if (!CURRENT_USER) {
+    PENDING_SAVE_AFTER_AUTH = true;
+    openAuthModal("register", {
+      contextNote: t("Masuk atau buat akun gratis untuk menyimpan hasil analisis ini.", "Sign in or create a free account to save this analysis."),
+    });
+    return;
+  }
+  const btn = $("btnSaveCurrentRecord");
+  if (btn) btn.disabled = true;
+  try {
+    if (!CURRENT_RECORD_ID) {
+      await saveCurrentAnalysisRecord(true);
+    } else {
+      const nextSaved = !CURRENT_RECORD_SAVED;
+      const resp = await fetch(`/api/v1/user/records/${encodeURIComponent(CURRENT_RECORD_ID)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", ...authHeaders() },
+        body: JSON.stringify({ saved: nextSaved }),
+      });
+      if (resp.ok) {
+        CURRENT_RECORD_SAVED = nextSaved;
+        showAssessmentBar("done");
+        fetchUserRecords();
+      }
+    }
+  } finally {
+    if ($("btnSaveCurrentRecord")) $("btnSaveCurrentRecord").disabled = false;
+  }
+}
+
+function openHistoryDrawer(filter = null) {
+  if (!CURRENT_USER) {
+    openAuthModal("login", {
+      contextNote: t("Masuk untuk melihat riwayat analisis dan kasus tersimpan Anda.", "Sign in to view your analysis history and saved cases."),
+    });
+    return;
+  }
+  LAST_HISTORY_TRIGGER = document.activeElement;
+  if (filter) HISTORY_FILTER = filter;
+  EDITING_RECORD_ID = null;
+  $("historyBackdrop").classList.add("open");
+  renderHistoryList();
+  fetchUserRecords();
+  requestAnimationFrame(() => $("historySearchInput")?.focus());
+}
+
+function closeHistoryDrawer() {
+  const el = $("historyBackdrop");
+  if (!el || !el.classList.contains("open")) return;
+  el.classList.remove("open");
+  EDITING_RECORD_ID = null;
+  if (LAST_HISTORY_TRIGGER && typeof LAST_HISTORY_TRIGGER.focus === "function") {
+    LAST_HISTORY_TRIGGER.focus();
+  }
+  LAST_HISTORY_TRIGGER = null;
+}
+
+function setHistoryFilter(filter) {
+  HISTORY_FILTER = filter;
+  renderHistoryList();
+}
+
+function onHistorySearchInput(val) {
+  HISTORY_QUERY = String(val || "");
+  renderHistoryList();
+}
+
+async function toggleStarRecord(recordId) {
+  const item = USER_RECORDS.find(r => r.id === recordId);
+  if (!item) return;
+  const nextSaved = !item.saved;
+  const resp = await fetch(`/api/v1/user/records/${encodeURIComponent(recordId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify({ saved: nextSaved }),
+  });
+  if (!resp.ok) return;
+  item.saved = nextSaved;
+  if (CURRENT_RECORD_ID === recordId) {
+    CURRENT_RECORD_SAVED = nextSaved;
+    if ($("assessment")?.dataset.stage === "done") showAssessmentBar("done");
+  }
+  await fetchUserRecords();
+}
+
+function startEditRecord(recordId) {
+  EDITING_RECORD_ID = EDITING_RECORD_ID === recordId ? null : recordId;
+  renderHistoryList();
+  if (EDITING_RECORD_ID) {
+    requestAnimationFrame(() => $(`editRecTitle_${recordId}`)?.focus());
+  }
+}
+
+async function saveRecordEdit(recordId) {
+  const titleEl = $(`editRecTitle_${recordId}`);
+  const noteEl = $(`editRecNote_${recordId}`);
+  const title = titleEl?.value?.trim();
+  const note = noteEl?.value?.trim() || "";
+  if (!title) return;
+  const resp = await fetch(`/api/v1/user/records/${encodeURIComponent(recordId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify({ title, note, saved: true }),
+  });
+  if (!resp.ok) return;
+  EDITING_RECORD_ID = null;
+  await fetchUserRecords();
+}
+
+async function deleteUserRecord(recordId) {
+  const resp = await fetch(`/api/v1/user/records/${encodeURIComponent(recordId)}`, {
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+  if (!resp.ok) return;
+  if (CURRENT_RECORD_ID === recordId) {
+    CURRENT_RECORD_ID = null;
+    CURRENT_RECORD_SAVED = false;
+    if ($("assessment")?.dataset.stage === "done") showAssessmentBar("done");
+  }
+  await fetchUserRecords();
+}
+
+async function clearUnsavedHistory() {
+  const resp = await fetch("/api/v1/user/records?include_saved=false", {
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+  if (!resp.ok) return;
+  await fetchUserRecords();
+}
+
+function loadUserRecordIntoWorkspace(recordId) {
+  const rec = USER_RECORDS.find(r => r.id === recordId);
+  if (!rec) return;
+  closeHistoryDrawer();
+  const mode = rec.task_mode;
+  const p = rec.payload || {};
+  setMode(mode, () => {
+    if (mode === "import") applyPreset({ payload: p });
+    else if (mode === "export") applyExportPreset({ payload: p });
+    else if (mode === "screening") applyScreeningPreset({ direction: rec.direction || "import", payload: p });
+    else if (mode === "roo") applyRooPreset({ payload: p });
+    else if (mode === "worksheet") applyWorksheetPreset({ payload: p });
+    else if (mode === "evidence_audit") applyEvidenceAuditPreset({ payload: p });
+    else if (mode === "counterfactual") applyCounterfactualPreset({ payload: p });
+    else if (mode === "regimes") applyRegimePreset({ payload: p });
+    else if (mode === "temp_import") applyTempImportPreset({ payload: p });
+    else if (mode === "hs_classify") applyHsClassifyPreset({ payload: p });
+    draftSource = "edited";
+    refreshDraft();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+function renderHistoryList() {
+  const listEl = $("historyList");
+  if (!listEl) return;
+  const total = Number(USER_RECORDS_COUNTS?.total || USER_RECORDS.length);
+  const savedCount = Number(USER_RECORDS_COUNTS?.saved || USER_RECORDS.filter(r => r.saved).length);
+  const unsavedCount = Math.max(0, total - savedCount);
+  $("histFilterAll").textContent = `${t("Semua", "All")} (${total})`;
+  $("histFilterSaved").textContent = `${t("Tersimpan", "Saved")} (${savedCount})`;
+  $("histFilterAll").classList.toggle("active", HISTORY_FILTER === "all");
+  $("histFilterSaved").classList.toggle("active", HISTORY_FILTER === "saved");
+  $("historyFootMeta").textContent = t(`${savedCount} tersimpan · ${unsavedCount} riwayat`, `${savedCount} saved · ${unsavedCount} history`);
+  $("btnClearHistory").classList.toggle("hidden", unsavedCount <= 0);
+  $("btnClearHistory").textContent = t("Hapus riwayat", "Clear history");
+
+  const q = HISTORY_QUERY.trim().toLowerCase();
+  const filtered = USER_RECORDS.filter(r => {
+    if (HISTORY_FILTER === "saved" && !r.saved) return false;
+    if (!q) return true;
+    return [r.title, r.hs_code, r.partner_country, r.summary, r.note, recordTaskShortLabel(r.task_mode)]
+      .some(v => String(v || "").toLowerCase().includes(q));
+  });
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="history-empty">
+      ${AUTH_ICONS.clock}
+      <div style="font-weight:700;color:var(--text);margin-bottom:4px;">${HISTORY_FILTER === "saved"
+        ? t("Belum ada kasus tersimpan", "No saved cases yet")
+        : q ? t("Tidak ada riwayat yang cocok", "No matching history")
+        : t("Riwayat analisis masih kosong", "No analysis history yet")}</div>
+      <div style="font-size:12.5px;">${HISTORY_FILTER === "saved"
+        ? t("Klik tombol Simpan pada hasil analisis untuk menandainya di sini.", "Click Save on any analysis result to bookmark it here.")
+        : t("Setiap kali Anda menjalankan analisis saat masuk, hasilnya tercatat otomatis.", "Every analysis you run while signed in is recorded automatically.")}</div>
+    </div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(r => {
+    const isEditing = EDITING_RECORD_ID === r.id;
+    const flag = r.partner_country ? countryFlagHtml(r.partner_country, "sm") : "";
+    const tone = ["ok", "warn", "prohibited", "info"].includes(r.verdict_tone) ? r.verdict_tone : "info";
+    return `<article class="history-card${r.saved ? " is-saved" : ""}">
+      <div class="history-card-top">
+        <div class="history-card-tags">
+          <span class="pill accent">${esc(recordTaskShortLabel(r.task_mode))}</span>
+          ${r.hs_code ? `<span class="pill mono">${esc(r.hs_code)}</span>` : ""}
+          ${flag}
+        </div>
+        <span class="history-card-time">${esc(formatRelativeTime(r.updated_at))}</span>
+      </div>
+      <h3 class="history-card-title">${esc(r.title)}</h3>
+      ${r.verdict_label ? `<div style="margin-bottom:6px;"><span class="pill ${tone}">${esc(r.verdict_label)}</span></div>` : ""}
+      ${r.summary && r.summary !== r.verdict_label ? `<p class="history-card-summary">${esc(r.summary)}</p>` : ""}
+      ${r.note && !isEditing ? `<div class="history-card-note">${esc(r.note)}</div>` : ""}
+      ${isEditing ? `<div class="history-edit-box">
+        <input type="text" id="editRecTitle_${esc(r.id)}" value="${esc(r.title)}" placeholder="${esc(t("Judul kasus", "Case title"))}" />
+        <input type="text" id="editRecNote_${esc(r.id)}" value="${esc(r.note || "")}" placeholder="${esc(t("Catatan singkat (opsional)", "Short note (optional)"))}" />
+        <div style="display:flex;gap:6px;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="startEditRecord('${esc(r.id)}')">${t("Batal", "Cancel")}</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveRecordEdit('${esc(r.id)}')">${t("Simpan", "Save")}</button>
+        </div>
+      </div>` : ""}
+      <div class="history-card-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadUserRecordIntoWorkspace('${esc(r.id)}')">${t("Buka di formulir", "Load in form")} &rarr;</button>
+        <div class="history-icon-group">
+          <button type="button" class="history-ico-btn${r.saved ? " is-starred" : ""}" onclick="toggleStarRecord('${esc(r.id)}')" title="${esc(r.saved ? t("Hapus dari tersimpan", "Remove bookmark") : t("Simpan kasus", "Bookmark case"))}" aria-label="${esc(r.saved ? t("Hapus dari tersimpan", "Remove bookmark") : t("Simpan kasus", "Bookmark case"))}">${r.saved ? AUTH_ICONS.starFill : AUTH_ICONS.star}</button>
+          <button type="button" class="history-ico-btn" onclick="startEditRecord('${esc(r.id)}')" title="${esc(t("Ubah judul / catatan", "Edit title / note"))}" aria-label="${esc(t("Ubah judul / catatan", "Edit title / note"))}">${AUTH_ICONS.edit}</button>
+          <button type="button" class="history-ico-btn is-del" onclick="deleteUserRecord('${esc(r.id)}')" title="${esc(t("Hapus", "Delete"))}" aria-label="${esc(t("Hapus", "Delete"))}">${AUTH_ICONS.trash}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderHubRecentStripHtml() {
+  if (!CURRENT_USER || !USER_RECORDS.length || HUB_SEARCH_QUERY.trim()) return "";
+  const top3 = USER_RECORDS.slice(0, 3);
+  return `
+    <div class="hub-recent-strip">
+      <div class="hub-recent-head">
+        <div class="hub-section-label" style="margin:0;">${t("Riwayat Terbaru Anda", "Your Recent Analyses")}</div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openHistoryDrawer()">${t("Lihat semua", "View all")} (${USER_RECORDS_COUNTS.total || USER_RECORDS.length})</button>
+      </div>
+      <div class="hub-recent-grid">
+        ${top3.map(r => `
+          <button type="button" class="hub-recent-card" onclick="loadUserRecordIntoWorkspace('${esc(r.id)}')">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;">
+              <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+                <span class="pill accent">${esc(recordTaskShortLabel(r.task_mode))}</span>
+                ${r.partner_country ? countryFlagHtml(r.partner_country, "sm") : ""}
+              </div>
+              <span class="history-card-time">${esc(formatRelativeTime(r.updated_at))}</span>
+            </div>
+            <div style="font:700 13px/1.35 var(--font-display);color:var(--text);">${esc(r.title)}</div>
+            ${r.verdict_label ? `<span class="pill ${esc(r.verdict_tone || "info")}" style="width:fit-content;">${esc(r.verdict_label)}</span>` : ""}
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
 }
 
 /* --- ENHANCED UX INPUT HELPERS --- */
@@ -4735,7 +5883,7 @@ function updateRouteVisualizer() {
     direction: "import",
     partnerCode: $("auditPartnerCountry")?.value || "",
     activeAgreement: $("auditAgreement")?.value || "",
-    extraLabel: t("Audit Bukti CQ10", "CQ10 Evidence Audit"),
+    extraLabel: t("Audit Dokumen FTA", "FTA Document Audit"),
   });
   renderCorridorCard($("cfRouteVisualizer"), {
     direction: CF_DIR,
@@ -5791,8 +6939,8 @@ function reviewRows() {
       rows.push([t("Berat total / De Minimis", "Total weight / De Minimis"),
         `${$("wsTotalWeight").value} kg (${$("wsWeightClosed").checked ? t("tertutup", "closed") : t("terbuka", "open")})`]);
     }
-    rows.push([t("Penutupan valuasi", "Valuation scope"),
-      $("wsValuationClosed").checked ? t("Lengkap (ditutup)", "Complete (closed)") : t("Belum ditutup", "Open (undetermined)")]);
+    rows.push([t("Kelengkapan biaya bahan", "Material cost completeness"),
+      $("wsValuationClosed").checked ? t("Sudah lengkap", "Complete") : t("Belum dikonfirmasi", "Not confirmed")]);
   }
   if (MODE === "evidence_audit") {
     const docs = collectAuditDocuments();
@@ -6104,8 +7252,16 @@ function showAssessmentBar(stage) {
     return;
   }
   const title = stage === "error" ? t("Periksa kembali", "Review inputs") : t("Hasil analisis", "Analysis results");
+  const showSave = stage === "done" && RECORDABLE_TASK_MODES.has(MODE);
+  const saveBtnHtml = showSave
+    ? `<button type="button" class="btn-save-rec${CURRENT_RECORD_SAVED ? " is-saved" : ""}" id="btnSaveCurrentRecord" onclick="toggleSaveCurrentAnalysis()">
+        ${CURRENT_RECORD_SAVED ? AUTH_ICONS.starFill : AUTH_ICONS.star}
+        <span>${CURRENT_RECORD_SAVED ? t("Tersimpan", "Saved") : t("Simpan", "Save")}</span>
+      </button>`
+    : "";
   $("assessmentBar").innerHTML = `<div class="result-nav">
     <h2 id="assessmentTitle"><span role="status">${title}${draftSource.startsWith("example") ? t(" · Contoh", " · Example") : ""}</span></h2>
+    ${saveBtnHtml}
   </div>`;
 }
 
@@ -6138,10 +7294,12 @@ function completeAssessment(reqId) {
   if (reqId !== REQUEST_SEQ) return;
   const panel = $("assessment");
   if (document.activeElement === panel && panel.getBoundingClientRect().top > 20) panel.scrollIntoView({block:"start"});
-  if ($("assessment").dataset.stage !== "error") showAssessmentBar("done");
+  const succeeded = $("assessment").dataset.stage !== "error";
+  if (succeeded) showAssessmentBar("done");
   labelReportTables();
   $("assessment").querySelectorAll(".report-tab-btn").forEach(btn =>
     btn.setAttribute("aria-pressed", btn.classList.contains("active")));
+  if (succeeded) recordCompletedAnalysis(reqId);
 }
 
 function renderLoadingState(titleText, subText) {
@@ -6204,7 +7362,7 @@ async function ensureDocumentsPrepared(force = false, targetId = "docPrepContain
   container.innerHTML = `
     <div class="loading-card" style="padding:28px 18px;">
       <div class="spinner-lg"></div>
-      <h3 style="margin:0 0 6px;font-size:14.5px;color:var(--text);">${t("Menyiapkan Template Dokumen dari Basis Pengetahuan...", "Preparing Compliance Document Templates from KB...")}</h3>
+      <h3 style="margin:0 0 6px;font-size:14.5px;color:var(--text);">${t("Menyiapkan draf formulir dokumen...", "Preparing compliance document drafts...")}</h3>
       <p style="margin:0;color:var(--muted);font-size:12px;">${t("Mengisi otomatis data HS, skema FTA, tarif pajak, dan dasar hukum rekomendasi Anda", "Auto-filling HS code, FTA scheme, duty summary, and legal basis from your recommendation")}</p>
     </div>
   `;
@@ -6339,7 +7497,7 @@ function renderDocPrepWorkspace() {
             <label class="doc-field-label" for="${esc(inputId)}">
               <span>${esc(f.label)}${f.required ? ' <span style="color:var(--red);">*</span>' : ""}</span>
               <span style="display:inline-flex;gap:4px;">
-                ${isAuto ? `<span class="doc-kb-tag">${t("Otomatis KB", "KB Prefill")}</span>` : ""}
+                ${isAuto ? `<span class="doc-kb-tag">${t("Otomatis", "Auto-filled")}</span>` : ""}
                 ${isShared && docs.length > 1 ? `<span class="doc-sync-tag" title="${t("Tersinkron ke semua dokumen", "Synced across all documents")}">⇄ ${t("Sinkron", "Sync")}</span>` : ""}
               </span>
             </label>
@@ -6709,7 +7867,7 @@ function renderOptimizationResult(res) {
       <button type="button" class="report-tab-btn" data-tab="checklist" onclick="switchReportTab('checklist')">${t("Checklist Langkah", "Action Checklist")} (${planSteps.length})</button>
       <button type="button" class="report-tab-btn" data-tab="docs" onclick="switchReportTab('docs')">${t("Siapkan Dokumen", "Prepare Documents")}</button>
       <button type="button" class="report-tab-btn" data-tab="schemes" onclick="switchReportTab('schemes')">${t("Perbandingan FTA", "FTA Comparison")} (${(res.schemes || []).length})</button>
-      <button type="button" class="report-tab-btn" data-tab="proof" onclick="switchReportTab('proof')">${t("Jejak Penalaran", "Proof Trace")} (${(res.schemes || []).flatMap(s => s.explanations || []).length})</button>
+      <button type="button" class="report-tab-btn" data-tab="proof" onclick="switchReportTab('proof')">${t("Dasar Pemeriksaan", "Compliance Basis")} (${(res.schemes || []).flatMap(s => s.explanations || []).length})</button>
       <button type="button" class="report-tab-btn" data-tab="legal" onclick="switchReportTab('legal')">${t("Dasar Hukum & PDF", "Official Regulations")} (${allCits.length})</button>
       <button type="button" class="report-tab-btn admin-only" data-tab="audit" onclick="switchReportTab('audit')">JSON</button>
     </div>
@@ -7106,7 +8264,7 @@ function renderExportResult(res) {
       <button type="button" class="report-tab-btn" data-tab="checklist" onclick="switchReportTab('checklist')">${t("Checklist Langkah", "Action Checklist")} (${(res.checklist || []).length})</button>
       <button type="button" class="report-tab-btn" data-tab="docs" onclick="switchReportTab('docs')">${t("Siapkan Dokumen", "Prepare Documents")}</button>
       <button type="button" class="report-tab-btn" data-tab="schemes" onclick="switchReportTab('schemes')">${t("Pilihan SKA FTA", "Outbound FTA Options")} (${(res.schemes || []).length})</button>
-      <button type="button" class="report-tab-btn" data-tab="proof" onclick="switchReportTab('proof')">${t("Jejak Penalaran", "Proof Trace")} (${(res.schemes || []).flatMap(s => s.explanations || []).length})</button>
+      <button type="button" class="report-tab-btn" data-tab="proof" onclick="switchReportTab('proof')">${t("Dasar Pemeriksaan", "Compliance Basis")} (${(res.schemes || []).flatMap(s => s.explanations || []).length})</button>
       <button type="button" class="report-tab-btn" data-tab="legal" onclick="switchReportTab('legal')">${t("Dasar Hukum & PDF", "Official Regulations")} (${allCits.length})</button>
     </div>
 
@@ -7524,7 +8682,7 @@ async function downloadImpactReport(fmt) {
 }
 
 /* ==========================================================================
-   CONCISE HUMANIZED PROOF / JUSTIFICATION EXPLORER
+   EXIM-FRIENDLY COMPLIANCE BASIS EXPLORER (WITH ADMIN-ONLY TECHNICAL TRACE)
    ========================================================================== */
 function shortenProofUri(str) {
   return String(str || "")
@@ -7541,41 +8699,99 @@ function shortenProofUri(str) {
 function shortSchemeCode(label) {
   const s = String(label || "").trim();
   const paren = s.match(/\(([^()]{2,14})\)\s*$/);
-  return paren ? paren[1] : s;
+  if (paren) return paren[1];
+  if (/ASEAN Trade in Goods/i.test(s)) return "ATIGA";
+  if (/ASEAN-China/i.test(s)) return "ACFTA";
+  if (/Regional Comprehensive/i.test(s)) return "RCEP";
+  if (/Indonesia-Japan/i.test(s)) return "IJEPA";
+  if (/Indonesia-Korea/i.test(s)) return "IK-CEPA";
+  if (/Indonesia-Australia/i.test(s)) return "IA-CEPA";
+  return s;
 }
 
 function proofKindLabel(kind) {
   const map = {
-    CRITERION: t("Kriteria", "Criterion"),
-    VALIDATION: t("Validasi", "Validation"),
-    VALIDATION_REPORT: t("Hasil SHACL", "SHACL Check"),
-    ASSERTED_FACT: t("Fakta Kasus", "Case Fact"),
-    DECISION_QUERY: t("Keputusan", "Decision"),
-    SWRL_RULE: t("Aturan SWRL", "SWRL Rule"),
-    OWL_AXIOM: t("Aksioma OWL", "OWL Axiom"),
+    CRITERION: t("Syarat Aturan", "Rule Requirement"),
+    VALIDATION: t("Verifikasi Dokumen", "Document Check"),
+    VALIDATION_REPORT: t("Hasil Pemeriksaan", "Check Result"),
+    ASSERTED_FACT: t("Data Pengiriman", "Shipment Data"),
+    DECISION_QUERY: t("Kesimpulan", "Conclusion"),
+    SWRL_RULE: t("Aturan Perhitungan", "Calculation Rule"),
+    OWL_AXIOM: t("Ketentuan Regulasi", "Regulatory Rule"),
   };
-  return map[kind] || kind || "Node";
+  return map[kind] || t("Rincian", "Detail");
 }
 
 function humanizeProofDiagnostic(msg) {
   const s = String(msg || "").trim();
   if (!s) return "";
   if (/query witness identifies selected supports/i.test(s)) {
-    return t("Didukung fakta kasus terpilih.", "Supported by selected case facts.");
+    return t("Memenuhi syarat berdasarkan data pengiriman dan dokumen yang diajukan.", "Satisfied based on the submitted shipment data and documents.");
   }
   if (/no decision query returned a witness/i.test(s)) {
-    return t("Belum ada fakta pendukung untuk kriteria ini.", "No supporting case facts matched this criterion.");
+    return t("Belum memenuhi syarat atau masih memerlukan dokumen tambahan.", "Not yet satisfied or requires additional supporting documents.");
   }
   return s;
 }
 
-function formatProofRef(node) {
-  const ref = String(node.reference_id || "").trim();
-  if (!ref) return "";
-  if (node.kind === "VALIDATION_REPORT" && /^[0-9a-f-]{16,}:/i.test(ref)) {
-    return "";
+function humanizeProofSlug(raw) {
+  const clean = shortenProofUri(raw).replace(/^[a-z]+:/, "");
+  if (!clean || /^[0-9a-f-]{16,}:/i.test(clean)) return "";
+  const exactMap = {
+    "document-evidence-shape": t("Pemeriksaan kelengkapan dokumen pendukung", "Supporting document validation"),
+    "product-supporting-document": t("Dokumen pendukung kiriman", "Shipment supporting documents"),
+    "fta-consignment-pass": t("Syarat pengiriman langsung / transit terpenuhi", "Direct consignment / transit rule satisfied"),
+    "fta-minimal-ops-pass": t("Proses pengolahan melampaui operasi minimal", "Processing exceeds minimal operations"),
+    "fta-origin-pass": t("Syarat asal barang FTA terpenuhi", "FTA origin criteria satisfied"),
+    "fta-rvc-pass": t("Ambang kandungan lokal (RVC) terpenuhi", "Regional Value Content (RVC) threshold met"),
+    "fta-ctc-pass": t("Syarat perubahan pos tarif (CTC) terpenuhi", "Change in Tariff Classification (CTC) met"),
+    "fta-wo-pass": t("Syarat Wholly Obtained (WO) terpenuhi", "Wholly Obtained (WO) criterion met"),
+    "fta-dv20-pass": t("Syarat nilai tambah domestik (DV20) terpenuhi", "Domestic Value (DV20) requirement met"),
+  };
+  if (exactMap[clean]) return exactMap[clean];
+  return clean
+    .replace(/[-_]+/g, " ")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/\b(psr|rvc|qvc|ctc|cth|ctsh|cc|wo|fta|ska|lartas|dv20|rcep|atiga|acfta|ijepa|ikcepa|iacepa)\b/gi, m => m.toUpperCase())
+    .replace(/^./, c => c.toUpperCase());
+}
+
+function humanizeProofFactLine(raw) {
+  const s = shortenProofUri(raw);
+  if (!s) return "";
+  // Hide pure RDF reification scaffolding from Exim stakeholders
+  if (/\brdf:(type|subject|predicate|object)\b|\btg:claimSubject\b/i.test(s)) return "";
+  if (/cd:verificationStatus\s+VERIFIED/i.test(s)) {
+    return t("Status dokumen pendukung: Terverifikasi", "Supporting document status: Verified");
   }
-  return shortenProofUri(ref);
+  if (/cd:verificationStatus\s+UNVERIFIED/i.test(s)) {
+    return t("Status dokumen pendukung: Belum diverifikasi", "Supporting document status: Unverified");
+  }
+  if (/cd:sourceReference\s+.*#?transport\b/i.test(s) || /cd:sourceReference\s+opt:transport\b/i.test(s)) {
+    return t("Dokumen rujukan: Dokumen Pengiriman (B/L atau AWB)", "Reference document: Transport document (B/L or AWB)");
+  }
+  if (/cd:sourceReference\s+/i.test(s)) {
+    const refPart = s.split(/cd:sourceReference\s+/i)[1] || "";
+    return `${t("Dokumen rujukan", "Reference document")}: ${humanizeProofSlug(refPart)}`;
+  }
+  if (/tg:rvcPercent\b/i.test(s)) {
+    const val = s.match(/([0-9]+(?:\.[0-9]+)?)/);
+    return val ? `${t("Kandungan Nilai Regional (RVC)", "Regional Value Content (RVC)")}: ${val[1]}%` : "";
+  }
+  if (/tg:dv20Percent\b/i.test(s)) {
+    const val = s.match(/([0-9]+(?:\.[0-9]+)?)/);
+    return val ? `${t("Nilai Tambah Domestik (DV20)", "Domestic Value (DV20)")}: ${val[1]}%` : "";
+  }
+  if (/tg:hasSupportingDocument\b/i.test(s)) {
+    return t("Dokumen pendukung terlampir pada kiriman", "Supporting document attached to shipment");
+  }
+  const tokens = s.split(/\s+/).filter(Boolean);
+  if (tokens.length >= 3) {
+    const pred = humanizeProofSlug(tokens[1]);
+    const obj = humanizeProofSlug(tokens.slice(2).join(" ").replace(/"/g, "").replace(/\^\^xsd:\w+/g, ""));
+    if (pred && obj) return `${pred}: ${obj}`;
+  }
+  return humanizeProofSlug(s);
 }
 
 function filterProofExplorer(btn, mode) {
@@ -7597,76 +8813,69 @@ function filterProofExplorer(btn, mode) {
   if (emptyEl) emptyEl.classList.toggle("hidden", shown > 0);
 }
 
-function renderProofTreeHtml(nodes, edges) {
+function renderProofTreeHtml(nodes, edges, policyId = "") {
   if (!nodes || !nodes.length) {
-    return `<div style="color:var(--muted);font-size:12px;">${t("Belum ada rincian bukti untuk kriteria ini.", "No detailed proof nodes recorded.")}</div>`;
+    return `<div style="color:var(--muted);font-size:12px;">${t("Tidak ada rincian pemeriksaan tambahan untuk syarat ini.", "No additional check details recorded for this requirement.")}</div>`;
   }
-  const byId = new Map(nodes.map(n => [n.id, n]));
-  const childrenMap = new Map();
-  const childIds = new Set();
-  (edges || []).forEach(e => {
-    if (!childrenMap.has(e.parent_id)) childrenMap.set(e.parent_id, []);
-    childrenMap.get(e.parent_id).push(e.child_id);
-    childIds.add(e.child_id);
-  });
-  const roots = nodes.filter(n => !childIds.has(n.id));
-  const startNodes = roots.length ? roots : [nodes[0]];
-  const visited = new Set();
+  const businessLines = [];
+  const seenBusiness = new Set();
+  const addLine = (badge, text) => {
+    const clean = String(text || "").trim();
+    if (!clean) return;
+    const key = `${badge}|${clean.toLowerCase()}`;
+    if (seenBusiness.has(key)) return;
+    seenBusiness.add(key);
+    businessLines.push({ badge, text: clean });
+  };
 
-  function renderNode(nodeId, depth) {
-    if (visited.has(nodeId) || depth > 8) return "";
-    const n = byId.get(nodeId);
-    if (!n) return "";
-    visited.add(nodeId);
-    const kindCls = esc(n.kind || "NODE");
-    const kindTxt = proofKindLabel(n.kind);
-    const refClean = formatProofRef(n);
-    const refHtml = refClean ? `<strong style="font-size:11.5px;">${esc(refClean)}</strong> ` : "";
-    const factClean = n.fact ? shortenProofUri(n.fact) : "";
-    const factHtml = factClean ? `<span class="proof-fact-code">${esc(factClean)}</span>` : "";
-    const rendClean = n.rendering ? shortenProofUri(n.rendering) : "";
-    const rendHtml = rendClean && rendClean !== factClean
-      ? `<div class="proof-fact-code" style="color:var(--muted);margin-top:2px;">${esc(rendClean)}</div>` : "";
-    const shapeHtml = n.shape_id ? `<span class="pill" style="margin-left:4px;font-size:10.5px;">${esc(shortenProofUri(n.shape_id))}</span>` : "";
-    const bindHtml = (n.bindings || []).length
-      ? `<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px;">${n.bindings.map(([k, v]) => `<span class="pill mono" style="font-size:10.5px;">${esc(k)}=${esc(shortenProofUri(v))}</span>`).join("")}</div>`
-      : "";
-
-    const rawKids = (childrenMap.get(nodeId) || []).filter(cid => !visited.has(cid));
-    const factKids = [];
-    const otherKids = [];
-    for (const cid of rawKids) {
-      const child = byId.get(cid);
-      if (child && child.kind === "ASSERTED_FACT" && !(childrenMap.get(cid) || []).length) {
-        factKids.push(child);
-      } else {
-        otherKids.push(cid);
-      }
+  for (const n of nodes) {
+    if (n.kind === "CRITERION") continue;
+    if (n.kind === "VALIDATION" || n.kind === "VALIDATION_REPORT") {
+      const lbl = n.shape_id ? humanizeProofSlug(n.shape_id) : humanizeProofSlug(n.reference_id || "");
+      if (lbl) addLine("VALIDATION", lbl);
+    } else if (n.kind === "ASSERTED_FACT") {
+      const line = humanizeProofFactLine(n.fact || n.rendering || "");
+      if (line) addLine("ASSERTED_FACT", line);
+    } else if (n.kind === "DECISION_QUERY") {
+      const lbl = humanizeProofSlug(n.reference_id || n.fact || "");
+      if (lbl) addLine("DECISION_QUERY", lbl);
+    } else if (n.kind === "SWRL_RULE" || n.kind === "OWL_AXIOM") {
+      const lbl = humanizeProofSlug(n.reference_id || n.rendering || n.fact || "");
+      if (lbl) addLine(n.kind, lbl);
     }
-    let factsListHtml = "";
-    if (factKids.length) {
-      factKids.forEach(fk => visited.add(fk.id));
-      factsListHtml = `<ul class="proof-facts-list">${factKids.map(fk => {
-        const line = shortenProofUri(fk.fact || fk.rendering || fk.reference_id || "");
-        return `<li>${esc(line)}</li>`;
-      }).join("")}</ul>`;
-    }
-    const kidsHtml = otherKids.map(cid => renderNode(cid, depth + 1)).join("");
-    return `<div class="proof-node" style="margin-left:${Math.min(depth, 4) * 12}px;">
-      <div><span class="proof-node-kind ${kindCls}">${esc(kindTxt)}</span>${refHtml}${factHtml}${shapeHtml}</div>
-      ${rendHtml}${bindHtml}${factsListHtml}${kidsHtml}
-    </div>`;
   }
 
-  return `<div class="proof-tree">${startNodes.map(r => renderNode(r.id, 0)).join("")}</div>`;
+  const businessHtml = businessLines.length
+    ? `<div class="proof-tree">
+        <ul class="proof-facts-list" style="margin:0;padding-left:0;list-style:none;border:none;background:transparent;font-family:var(--font-sans);font-size:12.5px;">
+          ${businessLines.map(item => `<li style="display:flex;align-items:flex-start;gap:7px;padding:3px 0;">
+            <span class="proof-node-kind ${esc(item.badge)}" style="margin-top:1px;flex-shrink:0;">${esc(proofKindLabel(item.badge))}</span>
+            <span style="color:var(--text);line-height:1.45;">${esc(item.text)}</span>
+          </li>`).join("")}
+        </ul>
+      </div>`
+    : "";
+
+  // Technical OWL/SWRL/SHACL graph strictly visible to Admin / KB Engineers only
+  const techRows = nodes.map(n => {
+    const ref = shortenProofUri(n.reference_id || "");
+    const fact = shortenProofUri(n.fact || n.rendering || n.shape_id || "");
+    return `<li><strong>${esc(n.kind || "NODE")}</strong> ${esc(ref)}${fact ? ` &middot; ${esc(fact)}` : ""}</li>`;
+  }).join("");
+  const adminTraceHtml = `<details class="admin-only" style="margin-top:8px;">
+    <summary style="font-size:11.5px;color:var(--muted);cursor:pointer;">Detail Teknis Ontologi (${esc(policyId || "rule")} · ${nodes.length} node, ${(edges || []).length} edge)</summary>
+    <ul class="proof-facts-list" style="margin-top:6px;">${techRows}</ul>
+  </details>`;
+
+  return `${businessHtml}${adminTraceHtml}`;
 }
 
 function renderProofExplorer(explanations, subtitle = "") {
   const list = explanations || [];
   if (!list.length) {
     return `<div class="card" style="margin-bottom:0;">
-      <h2 style="margin:0 0 6px;">${t("Jejak Penalaran", "Reasoning Trace")}</h2>
-      <p style="margin:0;color:var(--muted);">${t("Belum ada jejak penalaran pada hasil ini.", "No reasoning trace available for this result.")}</p>
+      <h2 style="margin:0 0 6px;">${t("Dasar Pemeriksaan", "Compliance Basis")}</h2>
+      <p style="margin:0;color:var(--muted);">${t("Belum ada rincian dasar pemeriksaan untuk hasil ini.", "No compliance check details available for this result.")}</p>
     </div>`;
   }
   const groundedCount = list.filter(e => e.reaches_asserted_facts).length;
@@ -7682,8 +8891,8 @@ function renderProofExplorer(explanations, subtitle = "") {
     const title = exp.policy_label || exp.policy_id;
     const tone = statusTone(exp.status);
     const badgeLabel = isGrounded && tone === "ok"
-      ? `✓ ${t("Terbukti", "Proven")}`
-      : isGrounded ? esc(statusLabel(exp.status)) : t("Perlu bukti", "Needs proof");
+      ? `✓ ${t("Terpenuhi", "Satisfied")}`
+      : isGrounded ? esc(statusLabel(exp.status)) : t("Perlu dilengkapi", "Needs documents");
     const badgeTone = isGrounded ? tone : "warn";
     const citsHtml = (exp.source_citations || []).map(c => {
       const reg = c.regulation_number || c.clause_id || "";
@@ -7695,7 +8904,6 @@ function renderProofExplorer(explanations, subtitle = "") {
         : `<span class="pill">${esc(text)}</span>`;
     }).join(" ");
     const diagNotes = (exp.diagnostics || []).map(humanizeProofDiagnostic).filter(Boolean);
-    const nodeCount = (exp.support_nodes || []).length;
 
     return `<details class="proof-card${hiddenByDefault ? " hidden" : ""}" data-grounded="${isGrounded ? "1" : "0"}">
       <summary class="proof-card-summary">
@@ -7705,34 +8913,33 @@ function renderProofExplorer(explanations, subtitle = "") {
         </span>
         <span class="proof-card-right">
           <span class="pill ${badgeTone}">${badgeLabel}</span>
-          <span class="proof-count-chip">${nodeCount} ${t("node", "nodes")}</span>
           <span class="proof-chevron">${chevronSvg}</span>
         </span>
       </summary>
       <div class="proof-card-body">
-        ${citsHtml ? `<div class="proof-meta-row"><div style="display:flex;flex-wrap:wrap;gap:5px;">${citsHtml}</div><span class="proof-tech-id">${esc(exp.policy_id || "")}</span></div>` : `<div class="proof-meta-row"><span class="proof-tech-id">${esc(exp.policy_id || "")}</span></div>`}
+        ${citsHtml ? `<div class="proof-meta-row"><div style="display:flex;flex-wrap:wrap;gap:5px;">${citsHtml}</div></div>` : ""}
         ${diagNotes.length ? `<p class="proof-note">${diagNotes.map(esc).join(" · ")}</p>` : ""}
-        ${renderProofTreeHtml(exp.support_nodes || [], exp.support_edges || [])}
+        ${renderProofTreeHtml(exp.support_nodes || [], exp.support_edges || [], exp.policy_id || "")}
       </div>
     </details>`;
   }).join("");
 
-  const filterBar = ungroundedCount > 0 ? `<div class="proof-filters" role="group" aria-label="${t("Filter bukti", "Filter proofs")}">
-    <button type="button" class="proof-filter-btn${defaultMode === "grounded" ? " active" : ""}" aria-pressed="${defaultMode === "grounded"}" onclick="filterProofExplorer(this,'grounded')">${t("Terbukti", "Proven")} (${groundedCount})</button>
-    <button type="button" class="proof-filter-btn" aria-pressed="false" onclick="filterProofExplorer(this,'partial')">${t("Perlu bukti", "Needs proof")} (${ungroundedCount})</button>
+  const filterBar = ungroundedCount > 0 ? `<div class="proof-filters" role="group" aria-label="${t("Filter syarat", "Filter checks")}">
+    <button type="button" class="proof-filter-btn${defaultMode === "grounded" ? " active" : ""}" aria-pressed="${defaultMode === "grounded"}" onclick="filterProofExplorer(this,'grounded')">${t("Terpenuhi", "Satisfied")} (${groundedCount})</button>
+    <button type="button" class="proof-filter-btn" aria-pressed="false" onclick="filterProofExplorer(this,'partial')">${t("Perlu dilengkapi", "Needs info")} (${ungroundedCount})</button>
     <button type="button" class="proof-filter-btn${defaultMode === "all" ? " active" : ""}" aria-pressed="${defaultMode === "all"}" onclick="filterProofExplorer(this,'all')">${t("Semua", "All")} (${list.length})</button>
-  </div>` : `<span class="pill ok">${groundedCount}/${list.length} ${t("Terbukti", "Proven")}</span>`;
+  </div>` : `<span class="pill ok">${groundedCount}/${list.length} ${t("Terpenuhi", "Satisfied")}</span>`;
 
   return `<div class="card proof-explorer-card" style="margin-bottom:0;">
     <div class="proof-toolbar">
       <div>
-        <h2 style="margin:0;">${t("Jejak Penalaran", "Reasoning Trace")}</h2>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(subtitle || t("Klik kriteria untuk melihat dasar hukum dan rincian bukti.", "Click any criterion to inspect its legal basis and evidence."))}</div>
+        <h2 style="margin:0;">${t("Dasar Pemeriksaan", "Compliance Basis")}</h2>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(subtitle || t("Klik syarat untuk melihat dasar hukum dan rincian pemeriksaannya.", "Click any requirement to inspect its legal basis and check details."))}</div>
       </div>
       ${filterBar}
     </div>
     ${cardsHtml}
-    <p class="proof-filter-empty hidden" style="margin:8px 0 0;color:var(--muted);font-size:12.5px;">${t("Tidak ada kriteria pada filter ini.", "No criteria in this filter.")}</p>
+    <p class="proof-filter-empty hidden" style="margin:8px 0 0;color:var(--muted);font-size:12.5px;">${t("Tidak ada syarat pada filter ini.", "No items in this filter.")}</p>
   </div>`;
 }
 
@@ -7850,11 +9057,11 @@ const TASK_CATALOG_META = [
     primary: false,
     iconKey: "shield",
     num: 8,
-    titleId: "Audit Bukti & Konflik",
-    titleEn: "Evidence Conflict Audit",
-    descId: "Cek konflik nilai RVC, SKA kedaluwarsa, dan klaim bukti.",
-    descEn: "Spot conflicting RVC values, expired COs, and unverified claims.",
-    keywords: "audit bukti konflik cq10 shacl hermit dokumen ska rvc kontradiksi kedaluwarsa mismatch",
+    titleId: "Audit Kelengkapan Dokumen",
+    titleEn: "Document Consistency Audit",
+    descId: "Cek selisih angka RVC, masa berlaku SKA, dan kecocokan dokumen.",
+    descEn: "Check RVC mismatches, expired COs, and shipment document validity.",
+    keywords: "audit dokumen ska rvc konflik kedaluwarsa kesesuaian verifikasi",
   },
   {
     mode: "counterfactual",
@@ -7978,6 +9185,7 @@ function renderTaskHubSections() {
       </div>
     `;
   }
+  html += renderHubRecentStripHtml();
   wrap.innerHTML = html;
 }
 
@@ -8587,23 +9795,23 @@ function renderWorksheetResult(res) {
   if (res.status === "OUT_OF_COVERAGE") {
     headline = t(`Di Luar Cakupan Lembar Biaya ${agrCode}`, `Outside ${agrCode} Cost Worksheet Coverage`);
   } else if (res.status === "UNDETERMINED") {
-    headline = t("Valuasi Belum Ditutup — RVC & Batas Biaya Belum Dapat Dihitung", "Valuation Scope Open — Costs Not Yet Screened");
+    headline = t("Daftar Biaya Bahan Belum Dikonfirmasi Lengkap", "Material Cost List Not Confirmed Complete");
   } else if (withinCount > 0) {
     headline = t(
       `${withinCount} dari ${alts.length} Jalur PSR ${agrCode} Memenuhi Batas Biaya/Berat`,
       `${withinCount} of ${alts.length} ${agrCode} PSR Paths Within Limit`
     );
   } else if (reviewCount > 0) {
-    headline = t("Memerlukan Bukti Independen Tambahan (Review)", "Independent Origin Evidence Required");
+    headline = t("Memerlukan Dokumen Pendukung Tambahan", "Additional Origin Evidence Required");
   } else {
     headline = t(`Seluruh Jalur Biaya Melebihi Batas PSR ${agrCode}`, `All Screened ${agrCode} PSR Cost Paths Over Limit`);
   }
 
   const scopeNotice = res.status === "OUT_OF_COVERAGE"
-    ? t(`Pastikan negara mitra termasuk anggota ${agrCode}, tanggal berada dalam cakupan KB, dan kode HS memiliki aturan PSR ${agrCode}.`, `Ensure the partner is a ${agrCode} party, the date falls within KB coverage, and the HS code has a ${agrCode} PSR.`)
+    ? t(`Pastikan negara mitra termasuk anggota ${agrCode}, tanggal pengiriman valid, dan kode HS memiliki aturan PSR ${agrCode}.`, `Ensure the partner is a ${agrCode} party, the date is valid, and the HS code has a ${agrCode} PSR.`)
     : res.status === "UNDETERMINED"
-    ? t("Centang konfirmasi penutupan valuasi setelah seluruh biaya bahan non-originating untuk satu batch & mata uang yang sama lengkap.", "Confirm valuation closure once all non-originating material costs for one batch and currency are complete.")
-    : t(`Lembar biaya ini menyaring batas moneter RVC/QVC & De Minimis ${agrCode} (tidak menetapkan asal barang atau hak tarif preferensi). Lanjutkan ke Uji Asal Barang (RoO) untuk evaluasi penuh.`, `This worksheet screens ${agrCode} RVC/QVC & De Minimis ceilings only (no assertion of origin or tariff entitlement). Continue to RoO Assessment for full evaluation.`);
+    ? t("Centang konfirmasi kelengkapan bahan setelah seluruh biaya bahan baku impor untuk satu batch dan mata uang yang sama selesai diisi.", "Confirm material completeness once all non-originating material costs for one batch and currency are entered.")
+    : t(`Lembar biaya ini memeriksa batas biaya RVC/QVC dan De Minimis ${agrCode}. Lanjutkan ke Uji Asal Barang (RoO) untuk pemeriksaan menyeluruh.`, `This worksheet screens ${agrCode} RVC/QVC and De Minimis limits. Continue to Rules of Origin (RoO) for a full assessment.`);
 
   const handoffHtml = isCalc ? `
     <div class="handoff-bar">
@@ -8885,8 +10093,8 @@ async function runRooDiagnose() {
   if (!validateTask()) return;
   const reqId = ++REQUEST_SEQ;
   renderLoadingState(
-    t("Mengevaluasi Rules of Origin (OWL 2 DL + SWRL + HermiT) & Diagnostik BOM...", "Evaluating Rules of Origin (OWL 2 DL + SWRL + HermiT) & BOM Diagnosis..."),
-    t("Memeriksa WO, RVC, CTC (CC/CTH/CTSH), De Minimis, Operasi Minimal, Kumulasi & Proof Graph", "Checking WO, RVC, CTC, De Minimis, Minimal Operations, Cumulation & SupportGraph")
+    t("Memeriksa syarat asal barang (RoO) dan komposisi bahan...", "Checking Rules of Origin (RoO) and BOM composition..."),
+    t("Memeriksa WO, RVC, CTC (CC/CTH/CTSH), De Minimis, dan Kumulasi FTA", "Checking WO, RVC, CTC (CC/CTH/CTSH), De Minimis, and FTA Cumulation")
   );
   try {
     const resp = await fetch("/api/v1/roo/diagnose", {
@@ -8971,13 +10179,13 @@ function renderRooResult(res) {
     <div class="report-tabs">
       <button type="button" class="report-tab-btn active" data-tab="roo_matrix" onclick="switchReportTab('roo_matrix')">${t("Hasil Uji RoO per FTA", "RoO Verdict Matrix")} (${schemes.length})</button>
       <button type="button" class="report-tab-btn" data-tab="roo_repairs" onclick="switchReportTab('roo_repairs')">${t("Diagnostik & Saran Perbaikan", "Repair Suggestions")} (${repairs.length})</button>
-      <button type="button" class="report-tab-btn" data-tab="roo_proof" onclick="switchReportTab('roo_proof')">${t("Jejak Penalaran", "Reasoning Trace")} (${allExps.length})</button>
+      <button type="button" class="report-tab-btn" data-tab="roo_proof" onclick="switchReportTab('roo_proof')">${t("Dasar Pemeriksaan", "Compliance Basis")} (${allExps.length})</button>
       <button type="button" class="report-tab-btn" data-tab="roo_legal" onclick="switchReportTab('roo_legal')">${t("Dasar Hukum", "Legal Citations")} (${allCits.length})</button>
     </div>
 
     <div class="report-tab-panel" data-panel="roo_matrix">
       <div class="card" style="overflow-x:auto;margin-bottom:0;">
-        <h2>${t("Matriks Kualifikasi Asal Barang (PSR OWL 2 DL / SWRL)", "Rules of Origin Qualification Matrix")}</h2>
+        <h2>${t("Ringkasan Kriteria Asal Barang (PSR)", "Rules of Origin Qualification Matrix")}</h2>
         <table>
           <thead><tr><th>${t("Skema FTA & PSR", "FTA & PSR Rule")}</th><th>${t("Status RoO", "Origin Status")}</th><th>${t("Kelayakan", "Eligibility")}</th><th class="num">${res.direction === "export" ? "Back-to-Back" : t("Tarif BM", "Duty Rate")}</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
@@ -9060,8 +10268,8 @@ async function runTempImportEvaluate() {
   if (!validateTask()) return;
   const reqId = ++REQUEST_SEQ;
   renderLoadingState(
-    t("Mengevaluasi 8 Kebijakan Impor Sementara (PMK 178/2017 & PMK 106/2019)...", "Evaluating 8 Temporary Import Policies (PMK 178/2017 & PMK 106/2019)..."),
-    t("Menjalankan validasi bukti SHACL, HermiT, PlanningEngine ekspor kembali & SupportGraph", "Running SHACL evidence validation, HermiT, Re-Export PlanningEngine & SupportGraph")
+    t("Memeriksa ketentuan Impor Sementara (PMK 178/2017 & PMK 106/2019)...", "Checking Temporary Import rules (PMK 178/2017 & PMK 106/2019)..."),
+    t("Memeriksa syarat izin, jangka waktu, jaminan, dan jadwal ekspor kembali", "Checking permit eligibility, timeframe, guarantee, and re-export schedule")
   );
   try {
     const resp = await fetch("/api/v1/temporary-import/evaluate", {
@@ -9086,11 +10294,11 @@ function renderTempImportResult(res) {
   ACTIVE_REPORT_TAB = "temp_policies";
   const heroTone = res.overall_status === "ELIGIBLE" ? "ok" : (["PROHIBITED", "INELIGIBLE"].includes(res.overall_status) ? "prohibited" : "warn");
   const titleMap = {
-    ELIGIBLE: t("MEMENUHI SYARAT IMPOR SEMENTARA — Pengecualian Lartas Umum Aktif", "ELIGIBLE FOR TEMPORARY IMPORT — Art. 47 Exemption Active"),
-    ACTION_REQUIRED: t("PERLU LENGKAPI BUKTI / DOKUMEN IMPOR SEMENTARA", "ACTION REQUIRED — Missing Temporary Import Evidence"),
-    INELIGIBLE: t("TIDAK MEMENUHI SYARAT / PELANGGARAN KETENTUAN IMPOR SEMENTARA", "INELIGIBLE — Temporary Import Rule Violation"),
-    OUT_OF_COVERAGE: t("DI LUAR CAKUPAN TERVERIFIKASI KB (OUT_OF_COVERAGE)", "OUT OF VERIFIED KB COVERAGE (Open-World Boundary)"),
-    PROHIBITED: t("DILARANG IMPOR — Tidak Dapat Menggunakan Fasilitas Impor Sementara", "IMPORT PROHIBITED — Temporary Import Blocked"),
+    ELIGIBLE: t("Memenuhi Syarat Impor Sementara (Pengecualian Lartas Pasal 47 Aktif)", "Eligible for Temporary Import (Art. 47 Exemption Active)"),
+    ACTION_REQUIRED: t("Perlu Melengkapi Dokumen Impor Sementara", "Additional Temporary Import Documents Required"),
+    INELIGIBLE: t("Tidak Memenuhi Syarat Impor Sementara", "Ineligible for Temporary Import"),
+    OUT_OF_COVERAGE: t("Tanggal atau Kode HS Belum Tercakup Aturan Impor Sementara", "Date or HS Code Outside Supported Scope"),
+    PROHIBITED: t("Barang Dilarang Impor (Tidak Dapat Memakai Impor Sementara)", "Import Prohibited (Temporary Import Unavailable)"),
   };
   const policies = res.policies || [];
   const planSteps = res.plan_steps || [];
@@ -9098,17 +10306,17 @@ function renderTempImportResult(res) {
   const cits = res.citations || [];
 
   const policyRows = policies.length ? policies.map(p => `<tr>
-    <td><strong>${esc(p.policy_label)}</strong><div class="mono" style="font-size:11px;color:var(--muted);">${esc(p.policy_id)}</div></td>
+    <td><strong>${esc(p.policy_label)}</strong><div class="mono admin-only" style="font-size:11px;color:var(--muted);">${esc(p.policy_id)}</div></td>
     <td><span class="pill">${esc(p.policy_kind)}</span></td>
     <td><span class="pill ${statusTone(p.status)}">${esc(statusLabel(p.status))}</span></td>
     <td>${(p.citations || []).map(c => c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.regulation_number || c.clause_id)} &nearr;</a>` : esc(c.regulation_number || c.clause_id)).join("<br/>") || "—"}</td>
-  </tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">${esc((res.diagnostics || [])[0] || t("Tidak ada evaluasi kebijakan karena berada di luar cakupan atau dilarang.", "No policy findings (out of coverage or prohibited)."))}</td></tr>`;
+  </tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">${esc((res.diagnostics || [])[0] || t("Tidak ada ketentuan yang berlaku karena kiriman berada di luar cakupan atau dilarang.", "No applicable rules (outside coverage or prohibited)."))}</td></tr>`;
 
   const planHtml = planSteps.length ? `
     <div class="card" style="margin-bottom:0;">
-      <h2>📋 ${t("Rencana Persiapan Ekspor Kembali (KB PlanningEngine)", "Re-Export Preparation Plan (KB PlanningEngine)")} (${planSteps.length})</h2>
-      ${planSteps.map((st, i) => `<div class="step-item"><div class="step-num">${i + 1}</div><div style="flex:1;"><strong>${esc(st.label)}</strong><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Action: <span class="mono">${esc(st.action_id)}</span> &middot; Pasal: ${esc((st.source_clauses || []).join(", "))}</div></div></div>`).join("")}
-    </div>` : `<div class="card" style="margin-bottom:0;"><p style="margin:0;color:var(--muted);">${t("Tidak ada langkah rencana ekspor kembali tambahan (sudah siap atau tidak berlaku pada skema penyelesaian ini).", "No additional re-export planning actions required.")}</p></div>`;
+      <h2>${t("Langkah Persiapan Ekspor Kembali", "Re-Export Preparation Steps")} (${planSteps.length})</h2>
+      ${planSteps.map((st, i) => `<div class="step-item"><div class="step-num">${i + 1}</div><div style="flex:1;"><strong>${esc(st.label)}</strong><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${t("Dasar hukum", "Legal basis")}: ${esc((st.source_clauses || []).join(", ") || "PMK 178/2017")}</div></div></div>`).join("")}
+    </div>` : `<div class="card" style="margin-bottom:0;"><p style="margin:0;color:var(--muted);">${t("Tidak ada langkah persiapan ekspor kembali tambahan.", "No additional re-export steps required.")}</p></div>`;
 
   const diagsBox = (res.diagnostics || []).length
     ? `<div class="exec-summary-box">${res.diagnostics.map(d => `<div>&bull; ${esc(d)}</div>`).join("")}</div>` : "";
@@ -9125,22 +10333,22 @@ function renderTempImportResult(res) {
           </div>
           <h2 class="verdict-title">${esc(titleMap[res.overall_status] || res.overall_status)}</h2>
         </div>
-        <span class="pill ${statusTone(res.coverage_status)}">Coverage: ${esc(res.coverage_status)}</span>
+        <span class="pill ${statusTone(res.coverage_status)}">${esc(statusLabel(res.coverage_status))}</span>
       </div>
       ${diagsBox}
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi"><div class="k-lbl">${t("Kebijakan Terpenuhi", "Satisfied Policies")}</div><div class="k-val positive">${policies.filter(p => p.status === "SATISFIED").length}</div><div class="k-sub">${t("dari", "of")} ${policies.length} ${t("kebijakan", "policies")}</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Pelanggaran / Gagal", "Violations / Failed")}</div><div class="k-val ${policies.some(p => p.status === "NOT_SATISFIED") ? "negative" : ""}">${policies.filter(p => p.status === "NOT_SATISFIED").length}</div><div class="k-sub">NOT_SATISFIED</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Bukti Belum Lengkap", "Pending Evidence")}</div><div class="k-val">${policies.filter(p => p.status === "UNDETERMINED").length}</div><div class="k-sub">UNDETERMINED</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Langkah Rencana", "Plan Steps")}</div><div class="k-val">${planSteps.length}</div><div class="k-sub">Goal: Re-Export Ready</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Syarat Terpenuhi", "Satisfied Rules")}</div><div class="k-val positive">${policies.filter(p => p.status === "SATISFIED").length}</div><div class="k-sub">${t("dari", "of")} ${policies.length} ${t("ketentuan", "rules")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Tidak Terpenuhi", "Failed Rules")}</div><div class="k-val ${policies.some(p => p.status === "NOT_SATISFIED") ? "negative" : ""}">${policies.filter(p => p.status === "NOT_SATISFIED").length}</div><div class="k-sub">${t("Perlu perbaikan", "Needs correction")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Dokumen Belum Lengkap", "Pending Documents")}</div><div class="k-val">${policies.filter(p => p.status === "UNDETERMINED").length}</div><div class="k-sub">${t("Perlu dilengkapi", "To be attached")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Langkah Ekspor Kembali", "Re-Export Steps")}</div><div class="k-val">${planSteps.length}</div><div class="k-sub">${t("Persiapan dokumen", "Preparation checklist")}</div></div>
     </div>
 
     <div class="report-tabs">
-      <button type="button" class="report-tab-btn active" data-tab="temp_policies" onclick="switchReportTab('temp_policies')">${t("Evaluasi Kebijakan", "Policy Findings")} (${policies.length})</button>
+      <button type="button" class="report-tab-btn active" data-tab="temp_policies" onclick="switchReportTab('temp_policies')">${t("Ketentuan Impor Sementara", "Rule Findings")} (${policies.length})</button>
       <button type="button" class="report-tab-btn" data-tab="temp_plan" onclick="switchReportTab('temp_plan')">${t("Rencana Ekspor Kembali", "Re-Export Plan")} (${planSteps.length})</button>
-      <button type="button" class="report-tab-btn" data-tab="temp_proof" onclick="switchReportTab('temp_proof')">${t("Jejak Penalaran", "Reasoning Trace")} (${exps.length})</button>
+      <button type="button" class="report-tab-btn" data-tab="temp_proof" onclick="switchReportTab('temp_proof')">${t("Dasar Pemeriksaan", "Compliance Basis")} (${exps.length})</button>
       <button type="button" class="report-tab-btn" data-tab="temp_legal" onclick="switchReportTab('temp_legal')">${t("Dasar Hukum", "Legal Citations")} (${cits.length})</button>
     </div>
 
@@ -9216,11 +10424,11 @@ async function renderDocsStudioFromRecommendation() {
 
   if (!activeRec) {
     area.innerHTML = `<div style="padding:18px;border:1px dashed var(--border-strong);border-radius:12px;text-align:center;">
-      <p style="margin:0 0 10px;color:var(--text-secondary);font-size:13px;">${t("Belum ada hasil rekomendasi Impor/Ekspor aktif di sesi ini. Jalankan Task 3 (Impor) atau Task 4 (Ekspor) untuk auto-prefill otomatis, atau buka tab Katalog 15 Template KB di kanan atas.", "No active Import/Export recommendation in this session yet. Run Task 3 or Task 4 for auto-prefill, or open the 15 KB Templates catalog.")}</p>
+      <p style="margin:0 0 12px;color:var(--text-secondary);font-size:13px;">${t("Belum ada perhitungan Impor atau Ekspor aktif di sesi ini. Jalankan perhitungan terlebih dahulu untuk isi otomatis, atau pilih formulir dokumen secara mandiri.", "No active Import or Export calculation in this session yet. Run a calculation first for autofill, or pick a form template directly.")}</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="setMode('import')">🚢 ${t("Jalankan Optimasi Impor", "Run Import Optimization")}</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="setMode('export')">🌍 ${t("Jalankan Evaluasi Ekspor", "Run Export Evaluation")}</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="switchDocsStudioMode('catalog')">📚 ${t("Pilih Mandiri 15 Template KB", "Browse 15 KB Templates")}</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="setMode('import')">${t("Hitung Tarif Impor", "Import Tariff Check")}</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="setMode('export')">${t("Hitung Bea Keluar & Ekspor", "Export Check")}</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="switchDocsStudioMode('catalog')">${t("Pilih Template Dokumen", "Browse Document Templates")}</button>
       </div>
     </div>`;
     return;
@@ -9235,7 +10443,7 @@ async function loadAndRenderStandaloneDocsCatalog() {
   const area = $("docsStudioCatalogArea");
   if (!area) return;
   if (!DOCS_CATALOG_CACHE) {
-    area.innerHTML = `<div class="loading-card" style="padding:24px;"><div class="spinner-lg"></div><p style="margin:0;color:var(--muted);">${t("Memuat 15 template deklaratif dari KB OWL 2 DL...", "Loading 15 declarative templates from KB...")}</p></div>`;
+    area.innerHTML = `<div class="loading-card" style="padding:24px;"><div class="spinner-lg"></div><p style="margin:0;color:var(--muted);">${t("Memuat daftar template dokumen kepabeanan...", "Loading customs document templates...")}</p></div>`;
     try {
       const resp = await fetch("/api/v1/documents/templates");
       const data = await resp.json();
@@ -9447,7 +10655,7 @@ function applyDisambiguationFacet(facetName, value) {
 async function runHsClassify() {
   if (!validateTask()) return;
   const reqId = ++REQUEST_SEQ;
-  renderLoadingState(t("Mencocokkan Atribut Produk ke Profil HS8 BTKI 2022 di KB OWL...", "Matching Product Attributes against KB OWL HS8 Profiles..."), "");
+  renderLoadingState(t("Mencocokkan ciri produk dengan daftar HS BTKI 2022...", "Matching product traits against BTKI 2022 HS codes..."), "");
   try {
     const resp = await fetch("/api/v1/hs-classifier/classify", {
       method: "POST",
@@ -9541,7 +10749,7 @@ function renderHsClassifyResult(res) {
     <div class="verdict-hero ${top ? "ok" : "warn"}">
       <div class="verdict-top">
         <div>
-          <div class="verdict-route"><span class="pill mono">BTKI 2022 OWL Classifier</span><span>&middot; ${res.total_matched} ${t("kandidat ditemukan", "matches found")}</span></div>
+          <div class="verdict-route"><span class="pill mono">BTKI 2022</span><span>&middot; ${res.total_matched} ${t("kandidat ditemukan", "matches found")}</span></div>
           <h2 class="verdict-title">${top ? `${t("Kandidat Terkuat", "Top Candidate")}: HS ${esc(top.hs_code)} — ${esc(top.display_name)}` : t("Tidak Ditemukan Kandidat Cocok", "No Matching Candidate")}</h2>
         </div>
         ${top ? `<span class="pill ok">${esc(top.confidence_percent)}%</span>` : ""}
@@ -9656,8 +10864,8 @@ async function runCounterfactualOptimize() {
   if (!validateTask()) return;
   const reqId = ++REQUEST_SEQ;
   renderLoadingState(
-    t("Menjalankan Simulasi Counterfactual (HermiT + SWRL + Kalkulator PDRI)...", "Running Live HermiT + SWRL Counterfactual Repair Simulations..."),
-    t("Menguji alternatif pemasok kumulasi, peningkatan RVC40, DV20, dan rute langsung untuk memverifikasi penghematan USD nyata", "Testing cumulation sourcing, RVC40 upgrade, DV20 & direct route repairs to prove exact USD savings")
+    t("Mencari skenario penghematan tarif terbaik...", "Finding best tariff savings scenarios..."),
+    t("Membandingkan opsi penyesuaian RVC, bahan baku, dan rute pengiriman", "Comparing RVC, material sourcing, and route adjustments")
   );
   try {
     const resp = await fetch("/api/v1/counterfactual/optimize", {
@@ -9699,54 +10907,63 @@ function renderCounterfactualResult(res) {
   const isImp = res.direction === "import";
 
   if (res.blocked) {
-    $("resultsPane").innerHTML = `<div class="verdict-hero prohibited"><h2 class="verdict-title">⛔ ${t("Simulasi Counterfactual Diblokir", "Counterfactual Blocked")}</h2><p style="margin:6px 0 0;">${esc(res.block_reason)}</p></div>`;
+    $("resultsPane").innerHTML = `<div class="verdict-hero prohibited"><h2 class="verdict-title">${t("Penghematan Tarif Belum Tersedia", "Tariff Savings Unavailable")}</h2><p style="margin:6px 0 0;">${esc(res.block_reason)}</p></div>`;
     return;
   }
+
+  const cfKindLabel = (k) => ({
+    RVC_BOOST: t("Kenaikan RVC", "RVC Increase"),
+    RVC_THRESHOLD_BOOST: t("Kenaikan RVC", "RVC Increase"),
+    PARTNER_CUMULATION: t("Kumulasi Mitra FTA", "FTA Cumulation"),
+    BOM_CUMULATION: t("Kumulasi Bahan Baku", "BOM Cumulation"),
+    DIRECT_SHIPMENT: t("Ubah ke Kirim Langsung", "Switch to Direct Route"),
+    DV20_MEET: t("Pemenuhan DV20", "DV20 Fulfillment"),
+  }[String(k || "").toUpperCase()] || String(k || "").replace(/_/g, " "));
 
   const cfCards = cfs.length ? cfs.map((c, idx) => `
     <div class="card" style="margin-bottom:12px;${c.unlock_succeeded && idx === 0 ? "border:1.5px solid var(--emerald);" : ""}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
         <div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
-            <span class="pill accent">${esc(c.kind)}</span>
-            <span class="pill ${c.unlock_succeeded ? "ok" : "warn"}">${c.unlock_succeeded ? "✓ " + t("TERBUKA & TERVERIFIKASI HERMIT", "UNLOCKED & HERMIT-VERIFIED") : t("Belum Membuka Skema", "Did Not Unlock")}</span>
+            <span class="pill accent">${esc(cfKindLabel(c.kind))}</span>
+            <span class="pill ${c.unlock_succeeded ? "ok" : "warn"}">${c.unlock_succeeded ? "✓ " + t("Memenuhi Syarat FTA", "Qualifies for FTA") : t("Belum Memenuhi Syarat", "Not Yet Eligible")}</span>
             <span class="pill info">${esc(c.target_agreement_label)}</span>
           </div>
           <h3 style="margin:0 0 4px;font-size:15px;color:var(--text);">${idx + 1}. ${esc(c.title)}</h3>
           <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">${esc(c.change_summary)}</p>
         </div>
         ${isImp ? `<div style="text-align:right;min-width:160px;">
-          <div style="font-size:11px;color:var(--muted);font-weight:700;">${t("PENGHEMATAN TAMBAHAN", "NET EXTRA SAVINGS")}</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:700;">${t("PENGHEMATAN TAMBAHAN", "EXTRA SAVINGS")}</div>
           <div style="font-size:20px;font-weight:800;color:var(--emerald);font-family:var(--mono);">+${esc(c.currency)} ${esc(c.net_additional_savings)}</div>
           <div style="font-size:11px;color:var(--muted);">BM: ${esc(c.baseline_duty_percent)}% &rarr; <strong>${esc(c.new_duty_percent)}%</strong></div>
         </div>` : `<div style="text-align:right;"><span class="pill ok">SKA: ${esc(c.origin_proof_label || c.target_agreement.toUpperCase())}</span></div>`}
       </div>
       ${isImp ? `<table style="margin-top:10px;">
-        <thead><tr><th>${t("Metrik", "Metric")}</th><th class="num">${t("Baseline Saat Ini", "Baseline")}</th><th class="num">${t("Setelah Intervensi (HermiT)", "After Counterfactual")}</th><th class="num">${t("Selisih", "Delta")}</th></tr></thead>
+        <thead><tr><th>${t("Komponen Biaya", "Cost Component")}</th><th class="num">${t("Kondisi Saat Ini", "Current")}</th><th class="num">${t("Setelah Penyesuaian", "Adjusted")}</th><th class="num">${t("Selisih", "Difference")}</th></tr></thead>
         <tbody>
           <tr><td>Tarif Bea Masuk</td><td class="num">${esc(c.baseline_duty_percent)}%</td><td class="num"><strong>${esc(c.new_duty_percent)}%</strong></td><td class="num" style="color:var(--emerald);">-${esc(c.duty_reduction_points)}%</td></tr>
           <tr><td>Total Pajak Impor (PDRI)</td><td class="num">${esc(c.currency)} ${esc(c.baseline_total_taxes)}</td><td class="num"><strong>${esc(c.currency)} ${esc(c.new_total_taxes)}</strong></td><td class="num" style="color:var(--emerald);"><strong>-${esc(c.currency)} ${esc(c.net_additional_savings)}</strong></td></tr>
         </tbody>
       </table>` : ""}
-      ${c.unlock_succeeded ? `<div class="handoff-bar" style="margin-top:10px;"><span class="handoff-bar-lbl">${t("Aksi", "Action")}:</span><button type="button" class="btn btn-primary btn-sm" onclick="applyCounterfactualToMainTask(${idx})">✨ ${t("Terapkan Skenario Ini ke Optimasi", "Apply Repair to Full Optimization")} &rarr;</button></div>` : ""}
+      ${c.unlock_succeeded ? `<div class="handoff-bar" style="margin-top:10px;"><span class="handoff-bar-lbl">${t("Aksi", "Action")}:</span><button type="button" class="btn btn-primary btn-sm" onclick="applyCounterfactualToMainTask(${idx})">${t("Terapkan ke Hitung Tarif", "Apply to Tariff Calculator")} &rarr;</button></div>` : ""}
     </div>
-  `).join("") : `<div class="card"><p style="margin:0;color:var(--muted);">${t("Skenario baseline Anda sudah berada pada skema FTA optimal yang tersedia (tidak ada celah tarif lebih rendah yang gagal RoO).", "Your baseline is already at the optimal available FTA tariff.")}</p></div>`;
+  `).join("") : `<div class="card"><p style="margin:0;color:var(--muted);">${t("Skema saat ini sudah berada pada tarif FTA paling hemat yang tersedia.", "Your current setup is already on the lowest available FTA tariff.")}</p></div>`;
 
   $("resultsPane").innerHTML = `
     <div class="verdict-hero ${best ? "ok" : "warn"}">
       <div class="verdict-top">
         <div>
           <div class="verdict-route"><span class="pill mono">HS ${esc(res.hs_code)}</span><span>${esc(res.route)}</span><span>&middot; ${esc(res.as_of_date)}</span></div>
-          <h2 class="verdict-title">${best ? `${t("Ditemukan", "Found")} ${cfs.filter(c => c.unlock_succeeded).length} ${t("Perbaikan Counterfactual Terverifikasi HermiT", "HermiT-Verified Counterfactual Repairs")}` : t("Baseline Sudah Optimal / Tidak Ada Perbaikan Lebih Hemat", "Baseline Already Optimal")}</h2>
+          <h2 class="verdict-title">${best ? `${t("Ditemukan", "Found")} ${cfs.filter(c => c.unlock_succeeded).length} ${t("Opsi Penghematan Tarif", "Tariff Savings Options")}` : t("Tarif Saat Ini Sudah Paling Hemat", "Already at Optimal Tariff")}</h2>
         </div>
-        <span class="pill info">Baseline: ${esc((base.recommended_label || base.recommended_agreement || "").toUpperCase())}</span>
+        <span class="pill info">${t("Saat ini", "Current")}: ${esc((base.recommended_label || base.recommended_agreement || "").toUpperCase())}</span>
       </div>
     </div>
     <div class="kpi-grid">
-      <div class="kpi"><div class="k-lbl">${t("Skema Baseline", "Baseline Scheme")}</div><div class="k-val" style="font-size:17px;">${esc(base.recommended_agreement?.toUpperCase() || "—")}</div><div class="k-sub">${isImp ? `BM ${esc(base.applied_duty_percent ?? "—")}%` : esc(base.origin_proof_label || "—")}</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Intervensi Diuji HermiT", "Counterfactuals Tested")}</div><div class="k-val">${cfs.length}</div><div class="k-sub">${cfs.filter(c => c.unlock_succeeded).length} ${t("berhasil membuka skema", "unlocked target FTA")}</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Penghematan Tambahan Terbaik", "Best Additional Savings")}</div><div class="k-val positive">${isImp && best ? `${esc(best.currency)} ${esc(best.net_additional_savings)}` : (best ? esc(best.target_agreement.toUpperCase()) : "—")}</div><div class="k-sub">${t("Di atas penghematan baseline", "Incremental above baseline")}</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Total Hemat vs MFN", "Total Savings vs MFN")}</div><div class="k-val positive">${isImp && best ? `${esc(best.currency)} ${esc(best.total_savings_vs_mfn)}` : "—"}</div><div class="k-sub">${t("Setelah perbaikan", "Post-repair")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Skema Saat Ini", "Current Scheme")}</div><div class="k-val" style="font-size:17px;">${esc(base.recommended_agreement?.toUpperCase() || "—")}</div><div class="k-sub">${isImp ? `BM ${esc(base.applied_duty_percent ?? "—")}%` : esc(base.origin_proof_label || "—")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Skenario Diuji", "Scenarios Tested")}</div><div class="k-val">${cfs.length}</div><div class="k-sub">${cfs.filter(c => c.unlock_succeeded).length} ${t("berhasil menurunkan tarif", "unlock lower tariffs")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Penghematan Tambahan", "Best Extra Savings")}</div><div class="k-val positive">${isImp && best ? `${esc(best.currency)} ${esc(best.net_additional_savings)}` : (best ? esc(best.target_agreement.toUpperCase()) : "—")}</div><div class="k-sub">${t("Dibanding skema saat ini", "Over current scheme")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Total Hemat vs MFN", "Total Savings vs MFN")}</div><div class="k-val positive">${isImp && best ? `${esc(best.currency)} ${esc(best.total_savings_vs_mfn)}` : "—"}</div><div class="k-sub">${t("Setelah penyesuaian", "After adjustment")}</div></div>
     </div>
     ${cfCards}
   `;
@@ -9772,7 +10989,7 @@ function applyRegimePreset(preset) {
 async function runRegimesRecommend() {
   if (!validateTask()) return;
   const reqId = ++REQUEST_SEQ;
-  renderLoadingState(t("Mengevaluasi Kendala 5 Rezim Fasilitas Kepabeanan di KB...", "Evaluating Constraints Across 5 Indonesian Customs Regimes..."), "");
+  renderLoadingState(t("Membandingkan 5 fasilitas kepabeanan (PIB, KITE, Kawasan Berikat, Impor Sementara)...", "Comparing 5 Indonesian customs regimes (PIB, KITE, Bonded Zone, Temporary Import)..."), "");
   try {
     const resp = await fetch("/api/v1/regimes/recommend", {
       method: "POST",
@@ -9880,7 +11097,7 @@ function getActivePresetList() {
     return (CATALOG.screening_presets || []).map(p => ({ id: p.id, title: p.title, summary: p.direction.toUpperCase(), route: "", raw: p }));
   }
   if (MODE === "hs_classify") {
-    return (CATALOG.hs_classifier_presets || []).map(p => ({ id: p.id, title: p.title, summary: "BTKI OWL", route: "", raw: p }));
+    return (CATALOG.hs_classifier_presets || []).map(p => ({ id: p.id, title: p.title, summary: "BTKI 2022", route: "", raw: p }));
   }
   if (MODE === "worksheet") {
     return (CATALOG.worksheet_presets || []).map(p => ({
@@ -9895,7 +11112,7 @@ function getActivePresetList() {
     return (CATALOG.evidence_audit_presets || []).map(p => ({
       id: p.id,
       title: LANG === "en" ? (p.title_en || p.title) : p.title,
-      summary: "CQ10 · SHACL/HermiT",
+      summary: t("Audit Dokumen FTA", "FTA Document Audit"),
       route: "",
       raw: p,
     }));
@@ -10056,7 +11273,7 @@ function applyTranslations() {
   $("modeHsClassBtn").innerHTML = switcherItemHtml("tag", "tone-emerald", t("Cari Kode HS", "Find HS Code"));
   $("modeWorksheetBtn").innerHTML = switcherItemHtml("calculator", "tone-violet", t("Lembar Biaya FTA (6 FTA)", "Multi-FTA Cost Worksheet"));
   $("modeRooBtn").innerHTML = switcherItemHtml("microscope", "tone-violet", t("Uji Asal Barang (RoO)", "Rules of Origin (RoO)"));
-  if ($("modeEvidenceAuditBtn")) $("modeEvidenceAuditBtn").innerHTML = switcherItemHtml("shield", "tone-violet", t("Audit Bukti & Konflik (CQ10)", "Evidence Conflict Audit (CQ10)"));
+  if ($("modeEvidenceAuditBtn")) $("modeEvidenceAuditBtn").innerHTML = switcherItemHtml("shield", "tone-violet", t("Audit Kelengkapan Dokumen", "Document Consistency Audit"));
   $("modeCounterfactualBtn").innerHTML = switcherItemHtml("sparkles", "tone-violet", t("Simulasi Hemat Tarif", "Tariff Savings Simulator"));
   $("modeImportBtn").innerHTML = switcherItemHtml("ship", "", t("Hitung Tarif Impor", "Import Tariff & Tax"));
   $("modeExportBtn").innerHTML = switcherItemHtml("globe", "tone-amber", t("Hitung Bea Keluar & Ekspor", "Export Duty & Compliance"));
@@ -10068,12 +11285,43 @@ function applyTranslations() {
   $("modeGovBtn").innerHTML = `${UI_ICONS.admin}<span>${esc(t("Admin", "Admin"))}</span>`;
   if ($("skipToMainLink")) $("skipToMainLink").textContent = t("Lewati ke konten utama", "Skip to main content");
   if ($("navGrpScreening")) $("navGrpScreening").textContent = t("Izin & Kode HS", "Permits & HS Code");
-  if ($("navGrpRoo")) $("navGrpRoo").textContent = t("Asal Barang & Simulasi", "Origin & What-If");
+  if ($("navGrpRoo")) $("navGrpRoo").textContent = t("Asal Barang & Simulasi", "Origin & Savings");
   if ($("navGrpOpt")) $("navGrpOpt").textContent = t("Tarif, Ekspor & Fasilitas", "Tariffs, Export & Regimes");
   if ($("navGrpOps")) $("navGrpOps").textContent = t("Dokumen & Massal", "Documents & Bulk");
   if ($("taskQuickSearch")) $("taskQuickSearch").placeholder = t("Cari fitur (mis. izin, tarif, kode HS, dokumen)...", "Search tools (e.g. permits, tariff, HS, docs)...");
   if ($("lblBackToHub")) $("lblBackToHub").textContent = t("Beranda", "Home");
   $("btnOpenLogin").textContent = t("Masuk", "Sign In");
+  if ($("btnOpenRegister")) $("btnOpenRegister").textContent = t("Daftar", "Sign Up");
+  if ($("lblHistoryBtn")) $("lblHistoryBtn").textContent = t("Riwayat", "History");
+  if ($("btnLogout")) $("btnLogout").textContent = t("Keluar", "Sign Out");
+  if ($("tabLoginBtn")) $("tabLoginBtn").textContent = t("Masuk", "Sign In");
+  if ($("tabRegisterBtn")) $("tabRegisterBtn").textContent = t("Daftar Baru", "Create Account");
+  if ($("btnSubmitLogin")) $("btnSubmitLogin").textContent = t("Masuk", "Sign In");
+  if ($("btnSubmitRegister")) $("btnSubmitRegister").textContent = t("Buat Akun", "Create Account");
+  if ($("lblSwitchToReg")) $("lblSwitchToReg").textContent = t("Belum punya akun?", "New to TradeGraph?");
+  if ($("btnSwitchToReg")) $("btnSwitchToReg").textContent = t("Daftar gratis", "Create free account");
+  if ($("lblSwitchToLogin")) $("lblSwitchToLogin").textContent = t("Sudah punya akun?", "Already have an account?");
+  if ($("btnSwitchToLogin")) $("btnSwitchToLogin").textContent = t("Masuk di sini", "Sign in");
+  if ($("authBrandTitle")) $("authBrandTitle").textContent = t("Ruang kerja kepatuhan pribadi.", "Your personal compliance workspace.");
+  if ($("authBrandSub")) $("authBrandSub").textContent = t("Simpan hasil analisis tarif, izin Lartas, dan uji asal barang agar tim Anda tidak mulai dari nol.", "Save tariff comparisons, permit checks, and RoO diagnostics so your team never starts from scratch.");
+  if ($("authPerk1Title")) $("authPerk1Title").textContent = t("Riwayat otomatis", "Automatic history");
+  if ($("authPerk1Sub")) $("authPerk1Sub").textContent = t("Setiap analisis impor, ekspor, dan RoO tersimpan rapi.", "Every import, export, and RoO check is logged automatically.");
+  if ($("authPerk2Title")) $("authPerk2Title").textContent = t("Simpan & buka ulang", "Bookmark & reload");
+  if ($("authPerk2Sub")) $("authPerk2Sub").textContent = t("Tandai kasus penting dan muat kembali ke formulir dalam 1 klik.", "Star important scenarios and reload them into forms in 1 click.");
+  if ($("authPerk3Title")) $("authPerk3Title").textContent = t("Isi otomatis draf dokumen", "Document draft autofill");
+  if ($("authPerk3Sub")) $("authPerk3Sub").textContent = t("Nama perusahaan dan penanda tangan otomatis terisi di formulir.", "Company and signatory fields prefill automatically in drafts.");
+  if ($("authBrandTrust")) $("authBrandTrust").textContent = t("Sesi terenkripsi · Penyimpanan privat per akun", "Encrypted sessions · Private per-account storage");
+  if ($("lblLoginEmail")) $("lblLoginEmail").textContent = t("Alamat Email", "Email Address");
+  if ($("lblLoginPassword")) $("lblLoginPassword").textContent = t("Kata Sandi", "Password");
+  if ($("lblRegName")) $("lblRegName").textContent = t("Nama Lengkap", "Full Name");
+  if ($("lblRegCompany")) $("lblRegCompany").textContent = t("Perusahaan (opsional)", "Company (optional)");
+  if ($("lblRegEmail")) $("lblRegEmail").textContent = t("Alamat Email", "Email Address");
+  if ($("lblRegPassword")) $("lblRegPassword").textContent = t("Kata Sandi", "Password");
+  if ($("historyDrawerTitle")) $("historyDrawerTitle").textContent = t("Riwayat & Tersimpan", "History & Saved");
+  if ($("historyDrawerSub")) $("historyDrawerSub").textContent = t("Analisis terbaru dan kasus yang Anda tandai", "Recent analyses and bookmarked cases");
+  if ($("historySearchInput")) $("historySearchInput").placeholder = t("Cari kode HS, komoditas, atau catatan...", "Search HS code, commodity, or notes...");
+  initPasswordToggles();
+  if ($("historyBackdrop")?.classList.contains("open")) renderHistoryList();
   $("presetBarLabel").textContent = t("Contoh:", "Example:");
   $("btnLoadRunPreset").textContent = t("Isi contoh", "Load example");
   if ($("lblScrollTop")) $("lblScrollTop").textContent = t("Ke Atas", "Top");
@@ -10146,7 +11394,9 @@ function applyTranslations() {
   $("lblWsClosed").textContent = t("Semua biaya bahan non-originating sudah lengkap", "All non-originating material costs are complete");
   if ($("btnOpenWorksheetFromRoo")) $("btnOpenWorksheetFromRoo").textContent = t("Hitung RVC & De Minimis dari biaya bahan →", "Calculate RVC & De Minimis from material costs →");
   if ($("lblAuditHeading")) $("lblAuditHeading").textContent = t("Audit Bukti & Konflik", "Evidence Conflict Audit");
-  if ($("lblAuditSub")) $("lblAuditSub").textContent = t("Cek konflik angka RVC, SKA kedaluwarsa, dan klaim belum terverifikasi.", "Spot conflicting RVC values, expired COs, and unverified claims.");
+  if ($("lblAuditHeading")) $("lblAuditHeading").textContent = t("Audit Kelengkapan Dokumen", "Document Consistency Audit");
+  if ($("lblAuditSub")) $("lblAuditSub").textContent = t("Periksa selisih angka RVC, masa berlaku SKA, dan kecocokan dokumen pengiriman.", "Check RVC discrepancies, CO expiry, and shipment document consistency.");
+  if ($("btnRunEvidenceAudit")) $("btnRunEvidenceAudit").textContent = t("Periksa Kesesuaian Dokumen", "Check Document Consistency");
   if ($("btnRunEvidenceAudit")) $("btnRunEvidenceAudit").textContent = t("Audit konsistensi & konflik bukti", "Audit evidence & conflicts");
   $("btnRunRooDiagnose").textContent = t("Periksa asal barang", "Check rules of origin");
   $("btnRunTempImport").textContent = t("Evaluasi impor sementara", "Assess temporary import");
@@ -10201,6 +11451,7 @@ function setLanguage(lang) {
 function setMode(mode, onAfterSwitch = null) {
   closeTaskSwitcher(false);
   if (ACTIVE_HS_CB) closeHsCombobox(ACTIVE_HS_CB, false);
+  if (ACTIVE_CTRY_CB) closeCountryCombobox(ACTIVE_CTRY_CB, false);
   if (mode === "gov" && (!CURRENT_USER || CURRENT_USER.role !== "admin")) {
     openAuthModal("login");
     return;
@@ -10508,17 +11759,54 @@ async function runMonitorScan() {
    ========================================================================== */
 function auditDocTypeOptionsHtml(selected = "rvcWorksheet") {
   const opts = [
-    ["rvcWorksheet", t("Lembar Perhitungan RVC (rvcWorksheet)", "RVC Worksheet (rvcWorksheet)")],
-    ["atigaFormD", t("SKA Form D (ATIGA)", "ATIGA Form D (atigaFormD)")],
+    ["rvcWorksheet", t("Lembar Perhitungan RVC", "RVC Cost Worksheet")],
+    ["atigaFormD", t("SKA Form D (ATIGA)", "ATIGA Form D")],
     ["atigaElectronicFormD", t("e-Form D (ATIGA)", "ATIGA e-Form D")],
     ["rcepFormRcep", t("SKA Form RCEP", "RCEP Form RCEP")],
     ["acftaFormE", t("SKA Form E (ACFTA)", "ACFTA Form E")],
     ["ijepaFormJiepa", t("SKA Form JIEPA (IJEPA)", "IJEPA Form JIEPA")],
-    ["transportRecord", t("Dokumen Angkut / B/L (transportRecord)", "Transport Record / B/L")],
-    ["bomStatement", t("Daftar Bahan Baku / BOM (bomStatement)", "BOM Statement")],
+    ["transportRecord", t("Dokumen Angkut (B/L / AWB)", "Transport Document (B/L / AWB)")],
+    ["bomStatement", t("Daftar Bahan Baku (BOM)", "Bill of Materials (BOM)")],
     ["whollyObtainedStatement", t("Pernyataan Wholly Obtained (WO)", "Wholly Obtained Statement")],
   ];
   return opts.map(([val, lbl]) => `<option value="${val}"${val === selected ? " selected" : ""}>${esc(lbl)}</option>`).join("");
+}
+
+function auditVerStatusLabel(status) {
+  return {
+    VERIFIED: t("Terverifikasi", "Verified"),
+    UNVERIFIED: t("Belum Diverifikasi", "Unverified"),
+    SELF_DECLARED: t("Pernyataan Mandiri", "Self-Declared"),
+    REJECTED: t("Ditolak", "Rejected"),
+  }[status] || status;
+}
+
+function auditDocTypeLabel(code, fallback = "") {
+  const map = {
+    rvcWorksheet: t("Lembar Perhitungan RVC", "RVC Cost Worksheet"),
+    atigaFormD: t("SKA Form D (ATIGA)", "ATIGA Form D"),
+    atigaElectronicFormD: t("e-Form D (ATIGA)", "ATIGA e-Form D"),
+    rcepFormRcep: t("SKA Form RCEP", "RCEP Form RCEP"),
+    acftaFormE: t("SKA Form E (ACFTA)", "ACFTA Form E"),
+    ijepaFormJiepa: t("SKA Form JIEPA (IJEPA)", "IJEPA Form JIEPA"),
+    transportRecord: t("Dokumen Angkut (B/L / AWB)", "Transport Document (B/L / AWB)"),
+    bomStatement: t("Daftar Bahan Baku (BOM)", "Bill of Materials (BOM)"),
+    whollyObtainedStatement: t("Pernyataan Wholly Obtained (WO)", "Wholly Obtained Statement"),
+  };
+  return map[code] || map[fallback] || fallback || code;
+}
+
+function auditFindingKindLabel(kind) {
+  return {
+    CONFLICTING_RVC_VALUES: t("Selisih Nilai RVC", "RVC Discrepancy"),
+    RVC_CONTRADICTION: t("Selisih Nilai RVC", "RVC Discrepancy"),
+    CONTRADICTION: t("Selisih Data", "Data Conflict"),
+    EXPIRED_DOCUMENT: t("Dokumen Kedaluwarsa", "Expired Document"),
+    NOT_YET_VALID: t("Belum Berlaku", "Not Yet Valid"),
+    SHIPMENT_MISMATCH: t("Beda Kiriman", "Wrong Shipment"),
+    PRODUCT_MISMATCH: t("Beda Produk", "Wrong Product"),
+    UNVERIFIED_CLAIM: t("Belum Disahkan", "Unverified Document"),
+  }[kind] || String(kind || "").replace(/_/g, " ");
 }
 
 function addAuditDocRow(doc = {}) {
@@ -10527,12 +11815,12 @@ function addAuditDocRow(doc = {}) {
   const idx = document.querySelectorAll("#auditDocsContainer .audit-doc-card").length + 1;
   card.innerHTML = `
     <div class="audit-doc-head">
-      <strong style="font-size:12.5px;color:var(--text);">${t("Dokumen / Klaim", "Document / Claim")} #${idx}</strong>
+      <strong style="font-size:12.5px;color:var(--text);">${t("Dokumen", "Document")} #${idx}</strong>
       <button type="button" class="btn btn-secondary btn-sm audit-del" style="padding:3px 8px;">&times;</button>
     </div>
     <div class="grid-2">
       <div class="field" style="margin-bottom:8px;">
-        <label style="font-size:11.5px;">ID Dokumen</label>
+        <label style="font-size:11.5px;">${t("Nomor / ID Dokumen", "Document No. / ID")}</label>
         <input type="text" class="aud-id" value="${esc(doc.doc_id || `DOC-${idx}`)}" placeholder="RVC-2025-01" />
       </div>
       <div class="field" style="margin-bottom:8px;">
@@ -10542,11 +11830,11 @@ function addAuditDocRow(doc = {}) {
     </div>
     <div class="grid-3">
       <div class="field" style="margin-bottom:8px;">
-        <label style="font-size:11.5px;">${t("Status Verifikasi", "Verification")}</label>
+        <label style="font-size:11.5px;">${t("Status Pengesahan", "Verification Status")}</label>
         <select class="aud-ver">
-          <option value="VERIFIED"${(doc.verification_status || "VERIFIED") === "VERIFIED" ? " selected" : ""}>VERIFIED</option>
-          <option value="UNVERIFIED"${doc.verification_status === "UNVERIFIED" ? " selected" : ""}>UNVERIFIED</option>
-          <option value="SELF_DECLARED"${doc.verification_status === "SELF_DECLARED" ? " selected" : ""}>SELF_DECLARED</option>
+          <option value="VERIFIED"${(doc.verification_status || "VERIFIED") === "VERIFIED" ? " selected" : ""}>${t("Terverifikasi", "Verified")}</option>
+          <option value="UNVERIFIED"${doc.verification_status === "UNVERIFIED" ? " selected" : ""}>${t("Belum Diverifikasi", "Unverified")}</option>
+          <option value="SELF_DECLARED"${doc.verification_status === "SELF_DECLARED" ? " selected" : ""}>${t("Pernyataan Mandiri", "Self-Declared")}</option>
         </select>
       </div>
       <div class="field" style="margin-bottom:8px;">
@@ -10626,8 +11914,8 @@ async function runEvidenceAudit() {
     documents: collectAuditDocuments(),
   };
   renderLoadingState(
-    t("Mengaudit Konsistensi Dokumen & Konflik Fakta (SHACL + HermiT OWL 2 DL)...", "Auditing Evidence Consistency & Conflicts (SHACL + HermiT OWL 2 DL)..."),
-    `CQ10 · HS ${payload.hs_code} · ${payload.agreement.toUpperCase()} · ${payload.documents.length} ${t("dokumen", "documents")}`
+    t("Memeriksa kesesuaian dokumen dan SKA...", "Checking document and CO consistency..."),
+    `HS ${payload.hs_code} · ${payload.agreement.toUpperCase()} · ${payload.documents.length} ${t("dokumen", "documents")}`
   );
   try {
     const resp = await fetch("/api/v1/evidence/audit", {
@@ -10660,21 +11948,21 @@ function renderEvidenceAuditResult(res) {
 
   const findingsHtml = findingsList.length
     ? `<div class="card">
-        <h2>${t("Temuan Konflik & Cacat Bukti (CQ10)", "Conflict & Evidence Defect Findings (CQ10)")} (${findingsList.length})</h2>
+        <h2>${t("Temuan Ketidaksesuaian Dokumen", "Document Findings")} (${findingsList.length})</h2>
         ${findingsList.map(f => `<div class="ws-check-row">
-          <div><span class="pill ${f.badge}" style="margin-bottom:5px;">${esc(f.kind)}</span><div style="font-size:13px;color:var(--text);margin-top:4px;line-height:1.5;">${esc(f.msg)}</div></div>
+          <div><span class="pill ${f.badge}" style="margin-bottom:5px;">${esc(auditFindingKindLabel(f.kind))}</span><div style="font-size:13px;color:var(--text);margin-top:4px;line-height:1.5;">${esc(f.msg)}</div></div>
         </div>`).join("")}
       </div>`
-    : `<div class="card"><div class="exec-summary-box">${t("Seluruh dokumen yang diajukan konsisten di OWL 2 DL (HermiT) dan lolos validasi SHACL :document-evidence-shape.", "All submitted documents are OWL 2 DL consistent (HermiT) and conform to SHACL :document-evidence-shape.")}</div></div>`;
+    : `<div class="card"><div class="exec-summary-box">${t("Seluruh dokumen yang diajukan konsisten dan siap digunakan untuk klaim tarif preferensi FTA.", "All submitted documents are consistent and ready for FTA tariff filing.")}</div></div>`;
 
   const docsTable = `<div class="card">
-    <h2>${t("Status Penerimaan per Dokumen (SHACL)", "Per-Document SHACL Admission Status")}</h2>
+    <h2>${t("Status Pemeriksaan per Dokumen", "Per-Document Inspection Status")}</h2>
     <table>
-      <thead><tr><th>ID</th><th>${t("Jenis", "Type")}</th><th>${t("Verifikasi", "Verification")}</th><th>SHACL</th><th>${t("Hasil Audit", "Audit Verdict")}</th></tr></thead>
+      <thead><tr><th>ID</th><th>${t("Jenis", "Type")}</th><th>${t("Pengesahan", "Verification")}</th><th>${t("Kesesuaian", "Validity")}</th><th>${t("Hasil", "Result")}</th></tr></thead>
       <tbody>${(res.documents || []).map(d => `<tr>
         <td class="mono"><strong>${esc(d.doc_id)}</strong></td>
-        <td>${esc(d.doc_type_label)}</td>
-        <td><span class="pill ${d.verification_status === "VERIFIED" ? "ok" : "warn"}">${esc(d.verification_status)}</span></td>
+        <td>${esc(auditDocTypeLabel(d.doc_type, d.doc_type_label))}</td>
+        <td><span class="pill ${d.verification_status === "VERIFIED" ? "ok" : "warn"}">${esc(auditVerStatusLabel(d.verification_status))}</span></td>
         <td><span class="pill ${statusTone(d.shacl_status)}">${esc(statusLabel(d.shacl_status))}</span></td>
         <td><span class="pill ${statusTone(d.audit_status)}">${esc(statusLabel(d.audit_status))}</span></td>
       </tr>`).join("")}</tbody>
@@ -10683,7 +11971,7 @@ function renderEvidenceAuditResult(res) {
 
   const citsHtml = (res.citations || []).length
     ? `<div class="card" style="margin-bottom:0;overflow-x:auto;">
-        <h2>${t("Dasar Hukum (KB)", "Legal Basis (KB)")} (${res.citations.length})</h2>
+        <h2>${t("Dasar Hukum", "Legal Basis")} (${res.citations.length})</h2>
         <table>
           <thead><tr><th>${t("Peraturan", "Regulation")}</th><th>${t("Pasal / Lampiran", "Clause")}</th><th>${t("Berlaku", "Effective")}</th><th>PDF</th></tr></thead>
           <tbody>${res.citations.map(renderCitationRow).join("")}</tbody>
@@ -10694,17 +11982,17 @@ function renderEvidenceAuditResult(res) {
     <div class="verdict-hero ${tone}">
       <div class="verdict-top">
         <div>
-          <div class="verdict-route"><span class="pill mono">CQ10</span><span class="pill mono">HS ${esc(res.hs_code)}</span><span>${esc(res.partner_country)} &rarr; ID</span><span>&middot; ${esc((res.agreement || "").toUpperCase())}</span></div>
+          <div class="verdict-route"><span class="pill accent">${t("Audit Dokumen", "Document Audit")}</span><span class="pill mono">HS ${esc(res.hs_code)}</span><span>${esc(res.partner_country)} &rarr; ID</span><span>&middot; ${esc((res.agreement || "").toUpperCase())}</span></div>
           <h2 class="verdict-title">${esc(statusLabel(res.overall_status))}</h2>
         </div>
-        <span class="pill ${res.owl_consistency === "CONSISTENT" ? "ok" : "danger"}">OWL: ${esc(res.owl_consistency)}</span>
+        <span class="pill ${tone === "ok" ? "ok" : tone === "prohibited" ? "danger" : "warn"}">${tone === "ok" ? t("Siap Diajukan", "Ready to File") : t("Perlu Perbaikan", "Action Needed")}</span>
       </div>
     </div>
     <div class="kpi-grid">
-      <div class="kpi"><div class="k-lbl">${t("Dokumen Diterima", "Admitted Docs")}</div><div class="k-val positive">${sum.admitted_count ?? 0} / ${sum.total_documents ?? 0}</div><div class="k-sub">SHACL + Context</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Konflik Fakta", "Contradictions")}</div><div class="k-val ${(sum.contradiction_count || 0) > 0 ? "negative" : ""}">${sum.contradiction_count ?? 0}</div><div class="k-sub">CQ10</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Cacat Konteks/Masa", "Context Mismatches")}</div><div class="k-val ${(sum.mismatch_count || 0) > 0 ? "negative" : ""}">${sum.mismatch_count ?? 0}</div><div class="k-sub">SHACL / Shipment</div></div>
-      <div class="kpi"><div class="k-lbl">${t("Belum Diverifikasi", "Unverified")}</div><div class="k-val">${sum.unverified_count ?? 0}</div><div class="k-sub">${t("Tidak dipromosikan", "Blocked from promotion")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Dokumen Diterima", "Valid Docs")}</div><div class="k-val positive">${sum.admitted_count ?? 0} / ${sum.total_documents ?? 0}</div><div class="k-sub">${t("Lolos pemeriksaan", "Passed checks")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Selisih Data", "Data Conflicts")}</div><div class="k-val ${(sum.contradiction_count || 0) > 0 ? "negative" : ""}">${sum.contradiction_count ?? 0}</div><div class="k-sub">${t("Antar-dokumen", "Across documents")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Tidak Cocok Konteks", "Mismatches")}</div><div class="k-val ${(sum.mismatch_count || 0) > 0 ? "negative" : ""}">${sum.mismatch_count ?? 0}</div><div class="k-sub">${t("Masa berlaku / HS / rute", "Expiry / HS / shipment")}</div></div>
+      <div class="kpi"><div class="k-lbl">${t("Belum Disahkan", "Unverified")}</div><div class="k-val">${sum.unverified_count ?? 0}</div><div class="k-sub">${t("Perlu pengesahan", "Needs verification")}</div></div>
     </div>
     ${findingsHtml}
     ${docsTable}
@@ -10841,9 +12129,12 @@ async function init() {
   $("langEnBtn").onclick = () => setLanguage("en");
 
   $("btnOpenLogin").onclick = () => openAuthModal("login");
+  if ($("btnOpenRegister")) $("btnOpenRegister").onclick = () => openAuthModal("register");
+  if ($("btnOpenHistory")) $("btnOpenHistory").onclick = () => openHistoryDrawer();
   $("btnSwitchAccount").onclick = () => openAuthModal("login");
   $("btnCloseAuthModal").onclick = () => closeAuthModal();
   $("btnLogout").onclick = logoutUser;
+  initPasswordToggles();
 
   $("taskSwitcherBtn").onclick = (ev) => {
     ev.stopPropagation();
@@ -10912,6 +12203,9 @@ async function init() {
       } else if ($("docPreviewModal")?.classList.contains("open")) {
         ev.preventDefault();
         closeDocPreviewModal();
+      } else if ($("historyBackdrop")?.classList.contains("open")) {
+        ev.preventDefault();
+        closeHistoryDrawer();
       } else if ($("authModal")?.classList.contains("open")) {
         ev.preventDefault();
         closeAuthModal();

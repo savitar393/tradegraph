@@ -40,6 +40,8 @@ from tradegraph.api.schemas import (
     RoleUpdateRequest,
     RooDiagnoseRequest,
     TemporaryImportRequest,
+    UserRecordCreateRequest,
+    UserRecordUpdateRequest,
 )
 from tradegraph.auth.service import (
     AuthError,
@@ -579,7 +581,7 @@ _TEMPORARY_IMPORT_PRESETS: tuple[dict[str, object], ...] = (
     {
         "id": "temp-exhibition-change-conference",
         "title": "Perubahan Tujuan Pameran → Konferensi (Disetujui Sebelum Izin Berakhir)",
-        "summary": "Menunjukkan penalaran temporal PMK 178/2017 Pasal 16 atas persetujuan perubahan tujuan dalam periode izin.",
+        "summary": "Memeriksa keabsahan persetujuan perubahan tujuan penggunaan barang selama masa izin (PMK 178/2017 Pasal 16).",
         "payload": {
             "hs_code": "8413.70.11",
             "dispatch_country": "TH",
@@ -681,8 +683,8 @@ _TEMPORARY_IMPORT_PRESETS: tuple[dict[str, object], ...] = (
     },
     {
         "id": "temp-outside-coverage",
-        "title": "Uji Batas Cakupan KB (Tanggal 2025-09-16) — OUT_OF_COVERAGE (Open-World)",
-        "summary": "Menunjukkan kejujuran sistem KBS: di luar cakupan regulasi terverifikasi, sistem melapor OUT_OF_COVERAGE.",
+        "title": "Tanggal di Luar Periode Aturan Terdaftar (2025-09-16)",
+        "summary": "Contoh saat tanggal transaksi berada di luar cakupan aturan yang tersedia sehingga sistem memberi peringatan tegas.",
         "payload": {
             "hs_code": "8413.70.11",
             "dispatch_country": "TH",
@@ -730,7 +732,7 @@ _COUNTERFACTUAL_PRESETS: tuple[dict[str, object], ...] = (
     {
         "id": "cf-ev-battery-kr-unlock-ikcepa",
         "title": "Baterai EV (KR → ID, RVC 30%) — Simulasi Buka IK-CEPA 0% vs RCEP 6%",
-        "summary": "HermiT memverifikasi intervensi kumulasi KR & kenaikan RVC +10% untuk memangkas BM dari 6% menjadi 0%.",
+        "summary": "Menguji opsi kumulasi bahan mitra Korea Selatan dan kenaikan RVC +10% untuk menurunkan Bea Masuk dari 6% menjadi 0%.",
         "payload": {
             "direction": "import",
             "hs_code": "8507.60.33",
@@ -745,7 +747,7 @@ _COUNTERFACTUAL_PRESETS: tuple[dict[str, object], ...] = (
     {
         "id": "cf-dishwasher-cn-unlock-acfta",
         "title": "Mesin Cuci Piring (CN → ID, RVC 30%) — Simulasi Buka ACFTA 0% vs RCEP 6%",
-        "summary": "HermiT menguji peningkatan RVC +10% untuk membuka tarif ACFTA 0% dan menghitung penghematan USD bersih.",
+        "summary": "Menguji kenaikan RVC +10% untuk membuka tarif ACFTA 0% beserta estimasi penghematan pajak impor.",
         "payload": {
             "direction": "import",
             "hs_code": "8422.11.00",
@@ -759,8 +761,8 @@ _COUNTERFACTUAL_PRESETS: tuple[dict[str, object], ...] = (
     },
     {
         "id": "cf-steel-th-dv20-repair",
-        "title": "Baja Canai Dingin (TH → ID) — Simulasi Perbaikan RCEP DV20 ≥ 20% FOB",
-        "summary": "Saat DV20 awal hanya 12% FOB (tarif beralih ke JP), HermiT menguji pemenuhan DV20 ≥ 20% FOB.",
+        "title": "Baja Canai Dingin (TH → ID) — Simulasi Pemenuhan RCEP DV20 ≥ 20% FOB",
+        "summary": "Saat nilai tambah domestik (DV20) masih 12% FOB, simulasi menguji dampak kenaikan DV20 ke minimal 20% FOB.",
         "payload": {
             "direction": "import",
             "hs_code": "7209.26.10",
@@ -777,7 +779,7 @@ _COUNTERFACTUAL_PRESETS: tuple[dict[str, object], ...] = (
     {
         "id": "cf-export-tin-direct-vs-b2b",
         "title": "Ekspor Timah (ID → JP via SG Back-to-Back) — Simulasi Buka IJEPA Langsung",
-        "summary": "HermiT memverifikasi pengalihan dari Back-to-Back transit ke pengiriman langsung untuk membuka Form JIEPA.",
+        "summary": "Menguji perubahan rute dari transit Back-to-Back ke pengiriman langsung agar memenuhi syarat SKA Form JIEPA.",
         "payload": {
             "direction": "export",
             "hs_code": "8001.10.00",
@@ -2234,6 +2236,102 @@ def create_app(
     ) -> dict[str, object]:
         user = _require_user(authorization)
         return {"user": user.to_dict()}
+
+    @app.get("/api/v1/user/records")
+    def user_list_records(
+        saved_only: bool = Query(default=False),
+        task_mode: str = Query(default=""),
+        q: str = Query(default=""),
+        limit: int = Query(default=60, ge=1, le=100),
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> dict[str, object]:
+        user = _require_user(authorization)
+        return auth_service.list_user_records(
+            user.user_id,
+            saved_only=saved_only,
+            task_mode=task_mode,
+            query=q,
+            limit=limit,
+        )
+
+    @app.post("/api/v1/user/records", status_code=201)
+    def user_create_record(
+        request: UserRecordCreateRequest,
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> dict[str, object]:
+        user = _require_user(authorization)
+        try:
+            record = auth_service.create_user_record(
+                user.user_id,
+                task_mode=request.task_mode,
+                title=request.title,
+                hs_code=request.hs_code,
+                partner_country=request.partner_country,
+                direction=request.direction,
+                summary=request.summary,
+                verdict_tone=request.verdict_tone,
+                verdict_label=request.verdict_label,
+                payload=request.payload,
+                result=request.result,
+                saved=request.saved,
+                note=request.note,
+            )
+            return {"record": record}
+        except ValueError as err:
+            raise HTTPException(status_code=422, detail=str(err)) from err
+
+    @app.get("/api/v1/user/records/{record_id}")
+    def user_get_record(
+        record_id: str,
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> dict[str, object]:
+        user = _require_user(authorization)
+        try:
+            return {"record": auth_service.get_user_record(user.user_id, record_id)}
+        except KeyError as err:
+            raise HTTPException(status_code=404, detail=str(err)) from err
+
+    @app.patch("/api/v1/user/records/{record_id}")
+    def user_update_record(
+        record_id: str,
+        request: UserRecordUpdateRequest,
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> dict[str, object]:
+        user = _require_user(authorization)
+        try:
+            record = auth_service.update_user_record(
+                user.user_id,
+                record_id,
+                title=request.title,
+                saved=request.saved,
+                note=request.note,
+            )
+            return {"record": record}
+        except KeyError as err:
+            raise HTTPException(status_code=404, detail=str(err)) from err
+        except ValueError as err:
+            raise HTTPException(status_code=422, detail=str(err)) from err
+
+    @app.delete("/api/v1/user/records/{record_id}")
+    def user_delete_record(
+        record_id: str,
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> dict[str, object]:
+        user = _require_user(authorization)
+        try:
+            auth_service.delete_user_record(user.user_id, record_id)
+            return {"status": "deleted", "record_id": record_id}
+        except KeyError as err:
+            raise HTTPException(status_code=404, detail=str(err)) from err
+
+    @app.delete("/api/v1/user/records")
+    def user_clear_history(
+        include_saved: bool = Query(default=False),
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> dict[str, object]:
+        user = _require_user(authorization)
+        deleted = auth_service.clear_user_history(user.user_id, include_saved=include_saved)
+        return {"status": "cleared", "deleted": deleted}
 
     @app.get("/api/v1/admin/overview")
     def admin_overview(

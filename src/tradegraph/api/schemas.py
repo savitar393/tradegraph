@@ -261,6 +261,27 @@ class RoleUpdateRequest(BaseModel):
     role: Literal["user", "admin"] = Field(...)
 
 
+class UserRecordCreateRequest(BaseModel):
+    task_mode: str = Field(..., min_length=2, max_length=40)
+    title: str = Field(..., min_length=1, max_length=180)
+    hs_code: str = Field(default="", max_length=24)
+    partner_country: str = Field(default="", max_length=16)
+    direction: str = Field(default="", max_length=24)
+    summary: str = Field(default="", max_length=360)
+    verdict_tone: Literal["ok", "warn", "prohibited", "info"] = Field(default="info")
+    verdict_label: str = Field(default="", max_length=90)
+    payload: dict[str, object] = Field(default_factory=dict)
+    result: dict[str, object] = Field(default_factory=dict)
+    saved: bool = Field(default=False)
+    note: str = Field(default="", max_length=400)
+
+
+class UserRecordUpdateRequest(BaseModel):
+    title: str | None = Field(default=None, min_length=1, max_length=180)
+    saved: bool | None = Field(default=None)
+    note: str | None = Field(default=None, max_length=400)
+
+
 class DocumentPrepareRequest(BaseModel):
     mode: Literal["import", "export"] = Field(..., description="Recommendation direction: import (PIB) or export (PEB)")
     recommendation: dict[str, object] = Field(..., description="Output payload from /api/v1/optimize or /api/v1/export/evaluate")
