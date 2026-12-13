@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -188,6 +188,7 @@ class TemporaryImportAdvisor:
 
         tx_dt = datetime.fromisoformat(f"{spec.as_of_date}T13:00:00+07:00")
         permit_end_dt = datetime.fromisoformat(f"{spec.permit_end_date}T00:00:00+07:00")
+        reexport_deadline_utc = (permit_end_dt + timedelta(days=30)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         eval_dt = datetime.fromisoformat("2025-12-01T13:00:00+07:00")
         if tx_dt > eval_dt:
             eval_dt = tx_dt + timedelta(days=30)
@@ -224,6 +225,7 @@ ex:shipment tg:containsGoods ex:product ; tg:shipmentDispatchCountry tg:{disp_lo
     tg:shipmentDestinationCountry tg:{dest_local} ; tg:hasTransportLeg ex:leg ; tg:cargoCategory tg:regularCargo ;
     tg:temporaryUsePermitStart "{spec.as_of_date}T00:00:00+07:00"^^xsd:dateTime ;
     tg:temporaryUsePermitEnd "{spec.permit_end_date}T00:00:00+07:00"^^xsd:dateTime ;
+    tg:reexportRealizationDeadline "{reexport_deadline_utc}"^^xsd:dateTime ;
     tg:permitExtended {"true" if spec.permit_extended else "false"} ;
     tg:exhibitionCount {max(1, int(spec.exhibition_count))} .
 ex:leg tg:departsFrom tg:{disp_local} ; tg:arrivesAt tg:{dest_local} .
@@ -301,10 +303,14 @@ ex:{name} a tg:Document ; tg:documentType tg:{kind} ;
                 )
             if "temporaryReexportRealization" in provided:
                 real_dt = spec.realization_date or (permit_end_dt + timedelta(days=15)).strftime("%Y-%m-%d")
+                real_utc = datetime.fromisoformat(f"{real_dt}T10:00:00+07:00").astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 add_doc(
                     "exit",
                     "temporaryReexportRealization",
-                    extra=f'; tg:documentHolder ex:importer ; tg:documentEventAt "{real_dt}T10:00:00+07:00"^^xsd:dateTime',
+                    extra=(
+                        f'; tg:documentHolder ex:importer ; tg:documentEventAt "{real_dt}T10:00:00+07:00"^^xsd:dateTime '
+                        f'; tg:reexportRealizedAt "{real_utc}"^^xsd:dateTime'
+                    ),
                 )
 
             triples = tuple(parse_turtle((prefixes + "\n".join(facts)).encode("utf-8"), "http://www.semanticweb.org/tradegraph/temp-import/"))

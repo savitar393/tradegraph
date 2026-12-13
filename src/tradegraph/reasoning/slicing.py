@@ -22,6 +22,9 @@ BULK_REFERENCE_CLASSES: frozenset[URIRef] = frozenset({
     TG.ImportRestrictionRule,
     TG.ExportRestrictionRule,
     TG.ExportDutyRule,
+    TG.ExportDutyLowestTierRule,
+    TG.ExportDutyBoundedTierRule,
+    TG.ExportDutyHighestTierRule,
     TG.SourceClause,
     TG.SourceDocument,
     TG.LegalRelationEvent,
@@ -61,6 +64,9 @@ _NON_REASONING_BULK_CLASSES: frozenset[URIRef] = frozenset({
     TG.ImportRestrictionRule,
     TG.ExportRestrictionRule,
     TG.ExportDutyRule,
+    TG.ExportDutyLowestTierRule,
+    TG.ExportDutyBoundedTierRule,
+    TG.ExportDutyHighestTierRule,
     TG.SourceClause,
     TG.SourceDocument,
     TG.LegalRelationEvent,
@@ -192,7 +198,9 @@ def slice_owl_for_case(
             if isinstance(o, URIRef) and o in candidates:
                 seeds.add(o)
 
-    rev_preds = REVERSE_REASONING_PREDICATES if for_reasoning else REVERSE_REFERENCE_PREDICATES
+    rev_preds = set(REVERSE_REASONING_PREDICATES if for_reasoning else REVERSE_REFERENCE_PREDICATES)
+    if any(facts.triples((None, TG.recordedReferencePriceUsdPerMt, None))):
+        rev_preds.add(TG.exportDutyTargetCode)
 
     # Expand closure from kept bulk seeds forward and reverse (HS -> PSR / Lartas, equality).
     kept: set[URIRef] = set(seeds)

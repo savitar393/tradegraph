@@ -949,18 +949,25 @@ ex:entry{idx} tg:entryMaterial ex:material{idx} ; tg:nonOriginatingInput {'true'
 
         if spec.de_minimis_fob is not None or spec.de_minimis_weight is not None:
             dm_parts = ["; tg:documentComponentList ex:bom"] if spec.materials else []
+            share_pct: Decimal | None = None
             if spec.de_minimis_fob is not None:
                 fob, failed = spec.de_minimis_fob
                 dm_parts.append(
                     f"; tg:valuationScopeClosed true ; tg:valuationCurrency ex:usd "
                     f"; tg:fobValue {_dec_literal(fob)} ; tg:failedCtcMaterialValue {_dec_literal(failed)}"
                 )
+                if fob > 0:
+                    share_pct = ((failed / fob) * Decimal("100")).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
             if spec.de_minimis_weight is not None:
                 tot_w, fail_w = spec.de_minimis_weight
                 dm_parts.append(
                     f"; tg:weightScopeClosed true ; tg:totalProductWeight {_dec_literal(tot_w)} "
                     f"; tg:failedCtcMaterialWeight {_dec_literal(fail_w)}"
                 )
+                if share_pct is None and tot_w > 0:
+                    share_pct = ((fail_w / tot_w) * Decimal("100")).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
+            if share_pct is not None:
+                dm_parts.append(f"; tg:recordedFailedCtcSharePercent {_dec_literal(share_pct)}")
             add_doc("dmDoc", "deMinimisValueStatement", " ".join(dm_parts))
 
         if spec.performed_operations is not None:

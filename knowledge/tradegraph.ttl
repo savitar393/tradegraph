@@ -1519,6 +1519,441 @@ catalog:exactDecimal a owl:AnnotationProperty .
             swrl:argument1 :dv20DocVar ; swrl:argument2 :thresholdVar ] ;
         rdf:rest rdf:nil ] .
 
+# --- Extended Comparison-Only SWRL Rules (SKA Validity, Temporary Re-Export Deadline, De Minimis, Export Duty Tiers) ---
+
+# 1. SKA / Origin-Proof Validity Window against Assessment transactionAt (UTC xsd:dateTime)
+:OriginProofDocumentType a owl:Class ;
+    rdfs:subClassOf :DocumentType ;
+    rdfs:label "Jenis Dokumen Bukti Asal Barang (SKA / DAB)"@id .
+
+:formD a :OriginProofDocumentType .
+:electronicFormD a :OriginProofDocumentType .
+:originDeclaration a :OriginProofDocumentType .
+:atigaFormD a :OriginProofDocumentType .
+:atigaElectronicFormD a :OriginProofDocumentType .
+:atigaOriginDeclaration a :OriginProofDocumentType .
+:rcepFormRcep a :OriginProofDocumentType .
+:rcepElectronicFormRcep a :OriginProofDocumentType .
+:rcepOriginDeclaration a :OriginProofDocumentType .
+:acftaFormE a :OriginProofDocumentType .
+:ijepaFormJiepa a :OriginProofDocumentType .
+:ikcepaFormKicepa a :OriginProofDocumentType .
+:iacepaFormIacepa a :OriginProofDocumentType .
+:iacepaOriginDeclaration a :OriginProofDocumentType .
+
+:originProofValidOnContext a owl:ObjectProperty ;
+    rdfs:label "origin proof valid on assessment context" ;
+    rdfs:domain :Document ;
+    rdfs:range :AssessmentContext .
+:originProofExpiredOnContext a owl:ObjectProperty ;
+    rdfs:label "origin proof expired on assessment context" ;
+    rdfs:domain :Document ;
+    rdfs:range :AssessmentContext .
+
+:originDocVar a swrl:Variable .
+:originDocTypeVar a swrl:Variable .
+:validFromVar a swrl:Variable .
+:validUntilVar a swrl:Variable .
+:contextVar a swrl:Variable .
+:txAtVar a swrl:Variable .
+
+[] a swrl:Imp ; :ruleId "ska-validity-active-on-transaction" ; rdfs:label "ska-validity-active-on-transaction" ;
+    :ruleSourceClause :pmk35-submission ; :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :documentType ;
+            swrl:argument1 :originDocVar ; swrl:argument2 :originDocTypeVar ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :OriginProofDocumentType ;
+                swrl:argument1 :originDocTypeVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :documentValidFrom ;
+                    swrl:argument1 :originDocVar ; swrl:argument2 :validFromVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :documentValidUntil ;
+                        swrl:argument1 :originDocVar ; swrl:argument2 :validUntilVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :AssessmentContext ;
+                            swrl:argument1 :contextVar ] ;
+                        rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :transactionAt ;
+                                swrl:argument1 :contextVar ; swrl:argument2 :txAtVar ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ;
+                                    swrl:arguments ( :validFromVar :txAtVar ) ] ;
+                                rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ;
+                                        swrl:arguments ( :txAtVar :validUntilVar ) ] ;
+                                    rdf:rest rdf:nil ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :originProofValidOnContext ;
+            swrl:argument1 :originDocVar ; swrl:argument2 :contextVar ] ;
+        rdf:rest rdf:nil ] .
+
+[] a swrl:Imp ; :ruleId "ska-validity-expired-on-transaction" ; rdfs:label "ska-validity-expired-on-transaction" ;
+    :ruleSourceClause :pmk35-submission ; :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :documentType ;
+            swrl:argument1 :originDocVar ; swrl:argument2 :originDocTypeVar ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :OriginProofDocumentType ;
+                swrl:argument1 :originDocTypeVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :documentValidUntil ;
+                    swrl:argument1 :originDocVar ; swrl:argument2 :validUntilVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :AssessmentContext ;
+                        swrl:argument1 :contextVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :transactionAt ;
+                            swrl:argument1 :contextVar ; swrl:argument2 :txAtVar ] ;
+                        rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ;
+                                swrl:arguments ( :txAtVar :validUntilVar ) ] ;
+                            rdf:rest rdf:nil ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :originProofExpiredOnContext ;
+            swrl:argument1 :originDocVar ; swrl:argument2 :contextVar ] ;
+        rdf:rest rdf:nil ] .
+
+# 2. Temporary Import Re-Export Realization Deadline (PMK 178/PMK.04/2017 Pasal 17, UTC xsd:dateTime)
+:reexportRealizationDeadline a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "batas akhir realisasi re-ekspor impor sementara (UTC)"@id ;
+    rdfs:domain :Shipment ;
+    rdfs:range xsd:dateTime .
+:reexportRealizedAt a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "waktu realisasi re-ekspor impor sementara (UTC)"@id ;
+    rdfs:domain :Document ;
+    rdfs:range xsd:dateTime .
+:reexportRealizationWithinDeadline a owl:ObjectProperty ;
+    rdfs:label "re-export realization within statutory deadline" ;
+    rdfs:domain :Document ;
+    rdfs:range :Shipment .
+:reexportRealizationOverdue a owl:ObjectProperty ;
+    rdfs:label "re-export realization overdue past statutory deadline" ;
+    rdfs:domain :Document ;
+    rdfs:range :Shipment .
+
+:reexportDocVar a swrl:Variable .
+:reexportShipVar a swrl:Variable .
+:realizedAtVar a swrl:Variable .
+:deadlineVar a swrl:Variable .
+
+[] a swrl:Imp ; :ruleId "temporary-reexport-within-deadline" ; rdfs:label "temporary-reexport-within-deadline" ;
+    :ruleSourceClause :pmk178-article-17 ; :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :documentType ;
+            swrl:argument1 :reexportDocVar ; swrl:argument2 :temporaryReexportRealization ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :documentShipment ;
+                swrl:argument1 :reexportDocVar ; swrl:argument2 :reexportShipVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :reexportRealizedAt ;
+                    swrl:argument1 :reexportDocVar ; swrl:argument2 :realizedAtVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :reexportRealizationDeadline ;
+                        swrl:argument1 :reexportShipVar ; swrl:argument2 :deadlineVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ;
+                            swrl:arguments ( :realizedAtVar :deadlineVar ) ] ;
+                        rdf:rest rdf:nil ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :reexportRealizationWithinDeadline ;
+            swrl:argument1 :reexportDocVar ; swrl:argument2 :reexportShipVar ] ;
+        rdf:rest rdf:nil ] .
+
+[] a swrl:Imp ; :ruleId "temporary-reexport-overdue" ; rdfs:label "temporary-reexport-overdue" ;
+    :ruleSourceClause :pmk178-article-17 ; :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :documentType ;
+            swrl:argument1 :reexportDocVar ; swrl:argument2 :temporaryReexportRealization ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :documentShipment ;
+                swrl:argument1 :reexportDocVar ; swrl:argument2 :reexportShipVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :reexportRealizedAt ;
+                    swrl:argument1 :reexportDocVar ; swrl:argument2 :realizedAtVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :reexportRealizationDeadline ;
+                        swrl:argument1 :reexportShipVar ; swrl:argument2 :deadlineVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ;
+                            swrl:arguments ( :realizedAtVar :deadlineVar ) ] ;
+                        rdf:rest rdf:nil ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :reexportRealizationOverdue ;
+            swrl:argument1 :reexportDocVar ; swrl:argument2 :reexportShipVar ] ;
+        rdf:rest rdf:nil ] .
+
+# 3. Generic Multi-FTA De Minimis Value & Textile Weight Threshold Rules (xsd:decimal)
+:recordedFailedCtcSharePercent a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "persentase nilai atau berat bahan gagal CTC tercatat"@id ;
+    rdfs:domain :Document ;
+    rdfs:range xsd:decimal .
+:meetsDeMinimisBand a owl:ObjectProperty ;
+    rdfs:label "meets De Minimis band cap" ;
+    rdfs:domain :Document ;
+    rdfs:range :DeMinimisBand .
+:exceedsDeMinimisBand a owl:ObjectProperty ;
+    rdfs:label "exceeds De Minimis band cap" ;
+    rdfs:domain :Document ;
+    rdfs:range :DeMinimisBand .
+
+:dmDocVar a swrl:Variable .
+:dmShareVar a swrl:Variable .
+:dmBandVar a swrl:Variable .
+:dmCapVar a swrl:Variable .
+
+[] a swrl:Imp ; :ruleId "generic-de-minimis-within-cap" ; rdfs:label "generic-de-minimis-within-cap" ;
+    :ruleSourceClause :atiga-article-33, :pmk209-lampiran-a-iv, :pmk73-lampiran-a-iv ;
+    :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :documentType ;
+            swrl:argument1 :dmDocVar ; swrl:argument2 :deMinimisValueStatement ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :recordedFailedCtcSharePercent ;
+                swrl:argument1 :dmDocVar ; swrl:argument2 :dmShareVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :DeMinimisBand ;
+                    swrl:argument1 :dmBandVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :deMinimisMaxPercent ;
+                        swrl:argument1 :dmBandVar ; swrl:argument2 :dmCapVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ;
+                            swrl:arguments ( :dmShareVar :dmCapVar ) ] ;
+                        rdf:rest rdf:nil ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :meetsDeMinimisBand ;
+            swrl:argument1 :dmDocVar ; swrl:argument2 :dmBandVar ] ;
+        rdf:rest rdf:nil ] .
+
+[] a swrl:Imp ; :ruleId "generic-de-minimis-exceeds-cap" ; rdfs:label "generic-de-minimis-exceeds-cap" ;
+    :ruleSourceClause :atiga-article-33, :pmk209-lampiran-a-iv, :pmk73-lampiran-a-iv ;
+    :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :documentType ;
+            swrl:argument1 :dmDocVar ; swrl:argument2 :deMinimisValueStatement ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :recordedFailedCtcSharePercent ;
+                swrl:argument1 :dmDocVar ; swrl:argument2 :dmShareVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :DeMinimisBand ;
+                    swrl:argument1 :dmBandVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :deMinimisMaxPercent ;
+                        swrl:argument1 :dmBandVar ; swrl:argument2 :dmCapVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ;
+                            swrl:arguments ( :dmShareVar :dmCapVar ) ] ;
+                        rdf:rest rdf:nil ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :exceedsDeMinimisBand ;
+            swrl:argument1 :dmDocVar ; swrl:argument2 :dmBandVar ] ;
+        rdf:rest rdf:nil ] .
+
+# 4. Progressive Export Duty Reference Price Tier Classification (PMK 38/2024 jo. PMK 68/2025, xsd:decimal)
+:ExportDutyLowestTierRule a owl:Class ;
+    rdfs:subClassOf :ExportDutyRule ;
+    rdfs:label "Aturan Tier Terendah Bea Keluar Progresif"@id .
+:ExportDutyBoundedTierRule a owl:Class ;
+    rdfs:subClassOf :ExportDutyRule ;
+    rdfs:label "Aturan Tier Menengah Bea Keluar Progresif"@id .
+:ExportDutyHighestTierRule a owl:Class ;
+    rdfs:subClassOf :ExportDutyRule ;
+    rdfs:label "Aturan Tier Tertinggi Bea Keluar Progresif"@id .
+
+:recordedReferencePriceUsdPerMt a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "harga referensi komoditas ekspor tercatat (USD/MT)"@id ;
+    rdfs:domain :Shipment ;
+    rdfs:range xsd:decimal .
+:matchesExportDutyTier a owl:ObjectProperty ;
+    rdfs:label "matches progressive export duty tier rule" ;
+    rdfs:domain :Shipment ;
+    rdfs:range :ExportDutyRule .
+
+:bk-id-bea-keluar-amend25-b-18010010-col1 a :ExportDutyLowestTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col1 a :ExportDutyLowestTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col1 a :ExportDutyLowestTierRule .
+:bk-id-bea-keluar-b-18010010-col1 a :ExportDutyLowestTierRule .
+:bk-id-bea-keluar-c-15111000-col1 a :ExportDutyLowestTierRule .
+:bk-id-bea-keluar-c-15119036-col1 a :ExportDutyLowestTierRule .
+
+:bk-id-bea-keluar-amend25-b-18010010-col2 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-b-18010010-col3 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col2 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col3 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col4 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col5 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col6 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col7 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col8 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col9 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col10 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col11 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col12 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col13 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col14 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col15 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col16 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col2 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col3 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col4 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col5 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col6 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col7 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col8 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col9 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col10 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col11 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col12 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col13 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col14 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col15 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col16 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-b-18010010-col2 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-b-18010010-col3 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col2 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col3 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col4 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col5 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col6 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col7 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col8 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col9 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col10 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col11 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col12 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col13 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col14 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col15 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15111000-col16 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col2 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col3 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col4 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col5 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col6 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col7 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col8 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col9 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col10 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col11 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col12 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col13 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col14 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col15 a :ExportDutyBoundedTierRule .
+:bk-id-bea-keluar-c-15119036-col16 a :ExportDutyBoundedTierRule .
+
+:bk-id-bea-keluar-amend25-b-18010010-col4 a :ExportDutyHighestTierRule .
+:bk-id-bea-keluar-amend25-c-15111000-col17 a :ExportDutyHighestTierRule .
+:bk-id-bea-keluar-amend25-c-15119036-col17 a :ExportDutyHighestTierRule .
+:bk-id-bea-keluar-b-18010010-col4 a :ExportDutyHighestTierRule .
+:bk-id-bea-keluar-c-15111000-col17 a :ExportDutyHighestTierRule .
+:bk-id-bea-keluar-c-15119036-col17 a :ExportDutyHighestTierRule .
+
+:bkShipVar a swrl:Variable .
+:bkProdVar a swrl:Variable .
+:bkCodeVar a swrl:Variable .
+:bkRuleVar a swrl:Variable .
+:bkPriceVar a swrl:Variable .
+:bkMinVar a swrl:Variable .
+:bkMaxVar a swrl:Variable .
+
+[] a swrl:Imp ; :ruleId "export-duty-lowest-tier-match" ; rdfs:label "export-duty-lowest-tier-match" ;
+    :ruleSourceClause :pmk38-pasal-13-formula, :pmk68-pasal-i-perubahan ;
+    :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :ExportDutyLowestTierRule ;
+            swrl:argument1 :bkRuleVar ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :exportDutyTargetCode ;
+                swrl:argument1 :bkRuleVar ; swrl:argument2 :bkCodeVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :exportDutyRefPriceMaxInclusive ;
+                    swrl:argument1 :bkRuleVar ; swrl:argument2 :bkMaxVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :containsGoods ;
+                        swrl:argument1 :bkShipVar ; swrl:argument2 :bkProdVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasTariffClassification ;
+                            swrl:argument1 :bkProdVar ; swrl:argument2 :bkCodeVar ] ;
+                        rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :recordedReferencePriceUsdPerMt ;
+                                swrl:argument1 :bkShipVar ; swrl:argument2 :bkPriceVar ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ;
+                                    swrl:arguments ( :bkPriceVar :bkMaxVar ) ] ;
+                                rdf:rest rdf:nil ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :matchesExportDutyTier ;
+            swrl:argument1 :bkShipVar ; swrl:argument2 :bkRuleVar ] ;
+        rdf:rest rdf:nil ] .
+
+[] a swrl:Imp ; :ruleId "export-duty-bounded-tier-match" ; rdfs:label "export-duty-bounded-tier-match" ;
+    :ruleSourceClause :pmk38-pasal-13-formula, :pmk68-pasal-i-perubahan ;
+    :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :ExportDutyBoundedTierRule ;
+            swrl:argument1 :bkRuleVar ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :exportDutyTargetCode ;
+                swrl:argument1 :bkRuleVar ; swrl:argument2 :bkCodeVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :exportDutyRefPriceMinExclusive ;
+                    swrl:argument1 :bkRuleVar ; swrl:argument2 :bkMinVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :exportDutyRefPriceMaxInclusive ;
+                        swrl:argument1 :bkRuleVar ; swrl:argument2 :bkMaxVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :containsGoods ;
+                            swrl:argument1 :bkShipVar ; swrl:argument2 :bkProdVar ] ;
+                        rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasTariffClassification ;
+                                swrl:argument1 :bkProdVar ; swrl:argument2 :bkCodeVar ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :recordedReferencePriceUsdPerMt ;
+                                    swrl:argument1 :bkShipVar ; swrl:argument2 :bkPriceVar ] ;
+                                rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ;
+                                        swrl:arguments ( :bkPriceVar :bkMinVar ) ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                        rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ;
+                                            swrl:arguments ( :bkPriceVar :bkMaxVar ) ] ;
+                                        rdf:rest rdf:nil ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :matchesExportDutyTier ;
+            swrl:argument1 :bkShipVar ; swrl:argument2 :bkRuleVar ] ;
+        rdf:rest rdf:nil ] .
+
+[] a swrl:Imp ; :ruleId "export-duty-highest-tier-match" ; rdfs:label "export-duty-highest-tier-match" ;
+    :ruleSourceClause :pmk38-pasal-13-formula, :pmk68-pasal-i-perubahan ;
+    :ruleReviewStatus "SOURCE_REVIEWED" ;
+    swrl:body [ a swrl:AtomList ;
+        rdf:first [ a swrl:ClassAtom ; swrl:classPredicate :ExportDutyHighestTierRule ;
+            swrl:argument1 :bkRuleVar ] ;
+        rdf:rest [ a swrl:AtomList ;
+            rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :exportDutyTargetCode ;
+                swrl:argument1 :bkRuleVar ; swrl:argument2 :bkCodeVar ] ;
+            rdf:rest [ a swrl:AtomList ;
+                rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :exportDutyRefPriceMinExclusive ;
+                    swrl:argument1 :bkRuleVar ; swrl:argument2 :bkMinVar ] ;
+                rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :containsGoods ;
+                        swrl:argument1 :bkShipVar ; swrl:argument2 :bkProdVar ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasTariffClassification ;
+                            swrl:argument1 :bkProdVar ; swrl:argument2 :bkCodeVar ] ;
+                        rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :recordedReferencePriceUsdPerMt ;
+                                swrl:argument1 :bkShipVar ; swrl:argument2 :bkPriceVar ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                rdf:first [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ;
+                                    swrl:arguments ( :bkPriceVar :bkMinVar ) ] ;
+                                rdf:rest rdf:nil ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+        rdf:first [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :matchesExportDutyTier ;
+            swrl:argument1 :bkShipVar ; swrl:argument2 :bkRuleVar ] ;
+        rdf:rest rdf:nil ] .
+
 :subheadingCode a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :HSSubheading ; rdfs:range xsd:string .
 :hs6-841370 :subheadingCode "841370" .
 :hs6-841391 :subheadingCode "841391" .
@@ -5861,7 +6296,7 @@ WHERE {
 
 :hs-09019020 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "0901.90.20 - - Pengganti kopi mcngandung kopi"@id ;
+    rdfs:label "0901.90.20 - - Pengganti kopi mengandung kopi"@id ;
     :codeValue "0901.90.20" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-890 ;
     :nomenclature "AHTN 2022" ;
@@ -6357,7 +6792,7 @@ WHERE {
 
 :hs-72084000 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "7208.40.00 - Tidak dalam gulungan, tidak dikerjakan lebih lanjut selain dicanai panas, dcngan pola relief - Lain-lain, tidak dalam gulungan, tidak dikerjakan lebih lanjut selain dicanai panas:"@id ;
+    rdfs:label "7208.40.00 - Tidak dalam gulungan, tidak dikerjakan lebih lanjut selain dicanai panas, dengan pola relief"@id ;
     :codeValue "7208.40.00" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-6324 ;
     :nomenclature "AHTN 2022" ;
@@ -6485,7 +6920,7 @@ WHERE {
 
 :hs-72091899 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "7209.18.99 - - - - Lain-lain - Tidak dalam gulungan, tidak dikerjakan lebih lanjut sclain dicanai dingin (cold-reduced) :"@id ;
+    rdfs:label "7209.18.99 - - - - Lain-lain"@id ;
     :codeValue "7209.18.99" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-6340 ;
     :nomenclature "AHTN 2022" ;
@@ -6517,7 +6952,7 @@ WHERE {
 
 :hs-84133040 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8413.30.40 - - Pompa air darijenis yang digunakan untuk mesin dari kendaraan bermotor pada pos 87.02, 87.03 atau 87.04"@id ;
+    rdfs:label "8413.30.40 - - Pompa air dari jenis yang digunakan untuk mesin dari kendaraan bermotor pada pos 87.02, 87.03 atau 87.04"@id ;
     :codeValue "8413.30.40" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-7558 ;
     :nomenclature "AHTN 2022" ;
@@ -6655,7 +7090,7 @@ WHERE {
 
 :hs-84137043 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8413.70.43 - - - Dengan ukuran diameter inlet tidak melcbihi 200 mm, tidak dioperasikan secara elektrik"@id ;
+    rdfs:label "8413.70.43 - - - Dengan ukuran diameter inlet tidak melebihi 200 mm, tidak dioperasikan secara elektrik"@id ;
     :codeValue "8413.70.43" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-7576 ;
     :nomenclature "AHTN 2022" ;
@@ -6703,7 +7138,7 @@ WHERE {
 
 :hs-84138113 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8413.81.13 - - - Pompa air dcngan flow rate tidak mclebihi 8.000 m 3 /jam, dioperasikan secara elektrik"@id ;
+    rdfs:label "8413.81.13 - - - Pompa air dengan flow rate tidak melebihi 8.000 m3/jam, dioperasikan secara elektrik"@id ;
     :codeValue "8413.81.13" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-7582 ;
     :nomenclature "AHTN 2022" ;
@@ -6711,7 +7146,7 @@ WHERE {
 
 :hs-84138114 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8413.81.14 - - - Pompa air dengan flow rate tidak melebihi 8.000 m 3 /jam, tidak diopcrasikan secara elektrik"@id ;
+    rdfs:label "8413.81.14 - - - Pompa air dengan flow rate tidak melebihi 8.000 m3/jam, tidak dioperasikan secara elektrik"@id ;
     :codeValue "8413.81.14" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-7583 ;
     :nomenclature "AHTN 2022" ;
@@ -6743,7 +7178,7 @@ WHERE {
 
 :hs-84138220 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8413.82.20 - - - Tidak diopcrasikan sccara elektrik"@id ;
+    rdfs:label "8413.82.20 - - - Tidak dioperasikan secara elektrik"@id ;
     :codeValue "8413.82.20" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-7587 ;
     :nomenclature "AHTN 2022" ;
@@ -6873,7 +7308,7 @@ WHERE {
 
 :hs-84145920 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8414.59.20 - - - - Ki pas anti meledak, dari jenis yang - - - biasa digunakan dalam pcrtambangan bawah tanah"@id ;
+    rdfs:label "8414.59.20 - - - - Kipas anti meledak, dari jenis yang biasa digunakan dalam pertambangan bawah tanah"@id ;
     :codeValue "8414.59.20" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-7604 ;
     :nomenclature "AHTN 2022" ;
@@ -6921,7 +7356,7 @@ WHERE {
 
 :hs-84145992 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8414.59.92 - - - - - Kipas anti melcdak, darijenis yang biasa digunakan dalam pertambangan bawah tanah"@id ;
+    rdfs:label "8414.59.92 - - - - - Kipas anti meledak, dari jenis yang biasa digunakan dalam pertambangan bawah tanah"@id ;
     :codeValue "8414.59.92" ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-7610 ;
     :nomenclature "AHTN 2022" ;
@@ -16672,7 +17107,7 @@ WHERE {
 
 :hs-30041015 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "3004.10.15 - - - Mengandung penisilin G (tidak termasuk pcnisilin G benzatin), fenoksimetil penisilin atau garamnya"@id ;
+    rdfs:label "3004.10.15 - - - Mengandung penisilin G (tidak termasuk penisilin G benzatin), fenoksimetil penisilin atau garamnya"@id ;
     :codeValue "3004.10.15"^^xsd:string ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-2785 ;
     :nomenclature "AHTN 2022"^^xsd:string ;
@@ -16696,7 +17131,7 @@ WHERE {
 
 :hs-30041020 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "3004.10.20 - - Mcngandung streptomisin atau turunannya"@id ;
+    rdfs:label "3004.10.20 - - Mengandung streptomisin atau turunannya"@id ;
     :codeValue "3004.10.20"^^xsd:string ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-2788 ;
     :nomenclature "AHTN 2022"^^xsd:string ;
@@ -16992,7 +17427,7 @@ WHERE {
 
 :hs-96031020 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "9603.10.20 - - Sapu - Sikat gigi, sikat cukur, sikat ram but, sikat kuku, sikat bulu mata dan sikat rias lainnya untuk kepcrluan manusia, termasuk sikat yang merupakan bagian dari peralatan :"@id ;
+    rdfs:label "9603.10.20 - - Sapu"@id ;
     :codeValue "9603.10.20"^^xsd:string ;
     :hasSourceClause :staged-tariff-id-tarif-atiga-row-11299 ;
     :nomenclature "AHTN 2022"^^xsd:string ;
@@ -33239,7 +33674,7 @@ WHERE {
 
 :hs-85011041 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8501.10.41 - - - - Darijenis yang digunakan untuk barang dari pos 84.15, 84.18, 84.50,"@id ;
+    rdfs:label "8501.10.41 - - - - Dari jenis yang digunakan untuk barang dari pos 84.15, 84.18, 84.50, 85.09 atau 85.16"@id ;
     :codeValue "8501.10.41"^^xsd:string ;
     :hasSourceClause :staged-tariff-id-tarif-mfn-85011041 ;
     :mfnDutyPercent 5.00 ;
@@ -33248,7 +33683,7 @@ WHERE {
 
 :hs-85076090 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8507.60.90 - - Lain-lnin"@id ;
+    rdfs:label "8507.60.90 - - Lain-lain"@id ;
     :codeValue "8507.60.90"^^xsd:string ;
     :hasSourceClause :staged-tariff-id-tarif-mfn-85076090 ;
     :mfnDutyPercent 10.00 ;
@@ -33257,7 +33692,7 @@ WHERE {
 
 :hs-72081000 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "7208.10.00 - Dalam gulungan, tidak dikcrjakan lcbih lanjut selain dicanai panas, dengan pola relief - Lain-lain, dalam gulungan, tidak dikerjakan lebih lanjut sclain dicanai panas, telah dibersihkan dengan asam :"@id ;
+    rdfs:label "7208.10.00 - Dalam gulungan, tidak dikerjakan lebih lanjut selain dicanai panas, dengan pola relief"@id ;
     :codeValue "7208.10.00"^^xsd:string ;
     :hasSourceClause :staged-lartas-id-lartas-industri-72081000,
         :staged-rcep-app-id-tarif-rcep-asean-row-641,
@@ -33269,7 +33704,7 @@ WHERE {
 
 :hs-84151020 a owl:NamedIndividual,
         :HSCode ;
-    rdfs:label "8415.10.20 - - Dcngan kapasitas pendinginan tidak melebihi 21,10 kW"@id ;
+    rdfs:label "8415.10.20 - - Dengan kapasitas pendinginan tidak melebihi 21,10 kW"@id ;
     :codeValue "8415.10.20"^^xsd:string ;
     :hasSourceClause :staged-rcep-app-id-tarif-rcep-asean-row-899,
         :staged-tariff-id-tarif-mfn-84151020 ;
