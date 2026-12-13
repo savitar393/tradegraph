@@ -361,10 +361,12 @@ class NonOriginatingCost(BaseModel):
     model_config = ConfigDict(extra="forbid")
     hs_code: str = Field(pattern=r"^(?:[0-9]{6}([0-9]{2})?|[0-9]{4}\.[0-9]{2}(\.[0-9]{2})?)$")
     value: Decimal = Field(gt=0, max_digits=18, decimal_places=2)
+    weight_kg: Decimal | None = Field(default=None, gt=0, max_digits=18, decimal_places=3)
 
 
 class AtigaWorksheetRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    agreement: Literal["atiga", "rcep", "acfta", "ijepa", "ikcepa", "iacepa"] = Field(default="atiga")
     hs_code: str = Field(pattern=r"^(?:[0-9]{8}|[0-9]{4}\.[0-9]{2}\.[0-9]{2})$")
     partner_country: str = Field(pattern="^[A-Z]{2}$")
     as_of_date: date
@@ -372,12 +374,62 @@ class AtigaWorksheetRequest(BaseModel):
     fob: Decimal = Field(gt=0, max_digits=18, decimal_places=2)
     materials: list[NonOriginatingCost] = Field(max_length=100)
     valuation_closed: bool = Field(default=False, strict=True)
+    total_weight_kg: Decimal | None = Field(default=None, gt=0, max_digits=18, decimal_places=3)
+    weight_closed: bool = Field(default=False, strict=True)
 
     @model_validator(mode="after")
     def validate_costs(self):
         if sum(item.value for item in self.materials) > self.fob:
             raise ValueError("Non-originating costs exceed FOB. Check the batch and currency.")
+        if self.total_weight_kg is not None:
+            mat_wt = sum((item.weight_kg or Decimal(0)) for item in self.materials)
+            if mat_wt > self.total_weight_kg:
+                raise ValueError("Non-originating material weights exceed total product weight.")
         return self
+
+
+class EvidenceClaimInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    doc_id: str = Field(..., min_length=1, max_length=64)
+    doc_type: str = Field(..., min_length=2, max_length=64)
+    verification_status: Literal["VERIFIED", "UNVERIFIED", "SELF_DECLARED"] = Field(default="VERIFIED")
+    valid_from: str | None = Field(default=None)
+    valid_until: str | None = Field(default=None)
+    subject_scope: Literal["current_product", "other_product"] = Field(default="current_product")
+    shipment_scope: Literal["current_shipment", "other_shipment"] = Field(default="current_shipment")
+    jurisdiction: str = Field(default="jurisdictionIndonesiaCustoms", max_length=80)
+    recorded_rvc_percent: Decimal | None = Field(default=None, ge=0, le=100)
+    wo_confirmed: bool | None = None
+    bom_material_hs: str | None = Field(default=None, max_length=20)
+    bom_non_originating: bool | None = None
+    issuer_label: str | None = Field(default=None, max_length=120)
+
+    @field_validator("valid_from", "valid_until")
+    @classmethod
+    def _validate_doc_date(cls, value: str | None) -> str | None:
+        if value is None or not value.strip():
+            return None
+        text = value.strip()
+        if not _ISO_DATE_RE.match(text):
+            raise ValueError("Document validity dates must use YYYY-MM-DD format.")
+        return text
+
+
+class EvidenceAuditRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hs_code: str = Field(..., min_length=4)
+    partner_country: str = Field(..., min_length=2)
+    agreement: Literal["atiga", "rcep", "acfta", "ijepa", "ikcepa", "iacepa"] = Field(default="atiga")
+    as_of_date: str = Field(default="2025-09-15")
+    documents: list[EvidenceClaimInput] = Field(..., min_length=1, max_length=25)
+
+    @field_validator("as_of_date")
+    @classmethod
+    def _validate_audit_date(cls, value: str) -> str:
+        text = value.strip()
+        if not _ISO_DATE_RE.match(text):
+            raise ValueError("as_of_date must use YYYY-MM-DD format.")
+        return text
 
 
 class RooDiagnoseRequest(BaseModel):

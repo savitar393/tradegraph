@@ -9,12 +9,12 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://www.semanticweb.org/tradegraph/kb> a owl:Ontology ;
-    owl:versionIRI <http://www.semanticweb.org/tradegraph/kb/version/0.16.0> ;
-    owl:versionInfo "0.16.0" ;
+    owl:versionIRI <http://www.semanticweb.org/tradegraph/kb/version/0.17.0> ;
+    owl:versionInfo "0.17.0" ;
     rdfs:label "TradeGraph" ;
     rdfs:comment "Inti ontologi perdagangan lintas negara dan referensi awal dari register pengetahuan."@id ;
     :compatibleEngineProfile "tradegraph-jdk21-owl2dl-swrl-comparisons-v1" ;
-    :currentRevision :revision-0.16.0 .
+    :currentRevision :revision-0.17.0 .
 
 :compatibleEngineProfile a owl:AnnotationProperty .
 :currentRevision a owl:AnnotationProperty .
@@ -936,8 +936,8 @@
 [] a owl:AllDifferent ;
     owl:distinctMembers ( :coverageSupported :coveragePartial :coverageOutOfCoverage ) .
 
-:revision-0.16.0 a owl:NamedIndividual, :KnowledgeRevision ;
-    :knowledgeVersion "0.16.0" ;
+:revision-0.17.0 a owl:NamedIndividual, :KnowledgeRevision ;
+    :knowledgeVersion "0.17.0" ;
     :declaresCoverage :scope-pump-import, :scope-pump-exhibition, :scope-coffee-export,
         :scope-atiga-psr-generic, :scope-rcep-psr-generic,
         :scope-acfta-psr-generic, :scope-ijepa-psr-generic,
@@ -2497,6 +2497,80 @@ SELECT ((?failed * 100 / ?fob) AS ?value) (tg:percentUnit AS ?unit) WHERE {
     FILTER (isIRI(?inputCurrency) && DATATYPE(?fob) = xsd:decimal && DATATYPE(?vnm) = xsd:decimal
         && DATATYPE(?failed) = xsd:decimal && ?failed >= 0 && ?failed <= ?vnm
         && ?fob > 0 && ?vnm >= 0 && ?vnm <= ?fob)
+}""" .
+
+:query-fta-worksheet a owl:NamedIndividual, catalog:QueryDefinition ;
+    catalog:id "fta-worksheet" ;
+    rdfs:label "Batas biaya RVC/QVC dan De Minimis (nilai FOB dan berat Bab 50-63) per alternatif PSR lintas 6 FTA"@id ;
+    catalog:parameters ( "agreement" "code" "dispatch" "at" "fob" ) ;
+    :hasSourceClause :atiga-article-29, :atiga-valuation, :atiga-article-33 ;
+    catalog:sparql """PREFIX tg: <http://www.semanticweb.org/tradegraph/kb#>
+SELECT DISTINCT ?psr ?rule ?alt ?kind ?digits ?minimum ?vnmLimit ?band ?maximum ?failedLimit ?weightBand ?weightMaximum ?restricted
+WHERE {
+    ?agreement a tg:TradeAgreement ; tg:agreementParty ?dispatch, tg:indonesia .
+    FILTER (?dispatch != tg:indonesia)
+    ?scope a tg:GenericPsrCoverageDeclaration ; tg:coverageAgreement ?agreement ;
+        tg:coverageProcedure tg:importForUse ; tg:coverageWindow ?window .
+    ?window tg:windowFrom ?start ; tg:windowUntil ?end .
+    FILTER (?at >= ?start && ?at < ?end)
+    ?code tg:tariffSubheading ?sub .
+    ?sub tg:subheadingHeading ?head .
+    ?head tg:headingChapter ?chap .
+    ?chap tg:chapterCode ?chapter .
+    OPTIONAL { ?subPsr tg:psrAgreement ?agreement ; tg:psrForSubheading ?sub . }
+    OPTIONAL { ?headPsr tg:psrAgreement ?agreement ; tg:psrForHeading ?head . }
+    OPTIONAL { ?chapPsr tg:psrAgreement ?agreement ; tg:psrForChapter ?chap . }
+    OPTIONAL { ?agreement tg:generalOriginRule ?genPsr . }
+    BIND(COALESCE(?subPsr, ?headPsr, ?chapPsr, ?genPsr) AS ?psr)
+    FILTER (BOUND(?psr))
+    ?psr tg:conciseRuleText ?rule ; tg:hasPsrAlternative ?alt .
+    ?alt tg:requiresCriterionKind ?kind .
+    BIND(EXISTS { ?alt (tg:excludesChapter|tg:excludesHeading|tg:excludesSubheading) ?excluded } AS ?restricted)
+    OPTIONAL {
+        ?alt tg:alternativeRvcThreshold/tg:minimumRvcPercent ?minimum .
+        BIND((?fob * (100 - ?minimum) / 100) AS ?vnmLimit)
+    }
+    OPTIONAL {
+        ?kind tg:ctcComparisonDigits ?digits .
+    }
+    OPTIONAL {
+        ?kind tg:ctcComparisonDigits ?vDigits .
+        ?agreement tg:hasDeMinimisBand ?band .
+        ?band tg:deMinimisBasis tg:basisFobValue ; tg:deMinimisChapterMin ?low ;
+            tg:deMinimisChapterMax ?high ; tg:deMinimisMaxPercent ?maximum .
+        FILTER (?chapter >= ?low && ?chapter <= ?high)
+        BIND((?fob * ?maximum / 100) AS ?failedLimit)
+    }
+    OPTIONAL {
+        ?kind tg:ctcComparisonDigits ?wDigits .
+        ?agreement tg:hasDeMinimisBand ?weightBand .
+        ?weightBand tg:deMinimisBasis tg:basisProductWeight ; tg:deMinimisChapterMin ?wLow ;
+            tg:deMinimisChapterMax ?wHigh ; tg:deMinimisMaxPercent ?weightMaximum .
+        FILTER (?chapter >= ?wLow && ?chapter <= ?wHigh)
+    }
+} ORDER BY ?alt ?kind""" .
+
+:calc-failed-ctc-weight-share a owl:NamedIndividual, catalog:CalculationDefinition ;
+    catalog:id "failed-ctc-weight-share" ;
+    rdfs:label "Porsi berat bahan gagal perubahan klasifikasi terhadap berat total produk (Bab 50-63)"@id ;
+    :hasSourceClause :pmk209-lampiran-a-iv, :pmk171-lampiran-a-iii, :pmk219-lampiran-a, :pmk82-lampiran-a-iv ;
+    catalog:typedParameters (
+        [ catalog:name "worksheet" ; catalog:valueType catalog:IRI ]
+        [ catalog:name "batch" ; catalog:valueType catalog:IRI ; catalog:fromContext "batch" ]
+    ) ;
+    catalog:scopeParameter "worksheet" ;
+    catalog:closureSparql """PREFIX tg: <http://www.semanticweb.org/tradegraph/kb#>
+ASK {
+    ?worksheet a tg:Document ; tg:documentBatch ?batch ; tg:weightScopeClosed true .
+    FILTER NOT EXISTS { ?worksheet tg:weightScopeClosed false . }
+    FILTER NOT EXISTS { ?worksheet tg:documentBatch ?other . FILTER (?other != ?batch) }
+}""" ;
+    catalog:sparql """PREFIX tg: <http://www.semanticweb.org/tradegraph/kb#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ((?failedWt * 100 / ?totalWt) AS ?value) (tg:percentUnit AS ?unit) WHERE {
+    ?worksheet tg:totalProductWeight ?totalWt ; tg:failedCtcMaterialWeight ?failedWt .
+    FILTER (DATATYPE(?totalWt) = xsd:decimal && DATATYPE(?failedWt) = xsd:decimal
+        && ?totalWt > 0 && ?failedWt >= 0 && ?failedWt <= ?totalWt)
 }""" .
 
 # Generalized 4-level HS hierarchy and declarative Product Specific Rule (PSR) vocabulary (0.6.0)

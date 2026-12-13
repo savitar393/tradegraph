@@ -35,7 +35,7 @@ def analyzer() -> RegulatoryImpactAnalyzer:
 def test_regulatory_diff_windows(analyzer):
     # 1. PMK 68/2025 window (eff. 2025-10-22)
     d1 = analyzer.diff_regulations("2025-09-15", "2025-11-15")
-    assert d1.kb_version == "0.16.0"
+    assert d1.kb_version == "0.17.0"
     assert any("68 Tahun 2025" in (e.acting_regulation_number or "") for e in d1.enacted_regulations)
     assert any(
         e.change_type == "AMENDS"
@@ -224,7 +224,7 @@ def test_cli_impact_command_end_to_end(tmp_path, capsys):
     ])
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["kb_version"] == "0.16.0"
+    assert payload["kb_version"] == "0.17.0"
     assert payload["summary"]["net_financial_impact_usd"] == "10000.00"
     assert out_csv.exists() and out_csv.stat().st_size > 100
     assert out_xlsx.exists() and out_xlsx.stat().st_size > 2000

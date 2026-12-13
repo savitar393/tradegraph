@@ -161,6 +161,111 @@ def test_worksheet_handoff_to_roo_preserves_precision_and_six_digit_materials(cl
     assert atiga_fail["eligibility"] == "INELIGIBLE"
 
 
+def test_multi_fta_worksheet_weight_de_minimis_and_ijepa(client, worksheets, compiled):
+    # 1. RCEP textile Chapter 61 (6101.20.00): fails 10% FOB De Minimis (15%), rescued by exact 10% weight De Minimis.
+    rcep_payload = worksheets["rcep-textile-weight"]
+    rcep_res = post(client, "roo/worksheet", rcep_payload)
+    assert rcep_res["agreement"] == "rcep"
+    assert rcep_res["kb_sha256"] == compiled.snapshot.sha256
+    assert rcep_res["status"] == "CALCULATED"
+    assert rcep_res["rvc_percent"] == "55"
+    assert "eligibility" not in rcep_res
+    cc_alt = rcep_res["alternatives"][0]
+    assert cc_alt["status"] == "WITHIN_LIMIT"
+    cc_check = cc_alt["checks"][0]
+    assert cc_check["kind"] == "CC"
+    assert cc_check["share_percent"] == "15"
+    assert cc_check["weight_maximum"] == "10"
+    assert cc_check["weight_limit"] == "10"
+    assert cc_check["weight_share_percent"] == "9.5"
+    assert cc_check["weight_margin"] == "0.5"
+    assert cc_check["weight_status"] == "WITHIN_LIMIT"
+    assert cc_check["satisfied_basis"] == "weight"
+
+    # Exact 10% weight boundary (10 kg) stays WITHIN_LIMIT; crossing by 1 gram (10.001 kg) flips to OVER_LIMIT.
+    exact_mats = [dict(rcep_payload["materials"][0], weight_kg="10"), rcep_payload["materials"][1]]
+    rcep_exact = post(client, "roo/worksheet", dict(rcep_payload, materials=exact_mats))
+    assert rcep_exact["alternatives"][0]["status"] == "WITHIN_LIMIT"
+    assert rcep_exact["alternatives"][0]["checks"][0]["weight_margin"] == "0"
+    over_mats = [dict(rcep_payload["materials"][0], weight_kg="10.001"), rcep_payload["materials"][1]]
+    rcep_over = post(client, "roo/worksheet", dict(rcep_payload, materials=over_mats))
+    assert rcep_over["alternatives"][0]["status"] == "OVER_LIMIT"
+    assert rcep_over["alternatives"][0]["checks"][0]["weight_status"] == "OVER_LIMIT"
+    assert rcep_over["alternatives"][0]["checks"][0]["weight_margin"] == "-0.001"
+
+    # Hand off textile worksheet with weight De Minimis to RoO diagnose -> RCEP origin satisfied via weight tolerance.
+    roo_rcep = post(client, "roo/diagnose", {
+        "direction": "import",
+        "hs_code": rcep_res["hs_code"],
+        "partner_country": rcep_res["partner_country"],
+        "as_of_date": rcep_res["as_of_date"],
+        "rvc_percent": rcep_res["rvc_percent"],
+        "de_minimis_fob": [rcep_res["fob"], cc_check["failed_value"]],
+        "de_minimis_weight": [rcep_res["total_weight_kg"], cc_check["failed_weight"]],
+        "materials": [{"hs_code": m["hs_code"], "non_originating": True} for m in rcep_payload["materials"]],
+        "agreements": ["rcep"],
+        "include_explain": False,
+    })
+    rcep_scheme, = roo_rcep["schemes"]
+    assert rcep_scheme["origin_status"] == "SATISFIED"
+    assert rcep_scheme["eligibility"] == "ELIGIBLE_PENDING_DOCS"
+
+    # 2. IJEPA copper (7405.00.00, JP -> ID): QVC 43.5% within 40% ceiling and CTSH clean.
+    ijepa_res = post(client, "roo/worksheet", worksheets["ijepa-copper-qvc"])
+    assert ijepa_res["agreement"] == "ijepa"
+    assert ijepa_res["status"] == "CALCULATED"
+    assert ijepa_res["rvc_percent"] == "43.5"
+    assert all(alt["status"] == "WITHIN_LIMIT" for alt in ijepa_res["alternatives"])
+    assert "eligibility" not in ijepa_res
+
+
+def test_evidence_conflict_audit_cq10(client, compiled):
+    audit_presets = {
+        p["id"]: p["payload"]
+        for p in client.get("/api/v1/catalog").json()["evidence_audit_presets"]
+    }
+
+    # 1. Conflicting RVC claims between verified worksheets -> CONFLICT_DETECTED.
+    conflict = post(client, "evidence/audit", audit_presets["rvc-conflict"])
+    assert conflict["kb_sha256"] == compiled.snapshot.sha256
+    assert conflict["overall_status"] == "CONFLICT_DETECTED"
+    assert conflict["shacl_conforms"] is True
+    assert conflict["owl_consistency"] == "CONSISTENT"
+    assert any(f["kind"] == "CONFLICTING_RVC_VALUES" for f in conflict["contradictions"])
+    assert len(conflict["citations"]) >= 1
+
+    # 2. Expired SKA bound to a different shipment -> EVIDENCE_MISMATCH (SHACL + binding violation).
+    mismatch = post(client, "evidence/audit", audit_presets["ska-expired-wrong-shipment"])
+    assert mismatch["overall_status"] == "EVIDENCE_MISMATCH"
+    assert mismatch["shacl_conforms"] is False
+    kinds = {f["kind"] for f in mismatch["mismatches"]}
+    assert "SHACL_CONTEXT_OR_PERIOD_MISMATCH" in kinds
+    assert "WRONG_SHIPMENT_BINDING" in kinds
+
+    # 3. Unverified SKA claim only -> UNVERIFIED_ONLY (SHACL fails).
+    unverified = post(client, "evidence/audit", audit_presets["unverified-ska-claim"])
+    assert unverified["overall_status"] == "UNVERIFIED_ONLY"
+    assert unverified["shacl_conforms"] is False
+    assert any(f["kind"] == "UNVERIFIED_CLAIM" for f in unverified["unverified_claims"])
+
+    # 4. Clean consistent verified documents -> CONSISTENT_ADMITTED.
+    clean_payload = dict(
+        audit_presets["rvc-conflict"],
+        documents=[
+            dict(audit_presets["rvc-conflict"]["documents"][0]),
+            dict(audit_presets["rvc-conflict"]["documents"][1], recorded_rvc_percent="42.00"),
+            dict(audit_presets["rvc-conflict"]["documents"][2]),
+        ],
+    )
+    clean = post(client, "evidence/audit", clean_payload)
+    assert clean["overall_status"] == "CONSISTENT_ADMITTED"
+    assert clean["shacl_conforms"] is True
+    assert clean["owl_consistency"] == "CONSISTENT"
+    assert clean["contradictions"] == []
+    assert clean["mismatches"] == []
+    assert clean["unverified_claims"] == []
+
+
 def test_pump_origin_at_threshold_still_requires_proof_for_preference(client, cases):
     case = cases["pump-rvc-boundary"]
     shipment = {

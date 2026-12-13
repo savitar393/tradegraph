@@ -33,7 +33,7 @@ def test_export_lartas_matrix_prohibited_restricted_peb_and_temporal(advisor):
             wo_confirmed=True,
             include_explain=True,
         ))
-        assert res.kb_version == "0.16.0"
+        assert res.kb_version == "0.17.0"
         assert res.export_lartas.status == "PROHIBITED_EXPORT"
         assert res.export_lartas.prohibited is True
         assert res.recommended_agreement == "PROHIBITED_EXPORT"
@@ -281,7 +281,7 @@ def test_cli_export_command_end_to_end(tmp_path, capsys):
     rc = cli_main(["export", str(case_path), "--kb", str(CANONICAL_KB), "--explain"])
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["kb_version"] == "0.16.0"
+    assert payload["kb_version"] == "0.17.0"
     assert payload["recommended_agreement"] == "rcep"
     assert payload["export_lartas"]["status"] == "EXPORT_PERMITS_MISSING"
     assert len(payload["export_lartas"]["citations"]) >= 3

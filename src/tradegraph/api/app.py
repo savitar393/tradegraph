@@ -27,6 +27,7 @@ from tradegraph.api.schemas import (
     DocumentBundleRequest,
     DocumentGenerateRequest,
     DocumentPrepareRequest,
+    EvidenceAuditRequest,
     ExportRequest,
     HsClassifyRequest,
     ImpactAnalyzeRequest,
@@ -55,7 +56,12 @@ from tradegraph.graph.persistence import CasePersistenceService
 from tradegraph.kb.loader import ENGINE_PROFILE_ID, TG, compile_kb
 from tradegraph.kb.queries import prepare_local_query
 from tradegraph.kb.validation import resolve_runtime_classpath
-from tradegraph.optimization.atiga_worksheet import screen_atiga_costs
+from tradegraph.optimization.atiga_worksheet import screen_fta_costs
+from tradegraph.optimization.evidence_audit_service import (
+    AuditDocumentSpec,
+    EvidenceAuditService,
+    EvidenceAuditSpec,
+)
 from tradegraph.optimization.batch_service import (
     BatchScreener,
     load_batch_rows_from_csv,
@@ -1020,12 +1026,30 @@ def _build_catalog(optimizer: MultiFtaOptimizer) -> dict[str, object]:
             str(optimizer._owl.value(party, TG.countryCode))
             for party in optimizer._owl.objects(TG.atiga, TG.agreementParty) if party != TG.indonesia
         ),
+        "worksheet_agreements": [
+            {
+                "slug": slug,
+                "label": str(owl.value(TG[slug], RDFS.label) or slug.upper()),
+                "partners": sorted(
+                    str(owl.value(party, TG.countryCode))
+                    for party in owl.objects(TG[slug], TG.agreementParty)
+                    if party != TG.indonesia and owl.value(party, TG.countryCode) is not None
+                ),
+                "has_weight_de_minimis": any(
+                    owl.value(band, TG.deMinimisBasis) == TG.basisProductWeight
+                    for band in owl.objects(TG[slug], TG.hasDeMinimisBand)
+                ),
+            }
+            for slug in ("atiga", "rcep", "acfta", "ijepa", "ikcepa", "iacepa")
+            if (TG[slug], RDF.type, TG.TradeAgreement) in owl
+        ],
         "worksheet_presets": [
             {
                 "id": "dishwasher-combined",
-                "title": "Mesin cuci piring · RVC35 + CTSH",
-                "title_en": "Dishwasher · RVC35 + CTSH",
+                "title": "ATIGA · Mesin cuci piring (RVC35 + CTSH)",
+                "title_en": "ATIGA · Dishwasher (RVC35 + CTSH)",
                 "payload": {
+                    "agreement": "atiga",
                     "hs_code": "8422.11.00", "partner_country": "TH", "as_of_date": "2025-09-15",
                     "currency": "USD", "fob": "10000", "valuation_closed": True,
                     "materials": [
@@ -1036,14 +1060,112 @@ def _build_catalog(optimizer: MultiFtaOptimizer) -> dict[str, object]:
             },
             {
                 "id": "pump-over-limit",
-                "title": "Pompa · Simulasi penggantian bahan",
-                "title_en": "Pump · Material substitution",
+                "title": "ATIGA · Pompa (Simulasi batas biaya)",
+                "title_en": "ATIGA · Pump (Cost threshold simulation)",
                 "payload": {
+                    "agreement": "atiga",
                     "hs_code": "8413.70.11", "partner_country": "TH", "as_of_date": "2025-09-15",
                     "currency": "USD", "fob": "10000", "valuation_closed": True,
                     "materials": [
                         {"hs_code": "8413.70.11", "value": "1200"},
                         {"hs_code": "8413.91.30", "value": "5000"},
+                    ],
+                },
+            },
+            {
+                "id": "rcep-textile-weight",
+                "title": "RCEP · Tekstil Bab 61 (De Minimis berat ≤ 10%)",
+                "title_en": "RCEP · Textile Ch. 61 (Weight De Minimis ≤ 10%)",
+                "payload": {
+                    "agreement": "rcep",
+                    "hs_code": "6101.20.00", "partner_country": "CN", "as_of_date": "2025-09-15",
+                    "currency": "USD", "fob": "10000", "valuation_closed": True,
+                    "total_weight_kg": "100", "weight_closed": True,
+                    "materials": [
+                        {"hs_code": "6101.90.00", "value": "1500", "weight_kg": "9.5"},
+                        {"hs_code": "5208.11.00", "value": "3000", "weight_kg": "45"},
+                    ],
+                },
+            },
+            {
+                "id": "ijepa-copper-qvc",
+                "title": "IJEPA · Paduan tembaga (CTSH atau QVC40)",
+                "title_en": "IJEPA · Master alloys of copper (CTSH or QVC40)",
+                "payload": {
+                    "agreement": "ijepa",
+                    "hs_code": "7405.00.00", "partner_country": "JP", "as_of_date": "2025-09-15",
+                    "currency": "USD", "fob": "20000", "valuation_closed": True,
+                    "materials": [
+                        {"hs_code": "7405.00.00", "value": "1800"},
+                        {"hs_code": "7403.11.00", "value": "9500"},
+                    ],
+                },
+            },
+        ],
+        "evidence_audit_presets": [
+            {
+                "id": "rvc-conflict",
+                "title": "Konflik dua lembar RVC berbeda (42% vs 34%)",
+                "title_en": "Conflicting RVC worksheets (42% vs 34%)",
+                "payload": {
+                    "hs_code": "8413.70.11", "partner_country": "TH", "agreement": "atiga", "as_of_date": "2025-09-15",
+                    "documents": [
+                        {
+                            "doc_id": "RVC-2025-01", "doc_type": "rvcWorksheet", "verification_status": "VERIFIED",
+                            "valid_from": "2025-09-01", "valid_until": "2025-12-31", "recorded_rvc_percent": "42.00",
+                            "issuer_label": "Cost Accounting Factory A",
+                        },
+                        {
+                            "doc_id": "RVC-2025-02", "doc_type": "rvcWorksheet", "verification_status": "VERIFIED",
+                            "valid_from": "2025-09-01", "valid_until": "2025-12-31", "recorded_rvc_percent": "34.00",
+                            "issuer_label": "Revised Audit Sheet",
+                        },
+                        {
+                            "doc_id": "FORMD-2025-88", "doc_type": "atigaFormD", "verification_status": "VERIFIED",
+                            "valid_from": "2025-09-10", "valid_until": "2026-09-10",
+                            "issuer_label": "DFT Thailand",
+                        },
+                    ],
+                },
+            },
+            {
+                "id": "ska-expired-wrong-shipment",
+                "title": "SKA Form D kedaluwarsa & B/L kiriman berbeda",
+                "title_en": "Expired Form D & mismatched shipment B/L",
+                "payload": {
+                    "hs_code": "8413.70.11", "partner_country": "TH", "agreement": "atiga", "as_of_date": "2025-09-15",
+                    "documents": [
+                        {
+                            "doc_id": "FORMD-EXPIRED-01", "doc_type": "atigaFormD", "verification_status": "VERIFIED",
+                            "valid_from": "2024-08-01", "valid_until": "2025-08-31",
+                            "issuer_label": "DFT Thailand",
+                        },
+                        {
+                            "doc_id": "BL-WRONG-SHIP-09", "doc_type": "transportRecord", "verification_status": "VERIFIED",
+                            "valid_from": "2025-09-01", "valid_until": "2025-10-31",
+                            "shipment_scope": "other_shipment",
+                            "issuer_label": "Shipping Line",
+                        },
+                    ],
+                },
+            },
+            {
+                "id": "unverified-ska-claim",
+                "title": "Klaim SKA belum diverifikasi (tidak dipromosikan)",
+                "title_en": "Unverified SKA claim (blocked from admission)",
+                "payload": {
+                    "hs_code": "8413.70.11", "partner_country": "TH", "agreement": "atiga", "as_of_date": "2025-09-15",
+                    "documents": [
+                        {
+                            "doc_id": "RVC-OK-01", "doc_type": "rvcWorksheet", "verification_status": "VERIFIED",
+                            "valid_from": "2025-09-01", "valid_until": "2025-12-31", "recorded_rvc_percent": "45.00",
+                            "issuer_label": "Factory Accounting",
+                        },
+                        {
+                            "doc_id": "FORMD-DRAFT-01", "doc_type": "atigaFormD", "verification_status": "UNVERIFIED",
+                            "valid_from": "2025-09-10", "valid_until": "2026-09-10",
+                            "issuer_label": "Unverified Supplier Scan",
+                        },
                     ],
                 },
             },
@@ -1230,6 +1352,8 @@ def create_app(
     app.state.counterfactual_optimizer = counterfactual_optimizer
     regime_advisor = CustomsRegimeAdvisor(optimizer, export_advisor)
     app.state.regime_advisor = regime_advisor
+    evidence_auditor = EvidenceAuditService(optimizer)
+    app.state.evidence_auditor = evidence_auditor
     app.state.persistence = persistence
     app.state.regulatory_monitor = monitor
     app.state.auth_service = auth_service
@@ -1774,7 +1898,38 @@ def create_app(
 
     @app.post("/api/v1/roo/worksheet")
     def calculate_worksheet(request: AtigaWorksheetRequest) -> dict[str, object]:
-        return screen_atiga_costs(optimizer, **request.model_dump())
+        return screen_fta_costs(optimizer, **request.model_dump())
+
+    @app.post("/api/v1/evidence/audit")
+    def audit_evidence_conflicts(request: EvidenceAuditRequest) -> dict[str, object]:
+        try:
+            spec = EvidenceAuditSpec(
+                hs_code=request.hs_code.strip(),
+                partner_country=request.partner_country.strip(),
+                agreement=request.agreement,
+                as_of_date=request.as_of_date,
+                documents=tuple(
+                    AuditDocumentSpec(
+                        doc_id=d.doc_id.strip(),
+                        doc_type=d.doc_type.strip(),
+                        verification_status=d.verification_status,
+                        valid_from=d.valid_from,
+                        valid_until=d.valid_until,
+                        subject_scope=d.subject_scope,
+                        shipment_scope=d.shipment_scope,
+                        jurisdiction=d.jurisdiction,
+                        recorded_rvc_percent=d.recorded_rvc_percent,
+                        wo_confirmed=d.wo_confirmed,
+                        bom_material_hs=d.bom_material_hs.strip() if d.bom_material_hs else None,
+                        bom_non_originating=d.bom_non_originating,
+                        issuer_label=d.issuer_label.strip() if d.issuer_label else None,
+                    )
+                    for d in request.documents
+                ),
+            )
+            return evidence_auditor.audit(spec)
+        except ValueError as err:
+            raise HTTPException(status_code=422, detail=str(err)) from err
 
     @app.post("/api/v1/roo/diagnose")
     def diagnose_roo(request: RooDiagnoseRequest) -> dict[str, object]:
