@@ -7,8 +7,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $group = 'rg-tradegraph'
 $name = 'tradegraph'
-$registry = 'tgrafahdev'
-$domain = 'www.rafah-dev.com'
+$imageRepo = 'ghcr.io/savitar393/tradegraph'
+$domain = 'rafah-dev.org'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 
 function Invoke-TradeGraphCommand {
@@ -21,19 +21,29 @@ $app = Invoke-TradeGraphCommand az @('containerapp','show','-n',$name,'-g',$grou
     ConvertFrom-Json
 $binding = $app.properties.configuration.ingress.customDomains |
     Where-Object { $_.name -eq $domain -and $_.bindingType -eq 'SniEnabled' }
-if (!$binding.certificateId -or $app.properties.configuration.registries.server -notcontains "$registry.azurecr.io") {
+if (!$binding.certificateId) {
     throw "Check the active Azure subscription and the HTTPS binding for $domain."
 }
 
 $tag = if ($Commit) { "$Commit-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" } else { [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss') }
-$image = "$registry.azurecr.io/${name}:$tag"
+$image = "${imageRepo}:$tag"
+$latestImage = "${imageRepo}:main"
 if ($Commit) {
     Invoke-TradeGraphCommand docker @('tag',"${name}:$Commit",$image)
 } else {
-    Invoke-TradeGraphCommand docker @('build','--platform','linux/amd64','--provenance=false','--tag',$image,$root)
+    Invoke-TradeGraphCommand docker @(
+        'build','--platform','linux/amd64','--provenance=false',
+        '--label','org.opencontainers.image.source=https://github.com/savitar393/tradegraph',
+        '--tag',$image,$root
+    )
 }
-Invoke-TradeGraphCommand az @('acr','login','--name',$registry)
+Invoke-TradeGraphCommand docker @('tag',$image,$latestImage)
+if ($env:GHCR_TOKEN -and $env:GHCR_ACTOR) {
+    $env:GHCR_TOKEN | docker login ghcr.io --username $env:GHCR_ACTOR --password-stdin
+    if ($LASTEXITCODE -ne 0) { throw "docker login ghcr.io failed ($LASTEXITCODE)" }
+}
 Invoke-TradeGraphCommand docker @('push',$image)
+Invoke-TradeGraphCommand docker @('push',$latestImage)
 
 # Updating the image retains the existing hostname, certificate, storage and scaling configuration.
 $revision = Invoke-TradeGraphCommand az @(

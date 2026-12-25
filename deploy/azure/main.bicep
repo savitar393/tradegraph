@@ -2,19 +2,13 @@ targetScope = 'resourceGroup'
 
 param imageTag string
 param location string
-param registryName string = 'tgrafahdev'
+param imageRepository string = 'ghcr.io/savitar393/tradegraph'
 param storageAccountName string = 'tgrafahdevea'
-@description('Use the bound www certificate resource ID. Pass an empty string only for the first deployment.')
+@description('Use the bound apex certificate resource ID. Pass an empty string only for the first deployment.')
 param certificateId string
 
 resource environment 'Microsoft.App/managedEnvironments@2025-01-01' existing = {
   name: 'cae-tradegraph-prod'
-}
-resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
-  name: registryName
-}
-resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
-  name: 'id-tradegraph'
 }
 resource account 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
@@ -49,22 +43,10 @@ resource data 'Microsoft.App/managedEnvironments/storages@2025-01-01' = {
 resource app 'Microsoft.App/containerApps@2025-01-01' = {
   name: 'tradegraph'
   location: location
-  identity: {
-    type: 'UserAssigned'
-    userAssignedIdentities: {
-      '${identity.id}': {}
-    }
-  }
   properties: {
     environmentId: environment.id
     configuration: {
       activeRevisionsMode: 'Single'
-      registries: [
-        {
-          server: registry.properties.loginServer
-          identity: identity.id
-        }
-      ]
       ingress: {
         external: true
         targetPort: 8000
@@ -72,7 +54,7 @@ resource app 'Microsoft.App/containerApps@2025-01-01' = {
         transport: 'auto'
         customDomains: empty(certificateId) ? [] : [
           {
-            name: 'www.rafah-dev.com'
+            name: 'rafah-dev.org'
             bindingType: 'SniEnabled'
             certificateId: certificateId
           }
@@ -83,7 +65,7 @@ resource app 'Microsoft.App/containerApps@2025-01-01' = {
       containers: [
         {
           name: 'tradegraph'
-          image: '${registry.properties.loginServer}/tradegraph:${imageTag}'
+          image: '${imageRepository}:${imageTag}'
           resources: {
             cpu: 2
             memory: '4Gi'

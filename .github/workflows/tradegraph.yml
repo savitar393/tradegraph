@@ -19,7 +19,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Build Python and Java production image
-        run: docker build --platform linux/amd64 --provenance=false -t "tradegraph:$GITHUB_SHA" .
+        run: |
+          docker build --platform linux/amd64 --provenance=false \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "tradegraph:$GITHUB_SHA" .
       - name: Check cross-domain decisions, revision isolation, branding and public access
         run: |
           docker run --rm \
@@ -54,6 +58,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      packages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,6 +79,8 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
         run: |
           $head = gh api "repos/$env:GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha
           if ($LASTEXITCODE -ne 0) { throw 'Could not verify main' }
